@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>トラック積み付け計算ツール（無料）｜積載シミュレーション｜MiUPa</title>
-    <meta name="description" content="トラック・パレット・コンテナへの積み付けを無料で計算できるWebツール。荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3Dでシミュレーションします。Excelからの貼り付けにも対応。入力データはブラウザ内でのみ処理され、サーバーに送信されません。">
+    <meta name="description" content="トラック・パレット・コンテナへの積み付けを無料で計算できるWebツール。荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3Dでシミュレーション。台ごとの左右の重量バランス（偏り率）もチェックできます。Excelからの貼り付けにも対応。入力データはブラウザ内でのみ処理され、サーバーに送信されません。">
     <meta name="keywords" content="積み付け計算,トラック,積載,シミュレーション,無料,バンニング,積載率,必要台数,パレット,コンテナ,3D,MiUPa">
     <meta name="author" content="MiUPa">
     <meta name="robots" content="index,follow">
@@ -14,13 +14,13 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://miupa.jp/truck-loading/">
     <meta property="og:title" content="トラック積み付け計算ツール（無料）｜積載シミュレーション｜MiUPa">
-    <meta property="og:description" content="荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3D表示する無料の積み付け計算ツール。データはブラウザ内のみで処理されます。">
+    <meta property="og:description" content="荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3D表示する無料の積み付け計算ツール。左右の重量バランス（偏り率）チェック付き。データはブラウザ内のみで処理されます。">
     <meta property="og:site_name" content="MiUPa Portfolio">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:image" content="https://miupa.jp/assets/images/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="トラック積み付け計算ツール（無料）｜積載シミュレーション｜MiUPa">
-    <meta name="twitter:description" content="荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3D表示する無料の積み付け計算ツール。">
+    <meta name="twitter:description" content="荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3D表示する無料の積み付け計算ツール。左右の重量バランス（偏り率）チェック付き。">
     <meta name="twitter:image" content="https://miupa.jp/assets/images/og-image.jpg">
 
     <script type="application/ld+json">
@@ -30,7 +30,8 @@
       "name": "トラック積み付け計算ツール",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web Browser",
-      "description": "トラック・パレット・コンテナへの荷物の積み付けを計算し、積載率・必要台数・3D配置を表示する無料ツール。処理はブラウザ内で完結し、入力データは外部送信されない。",
+      "description": "トラック・パレット・コンテナへの荷物の積み付けを計算し、積載率・必要台数・3D配置と、台ごとの左右の重量バランス（偏り率）を表示する無料ツール。処理はブラウザ内で完結し、入力データは外部送信されない。",
+      "featureList": "積載率・必要台数の計算, 3D配置表示, 左右の重量バランス（偏り率）チェック, Excel貼り付け取り込み, 配置一覧の印刷",
       "url": "https://miupa.jp/truck-loading/",
       "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
@@ -74,6 +75,20 @@
         .placeholder svg { display: block; margin: 0 auto 1em; }
         #result .stats { margin: .2em 0 .6em; }
         #result .bin-tabs { margin: .6em 0 .4em; }
+        .balance { margin: .8em 0 .2em; }
+        .balance .bal-title { font-weight: bold; color: var(--navy-strong); margin: 0 0 .35em; }
+        .balance .bal-badge { background: #b3261e; color: #fff; font-size: .78em; border-radius: 999px; padding: .1em .7em; margin-left: .4em; vertical-align: middle; }
+        .balance .bal-bar { position: relative; display: flex; height: 28px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+        .balance .bal-seg { height: 100%; min-width: 0; }
+        .balance .bal-seg span { display: block; color: #fff; font-size: .8em; font-weight: bold; line-height: 28px; padding: 0 .6em; white-space: nowrap; overflow: hidden; }
+        .balance .bal-r span { text-align: right; }
+        .balance .bal-l { background: #2563A8; }
+        .balance .bal-r { background: #8FB0CC; }
+        .balance .bal-bar.warn .bal-seg.heavy { background: #b3261e; }
+        .balance .bal-center { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(15,42,78,.4); }
+        .balance .bal-nums { display: flex; flex-wrap: wrap; gap: .3em 1.4em; margin-top: .4em; }
+        .balance .bal-nums strong { color: var(--navy); font-size: 1.1em; }
+        .balance .bal-warn { color: #b3261e; font-weight: bold; margin: .35em 0 0; }
         .tables-title { font-size: 1em; margin: 1.2em 0 .2em; color: var(--navy-strong); }
         .legend .sw.free-sw { background: rgba(90,107,124,.18); border: 1px dashed var(--muted); box-sizing: border-box; }
         .view-presets .vp-free { font-size: .9em; color: var(--muted); display: inline-flex; align-items: center; gap: .3em; margin-left: .6em; cursor: pointer; }
@@ -163,7 +178,7 @@
     </div>
     <div class="tool-head">
         <h1>トラック積み付け計算ツール</h1>
-        <p class="tool-sub">荷物を入れるだけ。積載率・必要台数・3D配置をすぐ計算（無料）。データはブラウザ内のみで処理されます。</p>
+        <p class="tool-sub">荷物を入れるだけ。積載率・必要台数・3D配置・左右バランスをすぐ計算（無料）。データはブラウザ内のみで処理されます。</p>
     </div>
 
     <main>
@@ -234,7 +249,7 @@
     <ol>
         <li><strong>空間を選ぶ：</strong> プリセット（軽トラ／2t／4t／10t／パレット／コンテナ）か、寸法を直接入力。</li>
         <li><strong>荷物を入れる：</strong> 品名・サイズ・重量・個数。Excelからの一括貼り付けもできます。</li>
-        <li><strong>計算する：</strong> 積載率・必要台数・残り空間と、台ごとの配置を3Dと一覧で表示。印刷で紙・PDFにも残せます。</li>
+        <li><strong>計算する：</strong> 積載率・必要台数・残り空間と、台ごとの配置を3Dと一覧で表示。台ごとの左右の重量バランス（偏り率）も表示し、偏りが大きいときは警告します。印刷で紙・PDFにも残せます。</li>
     </ol>
 
     <details>
@@ -243,7 +258,8 @@
         <li>荷物は回転（6通り、天地指定時は高さ固定で2通り）を考慮して、空間に収まるよう自動で配置を計算します（ヒューリスティクスによるシミュレーションであり、最適配置の保証はしません）。</li>
         <li>1台（1空間）に収まらない場合は、必要台数を表示し、台ごとに配置を分けて表示します。</li>
         <li>最大積載量を設定した場合、台ごとの総重量が上限を超えないよう台を分けます。1個の重量だけで上限を超える荷物は「積めなかった荷物」に表示します。</li>
-        <li>荷台寸法は目安です。実際の積載可否は現場で確認してください。また、重心バランスや荷崩れ防止などの現場判断はこのツールでは行いません。</li>
+        <li>左右バランスは、荷物の幅方向の位置から、空間の中心線をはさんで重量を按分した目安です。中心線をまたぐ荷物は左右の重なり幅の割合で重量を分け、偏り率（左右の差÷総重量×100）が10%を超えると警告します。左右は荷台を後方（積み込み口側）から前方を見たときの向きです。前後方向の重心位置や荷崩れ防止などの現場判断はこのツールでは行いません。</li>
+        <li>荷台寸法は目安です。実際の積載可否は現場で確認してください。</li>
     </ul>
     </details>
 
@@ -292,7 +308,7 @@
     </form>
 
     <h2>このツールについて</h2>
-    <p>トラック・パレット・コンテナへの積み付けを無料で計算できるWebツールです。荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3Dでシミュレーションします。Excelからの貼り付けにも対応しています。入力データはブラウザ内でのみ処理され、サーバーに送信されません。表示される配置は計算によるシミュレーションです。荷台・空間の寸法は一般的な目安値のため、実際の積載可否は車両・荷物の実寸と現場の条件で必ず確認してください。</p>
+    <p>トラック・パレット・コンテナへの積み付けを無料で計算できるWebツールです。荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3Dでシミュレーションし、台ごとの左右の重量バランス（偏り率）も表示します。Excelからの貼り付けにも対応しています。入力データはブラウザ内でのみ処理され、サーバーに送信されません。表示される配置は計算によるシミュレーションです。荷台・空間の寸法は一般的な目安値のため、実際の積載可否は車両・荷物の実寸と現場の条件で必ず確認してください。</p>
 
     <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>
     </div>
@@ -418,6 +434,34 @@ var cVol = container.L * container.W * container.H;
 bins.forEach(function (bin) { bin.loadRate = cVol > 0? bin.usedVolume / cVol: 0;});
 return { bins: bins, unplaced: unplaced,
 totalWeight: bins.reduce(function (s, b) { return s + b.weight;}, 0)};
+}
+
+// 左右バランス（重量の偏り）: 幅方向(y)の中心線をはさんで、各荷物の重量を左右に按分する。
+// 中心線をまたぐ荷物は、左右それぞれの重なり幅の割合で重量を分割する。
+// 左右の定義: 荷台を後方（積み込み口側）から前方を見たときの向き。
+//   右 = y が中心より小さい側 [0, W/2)、左 = 中心より大きい側 (W/2, W]
+// placements: [{y, dy, weight}] / width: 空間の幅 mm
+// 戻り値: { left, right, total, diff, rate, warn }
+//   rate = 偏り率% = |left - right| / total * 100、warn は rate が BIAS_WARN_RATE(%) を超えたら true
+var BIAS_WARN_RATE = 10;
+function lrBalance(placements, width) {
+var half = width / 2, left = 0, right = 0;
+(placements || []).forEach(function (p) {
+var wgt = p.weight || 0;
+if (!(wgt > 0) || !(p.dy > 0)) return;
+var y0 = p.y, y1 = p.y + p.dy;
+var rOv = Math.max(0, Math.min(y1, half) - Math.max(y0, 0));
+var lOv = Math.max(0, Math.min(y1, width) - Math.max(y0, half));
+var tot = rOv + lOv;
+if (tot <= 0) return;
+right += wgt * rOv / tot;
+left += wgt * lOv / tot;
+});
+var total = left + right;
+var diff = Math.abs(left - right);
+var rate = total > 0? diff / total * 100: 0;
+return { left: left, right: right, total: total, diff: diff, rate: rate,
+warn: rate > BIAS_WARN_RATE + 1e-9};
 }
 /*__CORE_END__*/
 
@@ -569,6 +613,32 @@ if (lastPayload > 0) s += '（あと ' + fmt(Math.max(0, lastPayload - b.weight)
 return s;
 }
 
+function balanceHTML(i) {
+var b = lastResult.bins[i];
+if (!b) return '';
+var bal = lrBalance(b.placements, lastContainer.W);
+var head = '<p class="bal-title">左右バランス（' + (i + 1) + '台目）';
+if (!(bal.total > 0)) {
+return head + '</p>' +
+'<p class="note">荷物の重量がすべて0のため、左右バランスは計算できません。重量を入力すると表示されます。</p>';
+}
+var lp = bal.left / bal.total * 100, rp = 100 - lp;
+var heavy = bal.left > bal.right? 'l': (bal.right > bal.left? 'r': '');
+var html = head + (bal.warn? ' <span class="bal-badge">偏り注意</span>': '') + '</p>' +
+'<div class="bal-bar' + (bal.warn? ' warn': '') + '" role="img" aria-label="左 ' + fmt(bal.left) + ' kg、右 ' + fmt(bal.right) + ' kg、偏り率 ' + bal.rate.toFixed(1) + '%">' +
+'<div class="bal-seg bal-l' + (heavy === 'l'? ' heavy': '') + '" style="width:' + lp.toFixed(1) + '%"><span>左</span></div>' +
+'<div class="bal-seg bal-r' + (heavy === 'r'? ' heavy': '') + '" style="width:' + rp.toFixed(1) + '%"><span>右</span></div>' +
+'<div class="bal-center"></div></div>' +
+'<div class="bal-nums"><span>左 <strong>' + fmt(bal.left) + '</strong> kg</span>' +
+'<span>右 <strong>' + fmt(bal.right) + '</strong> kg</span>' +
+'<span>差 <strong>' + fmt(bal.diff) + '</strong> kg（偏り率 <strong>' + bal.rate.toFixed(1) + '</strong>%）</span></div>';
+if (bal.warn) {
+html += '<p class="bal-warn">⚠ 左右の偏り率が ' + BIAS_WARN_RATE + '% を超えています。荷物の配置を見直してください。</p>';
+}
+html += '<p class="note">中心線をまたぐ荷物は、左右の重なり幅の割合で重量を按分しています。左右は荷台を後方（積み込み口側）から前方を見たときの向きです。偏り率＝左右の差÷総重量×100 で、' + BIAS_WARN_RATE + '% を超えると警告します。</p>';
+return html;
+}
+
 function renderResult() {
 var result = $('result'), res = lastResult;
 if (!res) return;
@@ -585,6 +655,7 @@ var html = '<div class="stats">' +
 '<span class="stat">個数 <strong>' + placedItems + '</strong> / ' + totalItems + '</span>' +
 '</div>';
 html += '<p class="note" id="bin-info"></p>';
+html += '<div class="balance" id="bin-balance"></div>';
 res.bins.forEach(function (b, i) {
 if (lastPayload > 0 && b.weight > lastPayload) {
 html += '<p class="err">' + (i + 1) + '台目の重量（' + fmt(b.weight) + ' kg）が最大積載量を超えています。</p>';
@@ -643,6 +714,8 @@ t.style.display = parseInt(t.getAttribute('data-table'), 10) === currentBin? '':
 });
 var bi = $('bin-info');
 if (bi) bi.textContent = binInfoText(currentBin);
+var bb = $('bin-balance');
+if (bb) bb.innerHTML = balanceHTML(currentBin);
 drawBin(currentBin);
 });
 });
@@ -657,6 +730,8 @@ var pb = $('print-btn');
 if (pb) pb.addEventListener('click', function () { window.print();});
 var bi0 = $('bin-info');
 if (bi0) bi0.textContent = binInfoText(currentBin);
+var bb0 = $('bin-balance');
+if (bb0) bb0.innerHTML = balanceHTML(currentBin);
 drawBin(currentBin);
 }
 
