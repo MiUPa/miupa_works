@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>VBAエキスパート一問一答 無料サンプル（第1章）登録フォーム｜MiUPa</title>
+    <meta name="description" content="VBAエキスパート（Excel VBAスタンダード）の一問一答問題集、第1章「変数とデータ型・宣言」全10問を無料サンプルとして配布しています。登録するとメールでお送りします。">
+    <meta name="keywords" content="VBAエキスパート,Excel VBA,スタンダード,問題集,無料サンプル,一問一答,資格試験,MiUPa">
+    <meta name="author" content="MiUPa">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://miupa.jp/vba-sample/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://miupa.jp/vba-sample/">
+    <meta property="og:title" content="VBAエキスパート一問一答 無料サンプル（第1章）登録フォーム｜MiUPa">
+    <meta property="og:description" content="VBAエキスパートの一問一答、第1章「変数とデータ型・宣言」全10問を無料で配布中。登録するとメールで届きます。">
+    <meta property="og:site_name" content="MiUPa Portfolio">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:image" content="https://miupa.jp/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VBAエキスパート一問一答 無料サンプル（第1章）登録フォーム｜MiUPa">
+    <meta name="twitter:description" content="VBAエキスパートの一問一答、第1章「変数とデータ型・宣言」全10問を無料で配布中。登録するとメールで届きます。">
+    <meta name="twitter:image" content="https://miupa.jp/assets/images/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "VBAエキスパート一問一答 無料サンプル（第1章）登録フォーム",
+      "url": "https://miupa.jp/vba-sample/",
+      "description": "VBAエキスパート（Excel VBAスタンダード）の一問一答問題集、第1章「変数とデータ型・宣言」全10問の無料サンプル登録フォーム。登録するとメールでサンプルを送付します。",
+      "inLanguage": "ja",
+      "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" }
+    }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3Q0TK9GK8H');
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D97757'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #FAF9F5;
+            --surface: #FFFFFF;
+            --surface-2: #F0EEE6;
+            --text: #1F1E1D;
+            --muted: #6B6963;
+            --accent: #D97757;
+            --accent-strong: #C15F3C;
+            --on-accent: #FFFFFF;
+            --border: #E8E4DA;
+            color-scheme: light only;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, sans-serif; margin: 0 auto; max-width: 880px; padding: 0 1.25rem 3rem; color: var(--text); background: var(--bg); line-height: 1.75; }
+        h1, h2 { font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif JP", Georgia, serif; font-weight: 600; }
+        h1 { font-size: 1.55rem; line-height: 1.45; margin: 0 0 .8rem; }
+        h2 { font-size: 1.15rem; margin: 2.2em 0 .6em; border-bottom: 2px solid var(--accent); padding-bottom: .2em; }
+        .site-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: .8em 0; margin-bottom: 1.8em; font-size: .95em; }
+        .site-bar .brand { font-weight: bold; font-size: 1.15em; color: var(--text); text-decoration: none; }
+        .site-bar nav a { margin-left: 1.2em; text-decoration: none; color: var(--accent-strong); }
+        .eyebrow { color: var(--accent); font-size: .8rem; font-weight: bold; letter-spacing: .14em; margin: 0 0 .4rem; }
+        .lead { margin: 0 0 1.2rem; }
+        .card { border: 1px solid var(--border); border-radius: 16px; padding: 1.4em 1.5em; background: var(--surface); box-shadow: 0 2px 14px rgba(31, 30, 29, 0.07); }
+        .steps { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0 .2rem; padding: 0; list-style: none; }
+        .steps li { background: var(--surface-2); border-radius: 999px; padding: .3em 1em; font-size: .9em; }
+        .steps li strong { color: var(--accent-strong); }
+        label.field-label { display: block; margin: 1.1em 0 .3em; font-weight: bold; }
+        .req { color: var(--accent-strong); font-size: .8em; margin-left: .4em; }
+        input[type="email"], textarea { width: 100%; padding: .55em .7em; font-size: 1em; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-family: inherit; }
+        textarea { min-height: 6.5em; resize: vertical; }
+        .radio-group { margin: .2em 0 0; }
+        .radio-group label { display: block; padding: .35em 0; cursor: pointer; }
+        .radio-group input { margin-right: .5em; accent-color: var(--accent); }
+        button.submit { margin-top: 1.4em; padding: .65em 1.8em; font-size: 1em; background: var(--accent); color: var(--on-accent); border: none; border-radius: 999px; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+        button.submit:hover { background: var(--accent-strong); transform: translateY(-2px); }
+        .note { color: var(--muted); font-size: .85em; }
+        a { color: var(--accent-strong); }
+        .back { margin-top: 3em; font-size: .9em; }
+        .reveal { opacity: 1; }
+        @media (prefers-reduced-motion: no-preference) {
+            .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+            .reveal.in { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-bar">
+        <a class="brand" href="https://miupa.jp/">MiUPa</a>
+        <nav><a href="https://miupa.jp/#works">Works</a><a href="https://miupa.jp/#contact">Contact</a></nav>
+    </div>
+
+    <p class="eyebrow">FREE SAMPLE</p>
+    <h1>VBAエキスパート一問一答<br>無料サンプル（第1章）登録フォーム</h1>
+    <p class="lead">VBAエキスパート（Excel VBAスタンダード）対策に作った一問一答問題集から、第1章「変数とデータ型・宣言」の全10問を無料サンプルとして配布しています。下のフォームに登録すると、メールでお送りします。</p>
+
+    <div class="card reveal">
+        <p style="margin-top:0">サンプルの中身は、1つの要点ごとに次の3つがセットになった形です。問題だけが並ぶ演習ではなく、教科書と問題集がくっついた形になっています。</p>
+        <ul class="steps">
+            <li><strong>1</strong> 要点の説明（具体例つき）</li>
+            <li><strong>2</strong> 例題</li>
+            <li><strong>3</strong> 問題1問＋解説</li>
+        </ul>
+        <p class="note">第1章の範囲：変数の宣言、データ型、Dimステートメントなど（全10問）。</p>
+    </div>
+
+    <h2>登録フォーム</h2>
+    <div class="card reveal">
+        <form id="sample-form" action="https://formsubmit.co/muse-mc23@muse.ai" method="POST">
+            <input type="hidden" name="_subject" value="VBAサンプル希望（フォーム）">
+            <input type="hidden" name="_next" value="https://miupa.jp/vba-sample/thanks/">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_replyto" id="replyto" value="">
+
+            <label class="field-label" for="email">メールアドレス<span class="req">必須</span></label>
+            <input type="email" id="email" name="email" placeholder="sample@example.com" required>
+
+            <span class="field-label">受験予定の試験<span class="req">必須</span></span>
+            <div class="radio-group">
+                <label><input type="radio" name="受験予定の試験" value="Excel VBA スタンダード" required>Excel VBA スタンダード</label>
+                <label><input type="radio" name="受験予定の試験" value="Access VBA スタンダード">Access VBA スタンダード</label>
+                <label><input type="radio" name="受験予定の試験" value="まだ決めていない">まだ決めていない</label>
+            </div>
+
+            <label class="field-label" for="trouble">試験勉強で一番困っていること<span class="req">必須</span></label>
+            <textarea id="trouble" name="試験勉強で一番困っていること" placeholder="例：過去問が公開されていないので、実力の測り方が分からない" required></textarea>
+
+            <span class="field-label">勉強方法について、詳しく話を聞かせてもらえますか（任意）</span>
+            <div class="radio-group">
+                <label><input type="radio" name="勉強方法の聞き取り可否" value="はい">はい</label>
+                <label><input type="radio" name="勉強方法の聞き取り可否" value="いいえ">いいえ</label>
+            </div>
+
+            <button type="submit" class="submit">登録してサンプルを受け取る</button>
+        </form>
+    </div>
+
+    <h2>個人情報の扱い</h2>
+    <ul>
+        <li>入力いただいたメールアドレスと回答内容は、無料サンプルの送付と、学習サービスの案内（続編の公開連絡など）にだけ使います。</li>
+        <li>それ以外の目的では使いません。第三者への提供・販売も行いません。</li>
+        <li>送信には外部のフォーム転送サービス（FormSubmit）を使い、内容は運営者のメールアドレス宛に届きます。</li>
+        <li>案内が不要になった場合は、届いたメールへの返信でその旨をお知らせください。以後の案内を止めます。</li>
+    </ul>
+
+    <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>
+
+<script>
+(function () {
+    'use strict';
+    var form = document.getElementById('sample-form');
+    form.addEventListener('submit', function () {
+        document.getElementById('replyto').value = document.getElementById('email').value;
+    });
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+})();
+</script>
+</body>
+</html>
