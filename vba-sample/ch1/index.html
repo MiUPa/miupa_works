@@ -81,6 +81,12 @@
         a.cta { display: inline-block; margin-top: 1em; padding: .65em 1.8em; background: var(--accent); color: var(--on-accent); border-radius: 999px; text-decoration: none; transition: transform .2s ease, background .2s ease; }
         a.cta:hover { background: var(--accent-strong); transform: translateY(-2px); }
         .note { color: var(--muted); font-size: .85em; }
+        .mini-form { margin-top: 1em; }
+        .mini-label { display: block; font-weight: bold; margin-bottom: .3em; }
+        .mini-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+        .mini-row input[type="email"] { flex: 1 1 220px; font: inherit; padding: .6em .8em; border: 1.5px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+        .mini-row button { font: inherit; padding: .6em 1.6em; background: var(--accent); color: var(--on-accent); border: none; border-radius: 999px; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+        .mini-row button:hover { background: var(--accent-strong); transform: translateY(-2px); }
         a { color: var(--accent-strong); }
         .back { margin-top: 3em; font-size: .9em; }
         @media (prefers-reduced-motion: reduce) {
@@ -109,8 +115,19 @@
     <h2>全章版について</h2>
     <div class="card finish">
         <p class="big" id="finish-line">全10問、お疲れさまでした。</p>
-        <p>このサンプルは第1章だけです。本編は全18章・全153問で、同じ「説明 → 例題 → 問題」の形で続いていきます。全章版に興味がある方は、登録フォームからお知らせください。公開の準備ができたら、メールでご連絡します。</p>
-        <a class="cta" href="https://miupa.jp/vba-sample/">登録フォームへ</a>
+        <p>このサンプルは第1章だけです。本編は全18章・全153問で、同じ「説明 → 例題 → 問題」の形で続いていきます。全章版の準備ができたらメールで案内します。よければ、この場でアドレスを登録しておいてください。</p>
+        <form class="mini-form" action="https://formsubmit.co/41810f91d7d47ca430276fffe9f0f041" method="POST">
+            <input type="hidden" name="_subject" value="VBA全章版の案内希望（第1章ページから）">
+            <input type="hidden" name="_next" value="https://miupa.jp/vba-sample/thanks/">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_replyto" id="mini-replyto" value="">
+            <label class="mini-label" for="mini-email">メールアドレス</label>
+            <div class="mini-row">
+                <input type="email" id="mini-email" name="email" placeholder="sample@example.com" required>
+                <button type="submit">登録する</button>
+            </div>
+        </form>
+        <p class="note">受験予定や困りごとまで伝えたい方は、<a href="https://miupa.jp/vba-sample/">詳しい登録フォーム</a>からどうぞ。</p>
     </div>
 
     <p class="back">← <a href="https://miupa.jp/vba-sample/">全章版の案内登録フォームに戻る</a></p>
@@ -237,6 +254,13 @@ var DATA = {"chapterTitle": "変数とデータ型・宣言", "lead": "変数の
             main.appendChild(card);
         });
     });
+
+    var miniForm = document.querySelector('.mini-form');
+    if (miniForm) {
+        miniForm.addEventListener('submit', function () {
+            document.getElementById('mini-replyto').value = document.getElementById('mini-email').value;
+        });
+    }
 
     updateProgress();
 })();
