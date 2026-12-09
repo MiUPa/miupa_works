@@ -175,19 +175,13 @@ section + section {
     border-top: 1px solid var(--border);
 }
 
-/* Headings — Mincho serif, mirroring the LP theme */
+/* Headings — Gothic (same sans-serif as body). A/Bテスト font-heading-01 を経て
+   2026-12-09 に本人がゴシックで確定（明朝は「AIくさい」ため却下）。 */
 h1, h2 {
-    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho",
-        "Noto Serif JP", Georgia, serif;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-}
-
-/* A/Bテスト font-heading-01（2026-11-25開始）: バリアントB は見出しをゴシック（本文と同じ書体）に */
-html.ab-font-gothic h1,
-html.ab-font-gothic h2 {
     font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN",
         "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
 }
 
 h2 {

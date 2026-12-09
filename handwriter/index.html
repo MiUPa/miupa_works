@@ -138,7 +138,7 @@ a { color: var(--accent); }
     border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 1rem; margin-bottom: 1.4rem;
 }
 .hero h1 {
-    font-family: var(--font-display); font-weight: 600;
+    font-family: var(--font-body); font-weight: 600;
     font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.35; letter-spacing: 0.01em;
     margin-bottom: 1.3rem;
 }
@@ -179,16 +179,14 @@ a { color: var(--accent); }
 section { padding: 3.6rem 0; }
 section.alt { background: var(--surface-muted); }
 .section-eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem; }
-h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.45; margin-bottom: 1rem; }
-/* A/Bテスト font-heading-01（2026-11-25開始）: バリアントB は見出しをゴシック（本文フォント）に */
-html.ab-font-gothic .hero h1, html.ab-font-gothic h2, html.ab-font-gothic .feature-text h3 { font-family: var(--font-body); }
+h2 { font-family: var(--font-body); font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.45; margin-bottom: 1rem; }
 .section-lead { color: var(--muted); max-width: 46em; margin-bottom: 2.2rem; }
 
 .feature-list { display: grid; gap: 4rem; }
 .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem; align-items: center; }
 .feature-row.reverse .feature-text { order: 2; }
 .feature-row.reverse .feature-media { order: 1; }
-.feature-text h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.45rem; line-height: 1.5; margin-bottom: 0.8rem; }
+.feature-text h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.45rem; line-height: 1.5; margin-bottom: 0.8rem; }
 .feature-text p { color: var(--muted); }
 .feature-media .browser-frame img { aspect-ratio: 1280 / 800; object-fit: cover; }
 .feature-media.plain img { border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface); }
