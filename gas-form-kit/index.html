@@ -182,5 +182,12 @@ function processRecord_(record) {
 
     <p class="note">最終更新：2026年12月9日</p>
     <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>
+<script>
+document.querySelectorAll('a[href*="github.com/MiUPa/gas-form-automation-kit"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+        if (typeof gtag === 'function') gtag('event', 'outbound_click', { tool: 'gas-form-kit', dest: 'github' });
+    });
+});
+</script>
 </body>
 </html>

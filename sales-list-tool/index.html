@@ -331,6 +331,7 @@
                 '<table><tr><th>名称</th><th>業種</th><th>郵便番号</th><th>住所</th><th>電話番号</th><th>Webサイト</th></tr>' + rows + '</table>' +
                 '<p class="note">※ プレビューは先頭50件まで表示しています。ダウンロードファイルには全件が入ります。</p>';
             document.getElementById('dl').addEventListener('click', function () {
+                if (typeof gtag === 'function') gtag('event', 'csv_download', { tool: 'sales-list' });
                 var a = document.createElement('a');
                 a.href = URL.createObjectURL(lastCsv);
                 a.download = lastName;
@@ -338,8 +339,10 @@
                 setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
             });
             status.textContent = '完了しました。';
+            if (typeof gtag === 'function') gtag('event', 'sales_search', { result: 'ok', result_count: items.length });
         }).catch(function (e) {
             clearTimeout(timer);
+            if (typeof gtag === 'function') gtag('event', 'sales_search', { result: 'fail' });
             status.textContent = '';
             result.innerHTML = '<p class="err">取得に失敗しました：' + esc(e.name === 'AbortError' ? 'タイムアウトしました。時間をおいて再度お試しください。' : e.message) + '</p>';
         }).finally(function () {

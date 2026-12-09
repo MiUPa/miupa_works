@@ -68,7 +68,8 @@ class EgokoroGame {
      */
     start() {
         if (this.isGameRunning) return;
-        
+
+        if (typeof gtag === 'function') gtag('event', 'egokoro_start', {});
         this.isGameRunning = true;
         this.remainingTime = this.gameTime;
         this.readyForNextTopic = false;
@@ -193,7 +194,8 @@ class EgokoroGame {
     _gameOver() {
         this.isGameRunning = false;
         this._stopTimer();
-        
+
+        if (typeof gtag === 'function') gtag('event', 'egokoro_complete', { correct_count: this.score, topic_count: this.topicCount });
         const accuracy = this.score / this.topicCount;
         const evaluation = this._evaluateAccuracy(accuracy);
         

@@ -669,6 +669,7 @@ var ci = 0;
 input.items.forEach(function (it) { if (!(it.name in colorMap)) colorMap[it.name] = PALETTE[ci++ % PALETTE.length];});
 st.textContent = '計算が終わりました。';
 renderResult();
+if (typeof gtag === 'function') gtag('event', 'calc_run', { item_types: input.items.length, total_qty: input.items.reduce(function (s, it) { return s + it.qty; }, 0), bin_count: lastResult.bins.length, via_share: location.hash.indexOf('#s=') === 0 });
 var rc = $('result-card');
 if (rc) rc.scrollIntoView();
 }, 30);

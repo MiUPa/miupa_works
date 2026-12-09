@@ -445,5 +445,20 @@ crossorigin="anonymous"></script>
 
 <script src="assets/js/ab.js"></script>
 <script src="assets/js/contact.js"></script>
+<script>
+(function () {
+    var tools = ['truck-loading', 'pdf-invoice-csv', 'sales-list-tool', 'gas-form-kit', 'vba-sample', 'handwriter', 'mercari-compare', 'projects/egokoroChecker'];
+    document.querySelectorAll('a[href]').forEach(function (a) {
+        var href = a.getAttribute('href');
+        tools.forEach(function (t) {
+            if (href === t + '/' || href === 'https://miupa.jp/' + t + '/') {
+                a.addEventListener('click', function () {
+                    if (typeof gtag === 'function') gtag('event', 'tool_open', { tool: t });
+                });
+            }
+        });
+    });
+})();
+</script>
 </body>
 </html>

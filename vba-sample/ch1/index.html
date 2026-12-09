@@ -250,6 +250,7 @@ var DATA = {"chapterTitle": "変数とデータ型・宣言", "lead": "変数の
         progressBar.style.width = (total ? (answered / total * 100) : 0) + '%';
         if (answered === total) {
             finishLine.textContent = '全' + total + '問、お疲れさまでした。正解は ' + correctCount + ' / ' + total + ' でした。';
+            if (typeof gtag === 'function') gtag('event', 'quiz_complete', { quiz: 'vba-ch1', correct_count: correctCount, total_count: total });
         }
     }
 
@@ -328,6 +329,7 @@ var DATA = {"chapterTitle": "変数とデータ型・宣言", "lead": "変数の
                     if (done) return;
                     done = true;
                     answered += 1;
+                    if (answered === 1 && typeof gtag === 'function') gtag('event', 'quiz_start', { quiz: 'vba-ch1' });
                     var isCorrect = (ci === q.correct);
                     if (isCorrect) correctCount += 1;
                     var buttons = choices.querySelectorAll('button.choice');
@@ -362,6 +364,7 @@ var DATA = {"chapterTitle": "変数とデータ型・宣言", "lead": "変数の
     var miniForm = document.querySelector('.mini-form');
     if (miniForm) {
         miniForm.addEventListener('submit', function () {
+            if (typeof gtag === 'function') gtag('event', 'sample_request', { source: 'vba-ch1' });
             document.getElementById('mini-replyto').value = document.getElementById('mini-email').value;
         });
     }

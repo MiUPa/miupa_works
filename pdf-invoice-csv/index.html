@@ -249,6 +249,7 @@
         if (!table.rows.length) {
             result.innerHTML = '<p class="err">表を抽出できませんでした。テキスト埋め込み型のPDFかどうかをご確認ください。</p>';
             status.textContent = '';
+            if (typeof gtag === 'function') gtag('event', 'pdf_convert', { result: 'fail' });
             return;
         }
         var html = '<h2>抽出結果（' + esc(fileName) + '）</h2>';
@@ -266,6 +267,7 @@
         result.innerHTML = html;
         lastCsv = new Blob([toCsv(table.rows)], { type: 'text/csv;charset=utf-8' });
         document.getElementById('dl').addEventListener('click', function () {
+            if (typeof gtag === 'function') gtag('event', 'csv_download', { tool: 'pdf-invoice-csv' });
             var a = document.createElement('a');
             a.href = URL.createObjectURL(lastCsv);
             a.download = lastName;
@@ -273,6 +275,7 @@
             setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
         });
         status.textContent = '完了しました。';
+        if (typeof gtag === 'function') gtag('event', 'pdf_convert', { result: 'ok', row_count: table.rows.length, has_header: !!table.header });
     }
 
     function process(arrayBuffer, fileName) {

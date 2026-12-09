@@ -228,6 +228,7 @@
     document.documentElement.classList.add('js');
     var form = document.getElementById('sample-form');
     form.addEventListener('submit', function () {
+        if (typeof gtag === 'function') gtag('event', 'sample_request', { source: 'vba-sample-index' });
         document.getElementById('replyto').value = document.getElementById('email').value;
     });
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
