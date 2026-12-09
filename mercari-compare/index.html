@@ -92,39 +92,39 @@ gtag('config', 'G-3Q0TK9GK8H');
 </script>
 
 <link rel="stylesheet" href="../assets/css/main.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D97757'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3562'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 /* このLP専用のライトテーマ（Anthropic風の温かいパレット）。
    共有 main.css の prefers-color-scheme: dark を、このページでは効かせない。 */
 html { color-scheme: light only; }
 :root {
-    --bg: #FAF9F5;
+    --bg: #FFFFFF;
     --surface: #FFFFFF;
-    --surface-2: #F0EEE6;
-    --text: #1F1E1D;
-    --muted: #6B6963;
-    --accent: #D97757;
-    --accent-strong: #C15F3C;
+    --surface-2: #EEF1F4;
+    --text: #1B1E23;
+    --muted: #5F6871;
+    --accent: #2563A8;
+    --accent-strong: #0F3562;
     --on-accent: #FFFFFF;
-    --border: #E8E4DA;
-    --shadow: 0 2px 14px rgba(31, 30, 29, 0.07);
+    --border: #D9DEE4;
+    --shadow: 0 2px 14px rgba(27, 30, 35, 0.07);
     --radius: 16px;
 }
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #FAF9F5;
+        --bg: #FFFFFF;
         --surface: #FFFFFF;
-        --surface-2: #F0EEE6;
-        --text: #1F1E1D;
-        --muted: #6B6963;
-        --accent: #D97757;
-        --accent-strong: #C15F3C;
+        --surface-2: #EEF1F4;
+        --text: #1B1E23;
+        --muted: #5F6871;
+        --accent: #2563A8;
+        --accent-strong: #0F3562;
         --on-accent: #FFFFFF;
-        --border: #E8E4DA;
-        --shadow: 0 2px 14px rgba(31, 30, 29, 0.07);
+        --border: #D9DEE4;
+        --shadow: 0 2px 14px rgba(27, 30, 35, 0.07);
     }
 }
-body { background: #FAF9F5; color: #1F1E1D; line-height: 1.9; }
+body { background: #FFFFFF; color: #1B1E23; line-height: 1.9; }
 a { color: var(--accent-strong); }
 .button { color: #FFFFFF; }
 .button:hover { color: #FFFFFF; }
@@ -138,9 +138,9 @@ h1, h2 { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothi
 .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
 @media (min-width: 920px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; } }
 .hero-note { color: var(--muted); font-size: 0.92rem; margin-top: 1rem; }
-.browser-frame { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 44px rgba(31, 30, 29, 0.12); overflow: hidden; }
+.browser-frame { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 44px rgba(27, 30, 35, 0.12); overflow: hidden; }
 .browser-bar { display: flex; gap: 0.45rem; padding: 0.7rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
-.browser-bar span { width: 11px; height: 11px; border-radius: 50%; background: #DAD4C4; display: block; }
+.browser-bar span { width: 11px; height: 11px; border-radius: 50%; background: #C9D1D9; display: block; }
 .browser-bar span:first-child { background: var(--accent); }
 .browser-frame img { display: block; width: 100%; height: auto; }
 .shot-caption { color: var(--muted); font-size: 0.88rem; margin-top: 0.8rem; text-align: center; }
@@ -178,29 +178,29 @@ footer { background: transparent; }
 .anim .reveal.in { opacity: 1; transform: translateY(0); }
 /* カードのホバーで浮き上がる */
 .feature-card, .step-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-.feature-card:hover, .step-card:hover { box-shadow: 0 16px 32px rgba(31,30,29,.13); border-color: #DDD5C2; }
+.feature-card:hover, .step-card:hover { box-shadow: 0 16px 32px rgba(27,30,35,.13); border-color: #B9C6D2; }
 /* ステップの順次ハイライト */
 .step-card .step-num { border-radius: 999px; padding: .15rem .65rem; transition: background .35s ease, color .35s ease; }
-.step-card.lit { border-color: var(--accent); box-shadow: 0 14px 30px rgba(217,119,87,.20); }
+.step-card.lit { border-color: var(--accent); box-shadow: 0 14px 30px rgba(37,99,168,.20); }
 .step-card.lit .step-num { background: var(--accent); color: #FFFFFF; }
 /* CTA：ホバーで浮く＋光沢、主ボタンは影が静かに呼吸する */
 .button { position: relative; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, background .2s ease, border-color .2s ease, color .2s ease; }
-.button:hover { box-shadow: 0 10px 22px rgba(31,30,29,.16); }
+.button:hover { box-shadow: 0 10px 22px rgba(27,30,35,.16); }
 .hero-actions .button:not(.button-ghost):hover, .cta-band .button:hover { animation: none; }
 /* ヒーローのデモ演出（サンプル表示のオーバーレイ） */
 .hero-visual { position: relative; }
 .demo-overlay { position: absolute; right: 8px; bottom: 56px; width: min(236px, 60%); display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; pointer-events: none; z-index: 3; }
-.demo-tag { align-self: flex-start; background: rgba(31,30,29,.78); color: #FFFFFF; font-size: .68rem; line-height: 1.5; padding: .15rem .6rem; border-radius: 999px; letter-spacing: .04em; }
-.demo-badge { display: inline-flex; align-items: baseline; gap: .45rem; background: var(--accent); color: #FFFFFF; border-radius: 999px; padding: .45rem .95rem; box-shadow: 0 10px 24px rgba(217,119,87,.45); opacity: 0; transform: scale(.55); transition: opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.demo-tag { align-self: flex-start; background: rgba(27,30,35,.78); color: #FFFFFF; font-size: .68rem; line-height: 1.5; padding: .15rem .6rem; border-radius: 999px; letter-spacing: .04em; }
+.demo-badge { display: inline-flex; align-items: baseline; gap: .45rem; background: var(--accent); color: #FFFFFF; border-radius: 999px; padding: .45rem .95rem; box-shadow: 0 10px 24px rgba(37,99,168,.45); opacity: 0; transform: scale(.55); transition: opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
 .demo-badge .demo-badge-label { font-size: .72rem; font-weight: 600; letter-spacing: .06em; }
 .demo-badge .demo-badge-num { font-size: 1.05rem; font-weight: 700; }
-.demo-card { width: 100%; display: flex; align-items: center; gap: .6rem; background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 24px rgba(31,30,29,.13); padding: .5rem .65rem; opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1); }
+.demo-card { width: 100%; display: flex; align-items: center; gap: .6rem; background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 24px rgba(27,30,35,.13); padding: .5rem .65rem; opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1); }
 .demo-card.on, .demo-badge.on { opacity: 1; }
 .demo-card.on { transform: translateY(0); }
 .demo-badge.on { transform: scale(1); }
 .demo-thumb { flex: none; width: 38px; height: 38px; border-radius: 8px; }
-.demo-thumb.t1 { background: linear-gradient(135deg, #F3D9C8, #E8A87C); }
-.demo-thumb.t2 { background: linear-gradient(135deg, #DCE8D8, #9DBE9C); }
+.demo-thumb.t1 { background: #C7D5E2; }
+.demo-thumb.t2 { background: #C2D4BA; }
 .demo-lines { display: flex; flex-direction: column; line-height: 1.45; min-width: 0; }
 .demo-name { font-size: .78rem; font-weight: 600; color: var(--text); white-space: nowrap; }
 .demo-price { font-size: .82rem; font-weight: 700; color: var(--accent-strong); }

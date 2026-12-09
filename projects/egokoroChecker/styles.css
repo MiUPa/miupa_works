@@ -1,9 +1,9 @@
 :root {
     color-scheme: light only;
-    --primary-color: #D97757;
-    --secondary-color: #C15F3C;
-    --text-color: #1F1E1D;
-    --background-color: #FAF9F5;
+    --primary-color: #2563A8;
+    --secondary-color: #0F3562;
+    --text-color: #1B1E23;
+    --background-color: #FFFFFF;
     --container-background: #FFFFFF;
     --error-color: #b3261e;
     --success-color: #4C956C;
@@ -166,7 +166,7 @@ canvas {
 }
 
 .btn-resume:hover {
-    background-color: #C15F3C;
+    background-color: #0F3562;
 }
 
 .status, .error {
@@ -180,7 +180,7 @@ canvas {
 .status {
     background-color: var(--container-background);
     color: var(--text-color);
-    border: 1px solid #E8E4DA;
+    border: 1px solid #D9DEE4;
 }
 
 .error {
@@ -191,7 +191,7 @@ canvas {
 footer {
     background-color: var(--container-background);
     padding: 1rem;
-    border-top: 1px solid #E8E4DA;
+    border-top: 1px solid #D9DEE4;
     margin-top: 2rem;
 }
 
@@ -205,7 +205,7 @@ footer {
 
 .footer-section {
     font-size: 0.9rem;
-    color: #6B6963;
+    color: #5F6871;
 }
 
 .privacy-notice {
@@ -252,7 +252,7 @@ footer {
 
 .mode-description {
     font-size: 0.9rem;
-    color: #6B6963;
+    color: #5F6871;
     margin: 0.5rem 0 1.5rem;
     font-style: italic;
     max-width: 80%;
@@ -262,7 +262,7 @@ footer {
 
 /* 遊び方セクションのスタイル */
 .how-to-play {
-    background-color: #F0EEE6;
+    background-color: #EEF1F4;
     border-radius: 8px;
     padding: 1rem 1.5rem;
     margin: 1rem auto;
@@ -289,7 +289,7 @@ footer {
 
 .how-to-play .tip {
     font-style: italic;
-    color: #6B6963;
+    color: #5F6871;
     font-size: 0.9rem;
     text-align: center;
     margin-top: 0.8rem;
@@ -298,7 +298,7 @@ footer {
 .select {
     padding: 0.5rem;
     border-radius: 4px;
-    border: 1px solid #E8E4DA;
+    border: 1px solid #D9DEE4;
     background-color: white;
     font-size: 1rem;
 }
@@ -318,17 +318,17 @@ footer {
 }
 
 .btn-primary:hover {
-    background-color: #C15F3C;
+    background-color: #0F3562;
 }
 
 .btn-secondary {
-    background-color: #F0EEE6;
+    background-color: #EEF1F4;
     color: var(--text-color);
-    border: 1px solid #E8E4DA;
+    border: 1px solid #D9DEE4;
 }
 
 .btn-secondary:hover {
-    background-color: #E8E4DA;
+    background-color: #D9DEE4;
 }
 
 .game-info {
@@ -350,7 +350,7 @@ footer {
     justify-content: space-between;
     margin-top: 1rem;
     padding: 0.5rem;
-    background-color: #F0EEE6;
+    background-color: #EEF1F4;
     border-radius: 4px;
 }
 
