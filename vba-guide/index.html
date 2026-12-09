@@ -103,12 +103,12 @@
         h1 { font-size: 1.55rem; line-height: 1.45; margin: 0 0 .8rem; }
         h2 { font-size: 1.18rem; margin: 2.4em 0 .7em; border-left: 4px solid var(--accent-strong); padding-left: .55em; line-height: 1.5; }
         body > h2:last-of-type { font-size: 1rem; border-left: none; padding-left: 0; margin-top: 3em; }
+        h3.step { font-size: 1.02rem; font-weight: bold; margin: 1.6em 0 .25em; }
         .site-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: .8em 0; margin-bottom: 1.8em; font-size: .95em; }
         .site-bar .brand { font-weight: bold; font-size: 1.15em; color: var(--text); text-decoration: none; }
         .site-bar nav a { margin-left: 1.2em; text-decoration: none; color: var(--accent-strong); }
-        .eyebrow { color: var(--accent); font-size: .8rem; font-weight: bold; letter-spacing: .02em; margin: 0 0 .4rem; }
+        .dateline { color: var(--muted); font-size: .85em; margin: 0 0 .5rem; }
         .lead { margin: 0 0 1.2rem; }
-        .card { border-left: 3px solid var(--accent); padding: .3em 0 .3em 1.3em; margin: 1.8em 0; }
         table.spec { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
         table.spec th, table.spec td { text-align: left; padding: .65em 1em; border-bottom: 1px solid var(--border); vertical-align: top; }
         table.spec tr:last-child th, table.spec tr:last-child td { border-bottom: none; }
@@ -118,12 +118,17 @@
         .note { color: var(--muted); font-size: .85em; }
         a { color: var(--accent-strong); }
         .back { margin-top: 3em; font-size: .9em; }
-        .related-tools { margin-top: 2.5em; }
-        .related-list { list-style: none; padding: 0; margin: 0; }
-        .related-list li { padding: .55em 0; border-top: 1px solid var(--border); }
-        .related-list li:first-child { border-top: none; padding-top: 0; }
-        .related-list a { font-weight: bold; }
-        .related-list p { margin: .15em 0 0; font-size: .88em; color: var(--muted); }
+        .memo { background: var(--surface-2); padding: .9em 1.2em; margin: 1.8em 0; }
+        .memo p { margin: .4em 0; }
+        .memo .memo-title { font-weight: bold; margin-top: 0; }
+        img.screen { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+        img.screen-sm { max-width: 600px; }
+        .next-list { padding-left: 1.4em; margin: .6em 0 0; }
+        .next-list li { margin: .9em 0; }
+        .next-list p { margin: .2em 0 0; font-size: .9em; color: var(--muted); }
+        .tool-links { list-style: none; padding: 0; margin: .4em 0 0; font-size: .92em; }
+        .tool-links li { padding: .3em 0; border-top: 1px solid var(--border); }
+        .tool-links .desc { color: var(--muted); font-size: .88em; }
 
         figure.fig { margin: 1.1em 0 1.4em; }
         figure.fig svg { display: block; width: 100%; height: auto; }
@@ -135,9 +140,8 @@
         .mini-scope { display: grid; grid-template-columns: 1fr 1fr; gap: .1em 2em; margin: .6em 0 0; padding: 0; list-style: none; font-size: .92em; }
         .mini-scope li { padding: .3em 0; border-bottom: 1px solid var(--border); }
         .mini-scope strong { color: var(--accent-strong); font-weight: bold; margin-right: .5em; }
-        .browser-frame { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); margin: 1em 0 .4em; }
-        .browser-frame .bf-bar { background: var(--surface-2); border-bottom: 1px solid var(--border); padding: .35em .9em; font-size: .78em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .browser-frame img { display: block; width: 100%; height: auto; }
+        .materials { margin: .6em 0 0; padding-left: 1.2em; }
+        .materials li { margin: .35em 0; }
         .qa p { margin: .9em 0; }
         @media (max-width: 560px) {
             table.spec th { width: 7em; white-space: normal; }
@@ -151,11 +155,11 @@
         <nav><a href="https://miupa.jp/#works">Works</a><a href="https://miupa.jp/#contact">Contact</a></nav>
     </div>
 
-    <p class="eyebrow">Exam Guide</p>
+    <p class="dateline">最終更新：2026年12月9日／公式情報の確認日：2026年12月9日</p>
     <h1>VBAエキスパート Excel VBA スタンダード<br>対策ガイド</h1>
-    <p class="lead">過去問が出ていない試験です。手がかりは、公式が出している「出る範囲」と、無料のサンプル問題だけ。試験の大事な数字と、私が実際にやっている勉強の進め方を、図でまとめました。</p>
+    <p class="lead">過去問が出ていない試験です。手がかりは、公式が出している「出る範囲」と、無料のサンプル問題だけ。試験の大事な数字と、私が実際にやっている勉強の進め方をまとめました。</p>
 
-    <h2>どんな試験か</h2>
+    <h2>1. どんな試験か</h2>
     <figure class="fig">
         <svg viewBox="0 0 800 196" role="img" aria-label="合格点は1000点満点で700点。40問を50分で解くので1問あたり約75秒">
             <text class="svg-s" x="20" y="22">点数（1000点満点）</text>
@@ -175,82 +179,17 @@
         </svg>
         <figcaption>合格は700点以上です。なお、問題が新しくなると合格の点数が変わることもある、と公式のページに書かれています。</figcaption>
     </figure>
-    <figure class="fig">
-        <svg viewBox="0 0 800 128" role="img" aria-label="問題の形は選択式、ドロップダウン、穴埋め記述の3種類">
-            <g>
-                <circle cx="46" cy="26" r="8" fill="var(--accent)"/>
-                <rect x="66" y="21" width="120" height="9" rx="4" fill="var(--surface-2)"/>
-                <circle cx="46" cy="56" r="8" fill="none" stroke="var(--accent)" stroke-width="2"/>
-                <rect x="66" y="51" width="88" height="9" rx="4" fill="var(--surface-2)"/>
-                <circle cx="46" cy="86" r="8" fill="none" stroke="var(--accent)" stroke-width="2"/>
-                <rect x="66" y="81" width="104" height="9" rx="4" fill="var(--surface-2)"/>
-                <text class="svg-bw" x="110" y="122" text-anchor="middle">選択式</text>
-            </g>
-            <g>
-                <rect x="305" y="30" width="190" height="40" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-                <rect x="321" y="45" width="110" height="10" rx="5" fill="var(--surface-2)"/>
-                <path d="M462 44 l10 12 l10 -12 z" fill="var(--accent)"/>
-                <text class="svg-bw" x="400" y="122" text-anchor="middle">ドロップダウン</text>
-            </g>
-            <g>
-                <rect x="575" y="30" width="205" height="40" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
-                <text x="591" y="57" font-size="16" fill="var(--text)" font-family="ui-monospace, Menlo, Consolas, monospace">Dim x As</text>
-                <rect x="676" y="40" width="12" height="22" fill="var(--accent)"/>
-                <line x1="694" y1="58" x2="762" y2="58" stroke="var(--muted)" stroke-width="2"/>
-                <text class="svg-bw" x="677" y="122" text-anchor="middle">穴埋め記述</text>
-            </g>
-        </svg>
-        <figcaption>ドロップダウンは、出てきた候補の中から1つ選ぶ形です。穴埋め記述は、コードや関数を自分でキーボードで打つ問題です。</figcaption>
-    </figure>
     <table class="spec">
         <tr><th>科目</th><td>Excel VBA スタンダード（VBAエキスパート）</td></tr>
+        <tr><th>出題形式</th><td>選択式／ドロップダウン（候補から1つ選ぶ）／穴埋め記述（コードや関数をキーボードで入力）</td></tr>
         <tr><th>受験料</th><td>14,850円（税込）／割引制度の対象なら13,420円</td></tr>
         <tr><th>合否の発表</th><td>試験終了直後に画面表示（点数・合否）。分野ごとの点数の割合入り結果レポートも当日受け取り</td></tr>
         <tr><th>申込み</th><td>試験を受けられる教室（パソコンスクールなど）へ直接申込み。事前にオデッセイIDの登録（無料）が必要</td></tr>
     </table>
     <p class="note">出典：オデッセイ コミュニケーションズの「Excel VBA スタンダード」のページ（2026年12月9日に確認）。</p>
 
-    <h2>出る範囲</h2>
+    <h2>2. 出る範囲</h2>
     <p>公式が決めている出る範囲は、大きな分け方で10個です。</p>
-    <figure class="fig">
-        <svg viewBox="0 0 800 196" role="img" aria-label="出る範囲の大きな分け方10個の図">
-            <g>
-                <rect x="20" y="8" width="144" height="80" rx="8" fill="var(--surface-2)"/>
-                <text class="svg-s" x="32" y="32">1</text>
-                <text class="svg-bw" x="92" y="62" text-anchor="middle">プロシージャ</text>
-                <rect x="172" y="8" width="144" height="80" rx="8" fill="var(--accent-soft)"/>
-                <text class="svg-s" x="184" y="32">2</text>
-                <text class="svg-bw" x="244" y="62" text-anchor="middle">変数の活用</text>
-                <rect x="324" y="8" width="144" height="80" rx="8" fill="var(--surface-2)"/>
-                <text class="svg-s" x="336" y="32">3</text>
-                <text class="svg-bw" x="396" y="62" text-anchor="middle">ステートメント</text>
-                <rect x="476" y="8" width="144" height="80" rx="8" fill="var(--accent-soft)"/>
-                <text class="svg-s" x="488" y="32">4</text>
-                <text class="svg-bw" x="548" y="62" text-anchor="middle">ファイルの操作</text>
-                <rect x="628" y="8" width="144" height="80" rx="8" fill="var(--surface-2)"/>
-                <text class="svg-s" x="640" y="32">5</text>
-                <text class="svg-bw" x="700" y="54" text-anchor="middle">ワークシート</text>
-                <text class="svg-bw" x="700" y="74" text-anchor="middle">関数</text>
-                <rect x="20" y="100" width="144" height="80" rx="8" fill="var(--accent-soft)"/>
-                <text class="svg-s" x="32" y="124">6</text>
-                <text class="svg-bw" x="92" y="136" text-anchor="middle">検索と</text>
-                <text class="svg-bw" x="92" y="156" text-anchor="middle">オートフィルター</text>
-                <rect x="172" y="100" width="144" height="80" rx="8" fill="var(--surface-2)"/>
-                <text class="svg-s" x="184" y="124">7</text>
-                <text class="svg-bw" x="244" y="136" text-anchor="middle">データの</text>
-                <text class="svg-bw" x="244" y="156" text-anchor="middle">並べ替え</text>
-                <rect x="324" y="100" width="144" height="80" rx="8" fill="var(--accent-soft)"/>
-                <text class="svg-s" x="336" y="124">8</text>
-                <text class="svg-bw" x="396" y="154" text-anchor="middle">テーブルの操作</text>
-                <rect x="476" y="100" width="144" height="80" rx="8" fill="var(--surface-2)"/>
-                <text class="svg-s" x="488" y="124">9</text>
-                <text class="svg-bw" x="548" y="154" text-anchor="middle">エラー対策</text>
-                <rect x="628" y="100" width="144" height="80" rx="8" fill="var(--accent-soft)"/>
-                <text class="svg-s" x="640" y="124">10</text>
-                <text class="svg-bw" x="700" y="154" text-anchor="middle">デバッグ</text>
-            </g>
-        </svg>
-    </figure>
     <ul class="mini-scope">
         <li><strong>プロシージャ</strong>処理をひとまとめにしたもののこと。Call、Functionプロシージャ</li>
         <li><strong>変数の活用</strong>数字や文字を入れておく「変数」の使い方。配列、オブジェクト変数、合計を出す処理</li>
@@ -263,82 +202,64 @@
         <li><strong>エラー対策</strong>エラーが出たときの処理（On Error）。エラーが出ないようにデータを整える方法</li>
         <li><strong>デバッグ</strong>まちがい探しのやり方。Debug.Print、イミディエイトウィンドウ（命令をその場で試せる画面）、ステップ実行</li>
     </ul>
-    <p>ベーシック（下の級）で習ったことを深くした内容に、配列・検索・並べ替え・テーブル操作・エラー対策が加わります。</p>
+    <p>ベーシック（下の級）で習ったことを深くした内容に、配列・検索・並べ替え・テーブル操作・エラー対策が加わります。試しに解いてみたい人は、<a href="https://miupa.jp/vba-sample/ch1/">第1章の無料サンプル（変数とデータ型・宣言、全10問）</a>からどうぞ。この章は「変数の活用」の土台になります。</p>
 
-    <h2>過去問はない</h2>
-    <figure class="fig">
-        <svg viewBox="0 0 800 168" role="img" aria-label="過去問は出ていない。代わりに使える公式の教材はサンプル問題と公式テキストの2つ">
-            <rect x="30" y="24" width="150" height="92" rx="8" fill="var(--surface-2)" stroke="var(--border)"/>
-            <line x1="82" y1="52" x2="128" y2="88" stroke="var(--accent-strong)" stroke-width="6" stroke-linecap="round"/>
-            <line x1="128" y1="52" x2="82" y2="88" stroke="var(--accent-strong)" stroke-width="6" stroke-linecap="round"/>
-            <text class="svg-bw" x="105" y="146" text-anchor="middle">過去問：公開なし</text>
-            <path d="M196 70 h44 m0 0 l-12 -10 m12 10 l-12 10" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="262" y="24" width="218" height="92" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-            <rect x="282" y="44" width="120" height="10" rx="5" fill="var(--surface-2)"/>
-            <rect x="282" y="64" width="150" height="10" rx="5" fill="var(--surface-2)"/>
-            <rect x="282" y="84" width="96" height="10" rx="5" fill="var(--surface-2)"/>
-            <text class="svg-bw" x="371" y="146" text-anchor="middle">サンプル問題 9〜10問・無料</text>
-            <rect x="512" y="24" width="248" height="92" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-            <rect x="532" y="44" width="140" height="10" rx="5" fill="var(--surface-2)"/>
-            <rect x="532" y="64" width="170" height="10" rx="5" fill="var(--surface-2)"/>
-            <rect x="532" y="84" width="110" height="10" rx="5" fill="var(--surface-2)"/>
-            <text class="svg-bw" x="636" y="146" text-anchor="middle">公式テキスト 204ページ・3,300円</text>
-        </svg>
-    </figure>
+    <h2>3. 過去問はない</h2>
     <p>公式の『よくある質問』に『過去問題は公開しておりません』と、はっきり書かれています。探しても出てこないのは、そういう決まりだからです。だから勉強は、出る範囲に合わせて練習問題を解いていく形になります。本屋で売っている対策の本は、公式サイトでも紹介されています。</p>
+    <p>公式が出している教材は、この2つだけです。</p>
+    <ul class="materials">
+        <li><strong><a href="https://vbae.odyssey-com.co.jp/study/sample.html">サンプル問題</a></strong>：1科目9〜10問・無料。問題の形を確認する用</li>
+        <li><strong>公式テキスト</strong>：204ページ・3,300円</li>
+    </ul>
 
-    <h2>勉強の進め方</h2>
-    <p>私がこの試験のために使っている進め方です。</p>
-    <figure class="fig">
-        <svg viewBox="0 0 800 112" role="img" aria-label="勉強の4ステップ：サンプルで問題の形を確認、大事な点を学ぶ、練習問題を解く、模擬テストで測る">
-            <rect x="10" y="24" width="170" height="64" rx="10" fill="var(--accent-soft)"/>
-            <circle cx="34" cy="24" r="13" fill="var(--accent)"/>
-            <text x="34" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">1</text>
-            <text class="svg-bw" x="95" y="63" text-anchor="middle">サンプルで形を確認</text>
-            <path d="M186 56 h16 m0 0 l-7 -7 m7 7 l-7 7" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="217" y="24" width="170" height="64" rx="10" fill="var(--surface-2)"/>
-            <circle cx="241" cy="24" r="13" fill="var(--accent)"/>
-            <text x="241" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">2</text>
-            <text class="svg-bw" x="302" y="63" text-anchor="middle">大事な点を学ぶ</text>
-            <path d="M393 56 h16 m0 0 l-7 -7 m7 7 l-7 7" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="424" y="24" width="170" height="64" rx="10" fill="var(--accent-soft)"/>
-            <circle cx="448" cy="24" r="13" fill="var(--accent)"/>
-            <text x="448" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">3</text>
-            <text class="svg-bw" x="509" y="63" text-anchor="middle">練習問題を解く</text>
-            <path d="M600 56 h16 m0 0 l-7 -7 m7 7 l-7 7" stroke="var(--accent)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="631" y="24" width="160" height="64" rx="10" fill="var(--surface-2)"/>
-            <circle cx="655" cy="24" r="13" fill="var(--accent)"/>
-            <text x="655" y="30" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">4</text>
-            <text class="svg-bw" x="711" y="63" text-anchor="middle">模擬テストで測る</text>
-        </svg>
-        <figcaption>最後の模擬テストは、本番と同じ40問・50分で解きます。練習問題はひと通り解き終えてから受けます。</figcaption>
-    </figure>
-    <figure class="fig">
-        <svg viewBox="0 0 800 118" role="img" aria-label="模擬テストで初めて解いたときの正答率のバー。合格ラインは70%、自分の申込ラインは80%">
-            <text class="svg-t" x="552" y="24" text-anchor="middle">合格ライン 70%</text>
-            <text class="svg-b" x="715" y="24" text-anchor="middle">申込ライン 80%</text>
-            <rect x="20" y="36" width="760" height="26" rx="6" fill="var(--surface-2)"/>
-            <path d="M628 36 h146 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-146 z" fill="var(--accent)"/>
-            <line x1="552" y1="30" x2="552" y2="68" stroke="var(--text)" stroke-width="2.5"/>
-            <text class="svg-t" x="20" y="92">0%</text>
-            <text class="svg-t" x="780" y="92" text-anchor="end">100%</text>
-        </svg>
-    </figure>
-    <p>見るのは、<strong>初めて解いたときの正答率</strong>です。まちがえた問題をくり返して出した100%は、本当の力には入れていません。本番では緊張したり、時間が足りなくなったりして、点数は下がりやすいです。だから私は、初めて解いて8割を超えたら申し込む、と決めています。7割ちょうどでは申し込みません。</p>
+    <h2>4. 勉強の進め方</h2>
+    <p>私がこの試験のために使っている進め方です。4つのステップに分けています。</p>
 
-    <div class="card">
-        <p style="margin-top:0"><strong>無料サンプル問題（第1章）</strong></p>
-        <p>出る範囲に合わせて作った一問一答です。第1章「変数とデータ型・宣言」の全10問。実際の画面はこんな感じです。</p>
-        <div class="browser-frame">
-            <div class="bf-bar">miupa.jp/vba-sample/ch1/</div>
-            <img src="ch1-screen.png" width="1280" height="1500" alt="無料サンプル第1章の実際の画面。大事な点の図解と問題1問が出ている">
-        </div>
-        <p class="note">大事な点の図解 → 例題 → 問題1問、の順に進みます。答えを選ぶと、その場で正解と説明が出ます。</p>
-        <p><a class="cta" href="https://miupa.jp/vba-sample/ch1/">第1章を解く（全10問・無料）</a></p>
-        <p class="note">問題集の案内と、全章版の申し込みフォームは <a href="https://miupa.jp/vba-sample/">VBAエキスパート一問一答のページ</a> にあります。</p>
+    <h3 class="step">ステップ1　サンプルで形を確認</h3>
+    <p>まず公式のサンプル問題（9〜10問）を解いて、選択式・ドロップダウン・穴埋め記述の3つの形に慣れます。穴埋め記述だけは、選ぶのではなく自分で打つので、最初に体験しておく価値があります。</p>
+
+    <h3 class="step">ステップ2　大事な点を学ぶ</h3>
+    <p>出る範囲の10分類に沿って、大事な点を1つずつ学びます。広く浅くではなく、分類ごとに「何を聞かれるか」を先に押さえます。</p>
+
+    <h3 class="step">ステップ3　練習問題を解く</h3>
+    <p>練習問題をひと通り解きます。間違えた問題は、その場で理由を確認します。私が使っている<a href="https://miupa.jp/vba-sample/">一問一答の問題集</a>は、要点の説明 → 例題 → 問題1問の順で進む形です。</p>
+
+    <h3 class="step">ステップ4　模擬テストで測る</h3>
+    <p>最後に、本番と同じ40問・50分で模擬テストを解きます。練習問題をひと通り解き終えてから受けるのが前提です。</p>
+
+    <figure class="fig">
+        <svg viewBox="0 0 800 168" role="img" aria-label="模擬テストの初回正答率の数直線。私の現在地は60パーセント（予想問題1の初回で20問中12問）、合格ラインは70パーセント、申込ラインは80パーセント">
+            <text class="svg-t" x="528" y="30" text-anchor="end">合格ライン 70%</text>
+            <text class="svg-b" x="612" y="30">申込ライン 80%</text>
+            <line x1="536" y1="40" x2="536" y2="112" stroke="var(--text)" stroke-width="2.5"/>
+            <line x1="604" y1="40" x2="604" y2="112" stroke="var(--accent-strong)" stroke-width="2.5"/>
+            <line x1="60" y1="84" x2="740" y2="84" stroke="var(--border)" stroke-width="4"/>
+            <line x1="60" y1="76" x2="60" y2="92" stroke="var(--muted)" stroke-width="2"/>
+            <line x1="740" y1="76" x2="740" y2="92" stroke="var(--muted)" stroke-width="2"/>
+            <circle cx="468" cy="84" r="10" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text class="svg-b" x="468" y="126" text-anchor="middle">私の現在地 60%</text>
+            <text class="svg-s" x="468" y="150" text-anchor="middle">予想問題①の初回：20問中12問</text>
+            <text class="svg-t" x="60" y="126" text-anchor="middle">0%</text>
+            <text class="svg-t" x="740" y="126" text-anchor="middle">100%</text>
+        </svg>
+        <figcaption>見るのは、初めて解いたときの正答率です。私の現在地は60%で、申込ラインの80%にはまだ届いていません。</figcaption>
+    </figure>
+    <p>まちがえた問題をくり返して出した100%は、本当の力には入れていません。本番では緊張したり、時間が足りなくなったりして、点数は下がりやすいです。だから私は、初めて解いて8割を超えたら申し込む、と決めています。7割ちょうどでは申し込みません。</p>
+
+    <div class="memo">
+        <p class="memo-title">運営者のメモ</p>
+        <p>この進め方は、私自身がこの試験に向けて実際にやっている方法です。最初の予想問題は、初めて解いて20問中12問（60%）でした。間違えた問題を繰り返せば100%にはなりますが、それを実力と勘違いしたのが私の失敗です。記録は初回の数字だけを見るように変えました。申込ラインの8割にはまだ届いていないので、今は申し込まずに演習を続けています。</p>
     </div>
 
-    <h2>2027年4月から試験が変わります</h2>
+    <p style="margin-top:0"><strong>無料サンプル問題（第1章）</strong></p>
+    <p>出る範囲に合わせて作った一問一答です。第1章「変数とデータ型・宣言」の全10問。実際の画面はこんな感じです。</p>
+    <figure class="fig">
+        <img class="screen" src="ch1-screen.png" width="1280" height="1500" alt="無料サンプル第1章の実際の画面。大事な点の図解と問題1問が出ている">
+        <figcaption>第1章の実際の画面。要点の図解 → 例題 → 問題1問、の順に進みます。答えを選ぶと、その場で正解と説明が出ます。</figcaption>
+    </figure>
+    <p><a class="cta" href="https://miupa.jp/vba-sample/ch1/">第1章を解く（全10問・無料）</a></p>
+
+    <h2>5. 2027年4月から試験が変わります</h2>
     <figure class="fig">
         <svg viewBox="0 0 800 148" role="img" aria-label="今の出る範囲は2027年3月31日まで。2027年4月1日からMicrosoft 365対応に変わる">
             <line x1="30" y1="66" x2="770" y2="66" stroke="var(--border)" stroke-width="3"/>
@@ -356,10 +277,10 @@
     </figure>
     <p>今のテキストや問題集で勉強している人は、受ける日がこの境目をまたがないか、確かめてください。2027年4月以降に受ける予定なら、新しい範囲の案内が出てから教材を選んだほうが、無駄がありません。</p>
 
-    <h2>よくある質問</h2>
+    <h2>6. よくある質問</h2>
     <div class="qa">
-    <p><strong>Q. VBAエキスパートの過去問は出ていますか。</strong><br>出ていません。その代わり、公式のサンプル問題（1科目9〜10問）が無料で出ています。</p>
-    <p><strong>Q. ベーシックに受かっていないと、スタンダードは受けられませんか。</strong><br>受けられます。ベーシックに受かっていなくても大丈夫だと、公式の「よくある質問」に書いてあります。</p>
+    <p><strong>Q. VBAエキスパートの過去問は出ていますか。</strong><br>出ていません。公式の『よくある質問』にも『過去問題は公開しておりません』と書かれています。代わりに、公式のサンプル問題（1科目9〜10問）が無料で出ていて、問題の形を確認するのに使えます。形が分かったら、あとは出る範囲に沿って練習問題を解いていく形になります。</p>
+    <p><strong>Q. ベーシックに受かっていないと、スタンダードは受けられませんか。</strong><br>受けられます。ベーシックに受かっていなくても大丈夫です。</p>
     <p><strong>Q. Excel VBA スタンダードの受験料はいくらですか。</strong><br>14,850円（税込）です。安く受けられる制度の対象になる場合は13,420円になります。</p>
     <p><strong>Q. 合否はいつ分かりますか。</strong><br>試験が終わると、すぐに画面に点数と合否が出ます。分野ごとの点数の割合が入った結果レポートも、その日のうちにもらえます。</p>
     <p><strong>Q. 今の試験はいつまで受けられますか。</strong><br>2027年3月31日までです。4月1日から、Microsoft 365に対応した新しい出る範囲に変わる予定です。</p>
@@ -373,20 +294,28 @@
     </ul>
 
     <section class="related-tools">
-            <h2>関連ツール</h2>
-            <ul class="related-list">
-            <li><a href="https://miupa.jp/vba-sample/">VBAエキスパート一問一答（無料サンプル）</a><p>第1章の全10問を登録なしでブラウザで解ける問題集</p></li>
-            <li><a href="https://miupa.jp/truck-loading/">トラック積み付け計算ツール</a><p>荷物の大きさと数から、積める割合・必要な台数・3Dの置き方を計算する</p></li>
-            <li><a href="https://miupa.jp/pdf-invoice-csv/">請求書PDF→CSV変換ツール</a><p>請求書PDFの表を読み取って、CSVに変えるデモ</p></li>
-            <li><a href="https://miupa.jp/gas-form-kit/">GASフォーム自動化キット</a><p>Googleフォームの自動返信と通知を送るGASの無料キット</p></li>
-            <li><a href="https://miupa.jp/sales-list-tool/">営業リスト自動収集ツール</a><p>地図のデータから店の営業リストを作るデモ</p></li>
-            <li><a href="https://miupa.jp/handwriter/">handwriter（Chrome拡張）</a><p>手書きの文字や数式をGeminiに送れるChrome拡張</p></li>
-            <li><a href="https://miupa.jp/mercari-compare/">それ、メルカリなら安いよ（Chrome拡張）</a><p>Amazonの商品ページでメルカリの中古価格を比べるChrome拡張</p></li>
-            <li><a href="https://miupa.jp/projects/egokoroChecker/">絵心チェッカー</a><p>カメラに映った物の名前をAIが当てるゲーム</p></li>
+            <h2>次にやること</h2>
+            <ol class="next-list">
+            <li><a href="https://miupa.jp/vba-sample/ch1/">第1章を解く（全10問・無料）</a><p>登録なしで、そのままブラウザで解けます。まず1章だけでも、問題の形と自分の現在地が分かります。</p></li>
+            <li><a href="https://miupa.jp/vba-sample/">全章版の案内を受け取る</a><p>第1章を解いて続きが欲しくなったら、全章版（全18章・全153問）の案内登録へ。下の画面が、その案内ページです。</p>
+            <figure class="fig">
+                <img class="screen screen-sm" src="sample-top-screen.png" width="1280" height="1000" alt="VBAエキスパート一問一答の案内ページの実際の画面。第1章は無料で解ける案内と登録フォームが出ている">
+                <figcaption>一問一答の案内ページの実際の画面。</figcaption>
+            </figure></li>
+            </ol>
+            <p class="note">ほかに作っているもの：</p>
+            <ul class="tool-links">
+            <li><a href="https://miupa.jp/truck-loading/">トラック積み付け計算ツール</a> <span class="desc">— 荷物の大きさと数から、積める割合・必要な台数・3Dの置き方を計算する</span></li>
+            <li><a href="https://miupa.jp/pdf-invoice-csv/">請求書PDF→CSV変換ツール</a> <span class="desc">— 請求書PDFの表を読み取って、CSVに変えるデモ</span></li>
+            <li><a href="https://miupa.jp/gas-form-kit/">GASフォーム自動化キット</a> <span class="desc">— Googleフォームの自動返信と通知を送るGASの無料キット</span></li>
+            <li><a href="https://miupa.jp/sales-list-tool/">営業リスト自動収集ツール</a> <span class="desc">— 地図のデータから店の営業リストを作るデモ</span></li>
+            <li><a href="https://miupa.jp/handwriter/">handwriter（Chrome拡張）</a> <span class="desc">— 手書きの文字や数式をGeminiに送れるChrome拡張</span></li>
+            <li><a href="https://miupa.jp/mercari-compare/">それ、メルカリなら安いよ（Chrome拡張）</a> <span class="desc">— Amazonの商品ページでメルカリの中古価格を比べるChrome拡張</span></li>
+            <li><a href="https://miupa.jp/projects/egokoroChecker/">絵心チェッカー</a> <span class="desc">— カメラに映った物の名前をAIが当てるゲーム</span></li>
             </ul>
         </section>
 
-    <p class="note">最終更新：2026年12月9日</p>
+    <p class="note">更新履歴：2026年12月9日 公開。同日、図解を実画面中心に組み替え、運営者の実績（予想問題① 初回60%）を追加。</p>
     <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>
 </body>
 </html>
