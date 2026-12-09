@@ -110,8 +110,7 @@ a {
 .section-eyebrow {
     font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--accent);
     margin-bottom: 0.6rem;
 }
@@ -272,11 +271,10 @@ h2 {
     overflow: hidden;
     text-decoration: none;
     color: var(--text);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: box-shadow 0.2s ease;
 }
 
 .tool-card:hover {
-    transform: translateY(-3px);
     box-shadow: var(--shadow);
 }
 

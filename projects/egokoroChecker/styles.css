@@ -32,8 +32,13 @@ header {
 h1 {
     margin: 0;
     font-size: 2rem;
-    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "YuMincho", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
     font-weight: 600;
+}
+
+.updated {
+    color: var(--muted-color, #666);
+    font-size: 0.85rem;
 }
 
 .subtitle {

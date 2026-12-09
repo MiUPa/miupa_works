@@ -178,18 +178,14 @@ footer { background: transparent; }
 .anim .reveal.in { opacity: 1; transform: translateY(0); }
 /* カードのホバーで浮き上がる */
 .feature-card, .step-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-.feature-card:hover, .step-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(31,30,29,.13); border-color: #DDD5C2; }
+.feature-card:hover, .step-card:hover { box-shadow: 0 16px 32px rgba(31,30,29,.13); border-color: #DDD5C2; }
 /* ステップの順次ハイライト */
 .step-card .step-num { border-radius: 999px; padding: .15rem .65rem; transition: background .35s ease, color .35s ease; }
-.step-card.lit { border-color: var(--accent); box-shadow: 0 14px 30px rgba(217,119,87,.20); transform: translateY(-4px); }
+.step-card.lit { border-color: var(--accent); box-shadow: 0 14px 30px rgba(217,119,87,.20); }
 .step-card.lit .step-num { background: var(--accent); color: #FFFFFF; }
 /* CTA：ホバーで浮く＋光沢、主ボタンは影が静かに呼吸する */
 .button { position: relative; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, background .2s ease, border-color .2s ease, color .2s ease; }
-.button:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(31,30,29,.16); }
-.button:not(.button-ghost)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-130%); transition: transform .7s ease; pointer-events: none; }
-.button:hover::after { transform: translateX(130%); }
-@keyframes cta-breathe { 0%, 100% { box-shadow: 0 6px 18px rgba(217,119,87,.26); } 50% { box-shadow: 0 10px 28px rgba(217,119,87,.44); } }
-.hero-actions .button:not(.button-ghost), .cta-band .button { animation: cta-breathe 3.4s ease-in-out infinite; }
+.button:hover { box-shadow: 0 10px 22px rgba(31,30,29,.16); }
 .hero-actions .button:not(.button-ghost):hover, .cta-band .button:hover { animation: none; }
 /* ヒーローのデモ演出（サンプル表示のオーバーレイ） */
 .hero-visual { position: relative; }
@@ -215,7 +211,6 @@ footer { background: transparent; }
 @media (prefers-reduced-motion: reduce) {
     .anim .reveal { opacity: 1; transform: none; transition: none; }
     .button, .feature-card, .step-card { transition: none; }
-    .hero-actions .button:not(.button-ghost), .cta-band .button { animation: none; }
     .demo-card, .demo-badge { transition: none; }
 }
 </style>
@@ -406,7 +401,7 @@ window.addEventListener('load', function () {
 
 <footer>
 <div class="container">
-<p>© 2026 MiUPa. All rights reserved. ｜ <a href="https://docs.google.com/document/d/e/2PACX-1vSq963kP3TJGZRQELjjvcRkNKe5AKRcIGha3sSPEuClqu-IVyzgBr8npHZxRNcqoogNPZQmbvO7sdiI/pub" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></p>
+<p>© 2026 MiUPa. All rights reserved. ｜ 最終更新：2026年12月9日 ｜ <a href="https://docs.google.com/document/d/e/2PACX-1vSq963kP3TJGZRQELjjvcRkNKe5AKRcIGha3sSPEuClqu-IVyzgBr8npHZxRNcqoogNPZQmbvO7sdiI/pub" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a></p>
 </div>
 </footer>
 
