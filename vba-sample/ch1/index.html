@@ -9,6 +9,57 @@
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://miupa.jp/vba-sample/ch1/">
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://miupa.jp/vba-sample/ch1/">
+    <meta property="og:title" content="VBAエキスパート一問一答 無料サンプル 第1章「変数とデータ型・宣言」｜MiUPa">
+    <meta property="og:description" content="VBAエキスパート（Excel VBAスタンダード）の一問一答、第1章「変数とデータ型・宣言」全10問の無料サンプル。要点の図解と説明、例題を読んでから問題を解く、教科書と問題集がくっついた形です。">
+    <meta property="og:site_name" content="MiUPa Portfolio">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:image" content="https://miupa.jp/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VBAエキスパート一問一答 無料サンプル 第1章「変数とデータ型・宣言」｜MiUPa">
+    <meta name="twitter:description" content="VBAエキスパート（Excel VBAスタンダード）の一問一答、第1章「変数とデータ型・宣言」全10問の無料サンプル。要点の図解と説明、例題を読んでから問題を解く、教科書と問題集がくっついた形です。">
+    <meta name="twitter:image" content="https://miupa.jp/assets/images/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "LearningResource",
+          "name": "VBAエキスパート一問一答 無料サンプル 第1章「変数とデータ型・宣言」",
+          "url": "https://miupa.jp/vba-sample/ch1/",
+          "description": "VBAエキスパート（Excel VBAスタンダード）の一問一答、第1章「変数とデータ型・宣言」全10問の無料サンプル。要点の図解と説明、例題を読んでから問題を解く、教科書と問題集がくっついた形です。",
+          "learningResourceType": "練習問題",
+          "teaches": ["Option Explicit", "変数の宣言（Dim）とデータ型", "主なデータ型の使い分け", "定数（Const）", "暗黙の型変換", "変数のスコープ", "Public 変数"],
+          "isAccessibleForFree": true,
+          "inLanguage": "ja",
+          "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "無料ですか。登録は必要ですか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "第1章の全10問は無料で、登録なしで今すぐブラウザで解けます。メールアドレスの登録は、全章版の案内を受け取りたい方だけの任意のものです。" }
+            },
+            {
+              "@type": "Question",
+              "name": "スマートフォンでも解けますか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "解けます。ブラウザで開いて選択肢をタップするだけです。Excel のインストールも不要です。" }
+            },
+            {
+              "@type": "Question",
+              "name": "問題は本番の試験と同じですか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "4つの選択肢から1つを選ぶ形式で、要点の図解と説明、例題を読んでから解く構成です。問題はVBAエキスパート（Excel VBAスタンダード）の出題範囲に沿って作ったオリジナル問題で、公式の過去問題ではありません（公式の過去問題は公開されていません）。" }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script>
     <script>
@@ -95,6 +146,12 @@
         .mini-row button:hover { background: var(--accent-strong); transform: translateY(-2px); }
         a { color: var(--accent-strong); }
         .back { margin-top: 3em; font-size: .9em; }
+        .related-tools { margin-top: 2.5em; }
+        .related-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6em; }
+        .related-list li { border: 1px solid var(--border); border-radius: 10px; padding: .7em .9em; background: var(--surface); }
+        .related-list a { font-weight: bold; }
+        .related-list p { margin: .15em 0 0; font-size: .88em; color: var(--muted); }
+
         @media (prefers-reduced-motion: reduce) {
             * { animation: none !important; transition: none !important; }
         }
@@ -111,12 +168,30 @@
     <p class="lead" id="chapter-lead"></p>
     <p class="lead">進め方は、要点の図解と説明を読む → 例題を見る → 問題を1問解く、の繰り返しです。選択肢をタップすると、その場で正解と解説が出ます。全10問です。</p>
 
+    <h2>第1章で学べること</h2>
+    <p>第1章「変数とデータ型・宣言」は、VBAを書き始める前に押さえる土台の章です。変数の作り方、型ごとの最初の値、変数が使える範囲を、8つの要点で扱います。対象は、Excel VBAをこれから学ぶ人と、VBAエキスパート（Excel VBAスタンダード）の受験を考えている人です。このページの全10問は、登録なし・無料でそのまま解けます。</p>
+    <ul>
+        <li><strong>Option Explicit：</strong> 宣言していない変数を使うとエラーで止まる書き方。名前の打ち間違いに早く気付けます。</li>
+        <li><strong>宣言の基本形：</strong> Dim 名前 As 型 の書き方と、宣言した直後の値（Long は 0、String は &quot;&quot;、Boolean は False）。</li>
+        <li><strong>主なデータ型：</strong> Long、Double、Currency、String、Boolean、Date、Variant の使い分け。</li>
+        <li><strong>Dim a, b As Long の落とし穴：</strong> As が付くのは最後の変数だけ、という宣言の注意点。</li>
+        <li><strong>定数 Const：</strong> 一度決めたら変えられない値の宣言の仕方。</li>
+        <li><strong>暗黙の型変換：</strong> 型の違う値を入れると、VBA が自動で形を変えて入れる動き。</li>
+        <li><strong>スコープ（見える範囲）：</strong> 変数が使える範囲と、プロシージャが終わると値が消えること。</li>
+        <li><strong>Public 変数：</strong> どのモジュールからでも使える変数の作り方。</li>
+    </ul>
+
     <div class="progress-wrap">
         <div class="progress-line"><span id="progress-text">回答済み 0 / 10問</span><span class="score" id="score-text">正解 0</span></div>
         <div class="progress-bar"><i id="progress-bar"></i></div>
     </div>
 
     <main id="quiz"></main>
+
+    <h2>よくある質問</h2>
+    <p><strong>Q. 無料ですか。登録は必要ですか。</strong><br>第1章の全10問は無料で、登録なしで今すぐブラウザで解けます。メールアドレスの登録は、全章版の案内を受け取りたい方だけの任意のものです。</p>
+    <p><strong>Q. スマートフォンでも解けますか。</strong><br>解けます。ブラウザで開いて選択肢をタップするだけです。Excel のインストールも不要です。</p>
+    <p><strong>Q. 問題は本番の試験と同じですか。</strong><br>4つの選択肢から1つを選ぶ形式で、要点の図解と説明、例題を読んでから解く構成です。問題はVBAエキスパート（Excel VBAスタンダード）の出題範囲に沿って作ったオリジナル問題で、公式の過去問題ではありません（公式の過去問題は公開されていません）。</p>
 
     <h2>全章版について</h2>
     <div class="card finish">
@@ -135,6 +210,19 @@
         </form>
         <p class="note">受験予定や困りごとまで伝えたい方は、<a href="https://miupa.jp/vba-sample/">詳しい登録フォーム</a>からどうぞ。</p>
     </div>
+
+    <section class="related-tools">
+            <h2>関連ツール</h2>
+            <ul class="related-list">
+            <li><a href="https://miupa.jp/truck-loading/">トラック積み付け計算ツール</a><p>荷物のサイズと個数から積載率・必要台数・3D配置を計算する</p></li>
+            <li><a href="https://miupa.jp/pdf-invoice-csv/">請求書PDF→CSV変換ツール</a><p>請求書PDFの明細表を読み取ってCSVに変換するデモ</p></li>
+            <li><a href="https://miupa.jp/gas-form-kit/">GASフォーム自動化キット</a><p>Googleフォームの自動返信と通知を送るGASの無料キット</p></li>
+            <li><a href="https://miupa.jp/sales-list-tool/">営業リスト自動収集ツール</a><p>地図データから店舗の営業リストを作るデモ</p></li>
+            <li><a href="https://miupa.jp/handwriter/">handwriter（Chrome拡張）</a><p>手書きの文字や数式をGeminiに送れるChrome拡張</p></li>
+            <li><a href="https://miupa.jp/mercari-compare/">それ、メルカリなら安いよ（Chrome拡張）</a><p>Amazonの商品ページでメルカリの中古価格を比べるChrome拡張</p></li>
+            <li><a href="https://miupa.jp/projects/egokoroChecker/">絵心チェッカー</a><p>カメラに映った物の名前をAIが当てるゲーム</p></li>
+            </ul>
+        </section>
 
     <p class="note">最終更新：2026年12月9日</p>
     <p class="back">← <a href="https://miupa.jp/vba-sample/">全章版の案内登録フォームに戻る</a></p>

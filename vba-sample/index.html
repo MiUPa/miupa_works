@@ -26,12 +26,48 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "VBAエキスパート一問一答 第1章は無料で解けます｜全章版の案内登録",
-      "url": "https://miupa.jp/vba-sample/",
-      "description": "VBAエキスパート（Excel VBAスタンダード）の一問一答問題集、第1章「変数とデータ型・宣言」全10問は登録なしでブラウザで解ける無料サンプル。全章版ができたら案内を受け取るための登録フォーム。",
-      "inLanguage": "ja",
-      "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" }
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "VBAエキスパート一問一答 第1章は無料で解けます｜全章版の案内登録",
+          "url": "https://miupa.jp/vba-sample/",
+          "description": "VBAエキスパート（Excel VBAスタンダード）の一問一答問題集、第1章「変数とデータ型・宣言」全10問は登録なしでブラウザで解ける無料サンプル。全章版ができたら案内を受け取るための登録フォーム。",
+          "inLanguage": "ja",
+          "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" }
+        },
+        {
+          "@type": "Course",
+          "name": "VBAエキスパート一問一答（Excel VBAスタンダード対策）",
+          "description": "VBAエキスパート（Excel VBAスタンダード）の出題範囲に沿った一問一答問題集。第1章「変数とデータ型・宣言」全10問を無料サンプルとして公開中。全章版は全18章・全153問を予定しています。",
+          "provider": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" },
+          "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "inLanguage": "ja" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "VBAエキスパートの過去問は公開されていますか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "公式の過去問題は公開されていません。この問題集は、公式の出題範囲に沿って作ったオリジナル問題です。" }
+            },
+            {
+              "@type": "Question",
+              "name": "独学でも対策できますか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "出題範囲は公式サイトで公開されているので、範囲に沿って演習すれば独学でも対策できます。このサンプルは、要点の説明 → 例題 → 問題の順で、独学でも進められる形にしています。" }
+            },
+            {
+              "@type": "Question",
+              "name": "料金はかかりますか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "第1章（全10問）は無料で、登録なしで解けます。全章版の案内登録も無料です。" }
+            },
+            {
+              "@type": "Question",
+              "name": "全章版はいつ公開されますか。",
+              "acceptedAnswer": { "@type": "Answer", "text": "準備中です。公開の案内は、登録した方へメールで送ります。" }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -86,6 +122,12 @@
         .note { color: var(--muted); font-size: .85em; }
         a { color: var(--accent-strong); }
         .back { margin-top: 3em; font-size: .9em; }
+        .related-tools { margin-top: 2.5em; }
+        .related-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6em; }
+        .related-list li { border: 1px solid var(--border); border-radius: 10px; padding: .7em .9em; background: var(--surface); }
+        .related-list a { font-weight: bold; }
+        .related-list p { margin: .15em 0 0; font-size: .88em; color: var(--muted); }
+
         .reveal { opacity: 1; }
         @media (prefers-reduced-motion: no-preference) {
             .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
@@ -149,6 +191,12 @@
         </form>
     </div>
 
+    <h2>よくある質問</h2>
+    <p><strong>Q. VBAエキスパートの過去問は公開されていますか。</strong><br>公式の過去問題は公開されていません。この問題集は、公式の出題範囲に沿って作ったオリジナル問題です。</p>
+    <p><strong>Q. 独学でも対策できますか。</strong><br>出題範囲は公式サイトで公開されているので、範囲に沿って演習すれば独学でも対策できます。このサンプルは、要点の説明 → 例題 → 問題の順で、独学でも進められる形にしています。</p>
+    <p><strong>Q. 料金はかかりますか。</strong><br>第1章（全10問）は無料で、登録なしで解けます。全章版の案内登録も無料です。</p>
+    <p><strong>Q. 全章版はいつ公開されますか。</strong><br>準備中です。公開の案内は、登録した方へメールで送ります。</p>
+
     <h2>個人情報の扱い</h2>
     <ul>
         <li>入力いただいたメールアドレスと回答内容は、学習サービスの案内（全章版の公開連絡など）にだけ使います。</li>
@@ -156,6 +204,19 @@
         <li>送信には外部のフォーム転送サービス（FormSubmit）を使い、内容は運営者のメールアドレス宛に届きます。</li>
         <li>案内が不要になった場合は、届いたメールへの返信でその旨をお知らせください。以後の案内を止めます。</li>
     </ul>
+
+    <section class="related-tools">
+            <h2>関連ツール</h2>
+            <ul class="related-list">
+            <li><a href="https://miupa.jp/truck-loading/">トラック積み付け計算ツール</a><p>荷物のサイズと個数から積載率・必要台数・3D配置を計算する</p></li>
+            <li><a href="https://miupa.jp/pdf-invoice-csv/">請求書PDF→CSV変換ツール</a><p>請求書PDFの明細表を読み取ってCSVに変換するデモ</p></li>
+            <li><a href="https://miupa.jp/gas-form-kit/">GASフォーム自動化キット</a><p>Googleフォームの自動返信と通知を送るGASの無料キット</p></li>
+            <li><a href="https://miupa.jp/sales-list-tool/">営業リスト自動収集ツール</a><p>地図データから店舗の営業リストを作るデモ</p></li>
+            <li><a href="https://miupa.jp/handwriter/">handwriter（Chrome拡張）</a><p>手書きの文字や数式をGeminiに送れるChrome拡張</p></li>
+            <li><a href="https://miupa.jp/mercari-compare/">それ、メルカリなら安いよ（Chrome拡張）</a><p>Amazonの商品ページでメルカリの中古価格を比べるChrome拡張</p></li>
+            <li><a href="https://miupa.jp/projects/egokoroChecker/">絵心チェッカー</a><p>カメラに映った物の名前をAIが当てるゲーム</p></li>
+            </ul>
+        </section>
 
     <p class="note">最終更新：2026年12月9日</p>
     <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>

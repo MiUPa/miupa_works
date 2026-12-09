@@ -213,6 +213,12 @@ footer { background: transparent; }
     .button, .feature-card, .step-card { transition: none; }
     .demo-card, .demo-badge { transition: none; }
 }
+.related-tools { padding: 2.5rem 0 .5rem; }
+.related-tools h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+.related-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6rem; }
+.related-list li { border: 1px solid var(--border); border-radius: 10px; padding: .7rem .9rem; background: var(--surface); }
+.related-list a { font-weight: bold; }
+.related-list p { margin: .15rem 0 0; font-size: .88rem; color: var(--muted); }
 </style>
 <script>
 if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -398,6 +404,21 @@ window.addEventListener('load', function () {
 </div>
 </section>
 </main>
+
+<section class="related-tools">
+<div class="container">
+<h2>関連ツール</h2>
+<ul class="related-list">
+<li><a href="https://miupa.jp/truck-loading/">トラック積み付け計算ツール</a><p>荷物のサイズと個数から積載率・必要台数・3D配置を計算する</p></li>
+<li><a href="https://miupa.jp/pdf-invoice-csv/">請求書PDF→CSV変換ツール</a><p>請求書PDFの明細表を読み取ってCSVに変換するデモ</p></li>
+<li><a href="https://miupa.jp/gas-form-kit/">GASフォーム自動化キット</a><p>Googleフォームの自動返信と通知を送るGASの無料キット</p></li>
+<li><a href="https://miupa.jp/sales-list-tool/">営業リスト自動収集ツール</a><p>地図データから店舗の営業リストを作るデモ</p></li>
+<li><a href="https://miupa.jp/vba-sample/">VBAエキスパート一問一答サンプル</a><p>第1章の全10問を登録なしで解ける無料サンプル</p></li>
+<li><a href="https://miupa.jp/handwriter/">handwriter（Chrome拡張）</a><p>手書きの文字や数式をGeminiに送れるChrome拡張</p></li>
+<li><a href="https://miupa.jp/projects/egokoroChecker/">絵心チェッカー</a><p>カメラに映った物の名前をAIが当てるゲーム</p></li>
+</ul>
+</div>
+</section>
 
 <footer>
 <div class="container">

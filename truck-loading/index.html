@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>トラック積み付け計算ツール（無料）｜積載シミュレーション｜MiUPa</title>
+    <title>トラック積み付け計算ツール（無料）｜積載シミュレーション・コンテナ対応｜MiUPa</title>
     <meta name="description" content="トラック・パレット・コンテナへの積み付けを無料で計算できるWebツール。荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3Dでシミュレーション。台ごとの左右の重量バランス（偏り率）もチェックできます。Excelからの貼り付けにも対応。入力データはブラウザ内でのみ処理され、サーバーに送信されません。">
     <meta name="keywords" content="積み付け計算,トラック,積載,シミュレーション,無料,バンニング,積載率,必要台数,パレット,コンテナ,3D,MiUPa">
     <meta name="author" content="MiUPa">
@@ -13,13 +13,13 @@
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://miupa.jp/truck-loading/">
-    <meta property="og:title" content="トラック積み付け計算ツール（無料）｜積載シミュレーション｜MiUPa">
+    <meta property="og:title" content="トラック積み付け計算ツール（無料）｜積載シミュレーション・コンテナ対応｜MiUPa">
     <meta property="og:description" content="荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3D表示する無料の積み付け計算ツール。左右の重量バランス（偏り率）チェック付き。データはブラウザ内のみで処理されます。">
     <meta property="og:site_name" content="MiUPa Portfolio">
     <meta property="og:locale" content="ja_JP">
     <meta property="og:image" content="https://miupa.jp/assets/images/og-image.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="トラック積み付け計算ツール（無料）｜積載シミュレーション｜MiUPa">
+    <meta name="twitter:title" content="トラック積み付け計算ツール（無料）｜積載シミュレーション・コンテナ対応｜MiUPa">
     <meta name="twitter:description" content="荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3D表示する無料の積み付け計算ツール。左右の重量バランス（偏り率）チェック付き。">
     <meta name="twitter:image" content="https://miupa.jp/assets/images/og-image.jpg">
 
@@ -35,6 +35,40 @@
       "url": "https://miupa.jp/truck-loading/",
       "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "無料で使えますか。会員登録は必要ですか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "無料で、登録も不要です。ブラウザで開いてすぐ使えます。" }
+        },
+        {
+          "@type": "Question",
+          "name": "入力した荷物データは送信されますか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "送信されません。計算はすべてブラウザの中で行われます。「結果リンクをコピー」で作る共有リンクも、情報はURLの中にだけ含まれます。" }
+        },
+        {
+          "@type": "Question",
+          "name": "コンテナの積載計算にも使えますか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "使えます。20ft／40ftコンテナの内寸プリセットを用意しています。寸法を直接入力するカスタム計算もできます。" }
+        },
+        {
+          "@type": "Question",
+          "name": "積載率や必要台数も分かりますか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "分かります。積載率、必要台数、残り容積、台ごとの配置一覧と、左右の重量バランス（偏り率）を表示します。" }
+        },
+        {
+          "@type": "Question",
+          "name": "計算結果どおりに積めば大丈夫ですか。",
+          "acceptedAnswer": { "@type": "Answer", "text": "表示される配置はシミュレーションです。荷台寸法は一般的な目安値のため、実際の積載可否は車両・荷物の実寸と現場の条件で確認してください。" }
+        }
+      ]
     }
     </script>
 
@@ -163,6 +197,11 @@
             table.cargo input[type="text"] { width: 6em; }
             table.cargo input[type="number"] { width: 4.2em; }
         }
+        .related-tools { margin-top: 2.5em; }
+        .related-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .6em; }
+        .related-list li { border: 1px solid var(--border); border-radius: 10px; padding: .7em .9em; background: var(--surface); }
+        .related-list a { font-weight: bold; }
+        .related-list p { margin: .15em 0 0; font-size: .88em; color: var(--muted); }
         @media print {
             .site-bar nav, #tool-controls, #viewer-wrap, .bin-tabs, button, .no-print { display: none !important; }
             .bin-table { display: block !important; }
@@ -252,6 +291,17 @@
         <li><strong>計算する：</strong> 積載率・必要台数・残り空間と、台ごとの配置を3Dと一覧で表示。台ごとの左右の重量バランス（偏り率）も表示し、偏りが大きいときは警告します。印刷で紙・PDFにも残せます。</li>
     </ol>
 
+    <h2>積み付け計算の考え方</h2>
+    <p>このツールは、荷物を1つずつ空間に当てはめていくシミュレーションで計算しています。結果に出てくる数字の意味をまとめます。</p>
+    <h3>積載率の計算式</h3>
+    <p>積載率は「積んだ荷物の体積の合計 ÷ 空間の体積 × 100」です。たとえば4tトラックの荷台（6,200 × 2,340 × 2,350mm）は約34.1m³で、荷物の合計が20m³なら積載率は約59%になります。ただし積載率は体積だけの目安で、形の合わない荷物同士の隙間までは表しません。このツールでは、実際に配置できた結果から台ごとの積載率を表示します。</p>
+    <h3>必要台数の決まり方</h3>
+    <p>1台（1空間）に収まらない荷物は次の台に回し、収まった台数がそのまま必要台数になります。最大積載量を設定した場合は、重量の上限を超えないようにも台を分けます。1個の大きさが空間を超える荷物や、1個の重量だけで上限を超える荷物は「積めなかった荷物」として表示します。</p>
+    <h3>パレットへの積み付け</h3>
+    <p>プリセットの「パレット（JIS T11 1,100×1,100）」を選ぶと、パレット1枚分の計算ができます。同じ荷物は向きをそろえたほうが隙間が減ります。天地を固定したい荷物（天地無用の荷物など）は「天地」にチェックを入れると、高さ方向を固定して計算します。</p>
+    <h3>コンテナへの積載</h3>
+    <p>20ftコンテナの内寸は約5,898 × 2,352 × 2,393mm、40ftは約12,032 × 2,352 × 2,393mmで、プリセットから選べます。コンテナは奥から順に詰める形になるため、荷物の並びと向きが積載率に効きます。このツールでは配置一覧で台ごとの位置（奥行・幅・高さ）を確認できます。</p>
+
     <details>
     <summary><strong>計算と表示について（詳しく）</strong></summary>
     <ul>
@@ -262,6 +312,13 @@
         <li>荷台寸法は目安です。実際の積載可否は現場で確認してください。</li>
     </ul>
     </details>
+
+    <h2>よくある質問</h2>
+    <p><strong>Q. 無料で使えますか。会員登録は必要ですか。</strong><br>無料で、登録も不要です。ブラウザで開いてすぐ使えます。</p>
+    <p><strong>Q. 入力した荷物データは送信されますか。</strong><br>送信されません。計算はすべてブラウザの中で行われます。「結果リンクをコピー」で作る共有リンクも、情報はURLの中にだけ含まれます。</p>
+    <p><strong>Q. コンテナの積載計算にも使えますか。</strong><br>使えます。20ft／40ftコンテナの内寸プリセットを用意しています。寸法を直接入力するカスタム計算もできます。</p>
+    <p><strong>Q. 積載率や必要台数も分かりますか。</strong><br>分かります。積載率、必要台数、残り容積、台ごとの配置一覧と、左右の重量バランス（偏り率）を表示します。</p>
+    <p><strong>Q. 計算結果どおりに積めば大丈夫ですか。</strong><br>表示される配置はシミュレーションです。荷台寸法は一般的な目安値のため、実際の積載可否は車両・荷物の実寸と現場の条件で確認してください。</p>
 
     <h2>機能要望・ご意見</h2>
     <p>「この機能が欲しい」「この車種・荷物条件に対応してほしい」「計算結果がおかしい」といったご要望・不具合報告を受け付けています。今後の改修の参考にします。<span class="note">※ 送信されるのは、このフォームに入力した内容だけです。上のツールで計算に入力した荷物データが送信されることはありません。</span></p>
@@ -309,6 +366,19 @@
 
     <h2>このツールについて</h2>
     <p>トラック・パレット・コンテナへの積み付けを無料で計算できるWebツールです。荷物のサイズと個数を入れるだけで、積載率・必要台数・配置を3Dでシミュレーションし、台ごとの左右の重量バランス（偏り率）も表示します。Excelからの貼り付けにも対応しています。入力データはブラウザ内でのみ処理され、サーバーに送信されません。表示される配置は計算によるシミュレーションです。荷台・空間の寸法は一般的な目安値のため、実際の積載可否は車両・荷物の実寸と現場の条件で必ず確認してください。</p>
+
+    <section class="related-tools">
+            <h2>関連ツール</h2>
+            <ul class="related-list">
+            <li><a href="https://miupa.jp/pdf-invoice-csv/">請求書PDF→CSV変換ツール</a><p>請求書PDFの明細表を読み取ってCSVに変換するデモ</p></li>
+            <li><a href="https://miupa.jp/gas-form-kit/">GASフォーム自動化キット</a><p>Googleフォームの自動返信と通知を送るGASの無料キット</p></li>
+            <li><a href="https://miupa.jp/sales-list-tool/">営業リスト自動収集ツール</a><p>地図データから店舗の営業リストを作るデモ</p></li>
+            <li><a href="https://miupa.jp/vba-sample/">VBAエキスパート一問一答サンプル</a><p>第1章の全10問を登録なしで解ける無料サンプル</p></li>
+            <li><a href="https://miupa.jp/handwriter/">handwriter（Chrome拡張）</a><p>手書きの文字や数式をGeminiに送れるChrome拡張</p></li>
+            <li><a href="https://miupa.jp/mercari-compare/">それ、メルカリなら安いよ（Chrome拡張）</a><p>Amazonの商品ページでメルカリの中古価格を比べるChrome拡張</p></li>
+            <li><a href="https://miupa.jp/projects/egokoroChecker/">絵心チェッカー</a><p>カメラに映った物の名前をAIが当てるゲーム</p></li>
+            </ul>
+        </section>
 
     <p class="note">最終更新：2026年12月9日</p>
     <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>
