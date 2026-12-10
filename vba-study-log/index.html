@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light only">
+    <title>VBAエキスパート勉強記録｜予想問題の初回60%・55%から12月末の受験まで、間違えたことと要点｜MiUPa</title>
+    <meta name="description" content="VBAエキスパート（Excel VBA スタンダード）の勉強記録です。2026年11月29日に計画を決め、11月30日に37問で正答率49%。予想問題は初回12/20（60%）と11/20（55%）で、合格ライン70%にも申込ライン80%にも未達。実際に間違えた型変換、Exit For、Functionの戻り値、VLookup、エラー処理などの要点を、解いた記録の数字と一緒に残しています。">
+    <meta name="keywords" content="VBAエキスパート,Excel VBA,スタンダード,勉強記録,予想問題,模擬試験,間違えた問題,MiUPa">
+    <meta name="author" content="MiUPa">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://miupa.jp/vba-study-log/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://miupa.jp/vba-study-log/">
+    <meta property="og:title" content="VBAエキスパート勉強記録｜予想問題の初回60%・55%から12月末の受験まで">
+    <meta property="og:description" content="11月30日に37問で49%。予想問題は初回60%と55%で、まだ申し込めていません。実際に間違えたことと、そこから押さえた要点の記録です。">
+    <meta property="og:site_name" content="MiUPa Portfolio">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:image" content="https://miupa.jp/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VBAエキスパート勉強記録｜予想問題の初回60%・55%から12月末の受験まで">
+    <meta name="twitter:description" content="11月30日に37問で49%。予想問題は初回60%と55%で、まだ申し込めていません。実際に間違えたことと、そこから押さえた要点の記録です。">
+    <meta name="twitter:image" content="https://miupa.jp/assets/images/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "VBAエキスパート勉強記録｜予想問題の初回60%・55%から12月末の受験まで、間違えたことと要点",
+      "url": "https://miupa.jp/vba-study-log/",
+      "description": "VBAエキスパート（Excel VBA スタンダード）を2026年12月末に受ける予定の勉強記録。11月30日に37問で正答率49%、予想問題の初回は12/20（60%）と11/20（55%）。合格ライン70%と申込ライン80%に未達の現在地と、実際に間違えたテーマの要点を残しています。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" },
+      "publisher": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" },
+      "about": { "@type": "Thing", "name": "VBAエキスパート Excel VBA スタンダード" }
+    }
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3Q0TK9GK8H');
+    </script>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3562'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #FFFFFF;
+            --surface: #FFFFFF;
+            --surface-2: #EEF1F4;
+            --text: #1B1E23;
+            --muted: #5F6871;
+            --accent: #2563A8;
+            --accent-strong: #0F3562;
+            --accent-soft: #E4ECF4;
+            --on-accent: #FFFFFF;
+            --border: #D9DEE4;
+            color-scheme: light only;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, sans-serif; margin: 0 auto; max-width: 880px; padding: 0 1.25rem 3rem; color: var(--text); background: var(--bg); line-height: 1.75; }
+        h1, h2 { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; font-weight: 600; }
+        h1 { font-size: 1.55rem; line-height: 1.45; margin: 0 0 .8rem; }
+        h2 { font-size: 1.18rem; margin: 2.4em 0 .7em; border-left: 4px solid var(--accent-strong); padding-left: .55em; line-height: 1.5; }
+        h3 { font-size: 1.02rem; margin: 1.7em 0 .3em; line-height: 1.55; }
+        h3 .when { color: var(--muted); font-size: .85em; font-weight: normal; }
+        p { margin: .55em 0; }
+        .site-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: .8em 0; margin-bottom: 1.8em; font-size: .95em; }
+        .site-bar .brand { font-weight: bold; font-size: 1.15em; color: var(--text); text-decoration: none; }
+        .site-bar nav a { margin-left: 1.2em; text-decoration: none; color: var(--accent-strong); }
+        .dateline { color: var(--muted); font-size: .85em; margin: 0 0 .5rem; }
+        .lead { margin: 0 0 1.2rem; }
+        table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); margin: .8em 0 1.2em; font-size: .94em; }
+        th, td { text-align: left; padding: .55em .8em; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+        tr:last-child th, tr:last-child td { border-bottom: none; }
+        thead th { background: var(--surface-2); }
+        table.spec th { width: 10.5em; background: var(--surface-2); white-space: nowrap; }
+        td.date { white-space: nowrap; }
+        code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92em; background: var(--surface-2); padding: .05em .3em; }
+        pre { max-width: 100%; background: var(--surface-2); padding: .8em 1em; overflow-x: auto; line-height: 1.6; margin: .6em 0 1em; }
+        pre code { background: none; padding: 0; font-size: .9em; }
+        .note { color: var(--muted); font-size: .85em; }
+        a { color: var(--accent-strong); }
+        .back { margin-top: 3em; font-size: .9em; }
+        img.screen { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+        img.screen-sm { max-width: 520px; }
+        figure.fig { margin: 1.1em 0 1.4em; }
+        figure.fig svg { display: block; width: 100%; height: auto; }
+        figure.fig figcaption { color: var(--muted); font-size: .85em; margin-top: .45em; }
+        .svg-t { font-size: 15px; fill: var(--text); }
+        .svg-s { font-size: 13px; fill: var(--muted); }
+        .svg-b { font-size: 15px; font-weight: bold; fill: var(--accent-strong); }
+        .entry { border-top: 1px solid var(--border); padding-top: .2em; }
+        .miss { color: var(--muted); font-size: .88em; }
+        ul { padding-left: 1.3em; }
+        li { margin: .3em 0; }
+        @media (max-width: 560px) {
+            table.spec th { width: 7.5em; white-space: normal; }
+            th, td { padding: .5em .55em; }
+            table { font-size: .88em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-bar">
+        <a class="brand" href="https://miupa.jp/">MiUPa</a>
+        <nav><a href="https://miupa.jp/#works">Works</a><a href="https://miupa.jp/#contact">Contact</a></nav>
+    </div>
+
+    <p class="dateline">2026年11月29日開始／最終更新：2026年12月10日／MiUPa</p>
+    <h1>VBAエキスパート勉強記録</h1>
+    <p class="lead">Excel VBA スタンダードを12月末に受ける予定で勉強しています。予想問題を初めて解いた数字は60%と55%。合格ラインの70%にも届いていないので、まだ申し込んでいません。ここには、解いた数と、実際に間違えたことだけを残します。</p>
+
+    <table class="spec">
+        <tr><th>受ける試験</th><td>VBAエキスパート Excel VBA スタンダード（40問前後・50分）</td></tr>
+        <tr><th>予定</th><td>2026年12月末。模擬で8割取れたら申込</td></tr>
+        <tr><th>12月10日時点</th><td>回答済み194問／全375問、習得193問、復習待ち1問、総回答329回・正解260回</td></tr>
+        <tr><th>予想問題の初回</th><td>①12/20＝60%、②11/20＝55%</td></tr>
+        <tr><th>申込</th><td>まだ</td></tr>
+    </table>
+    <p class="note">総回答の正解260回には解き直しが入っています。実力として見るのは、初めて解いたときの数字だけです。問題の総数が途中で増えているのは、解きながら問題集の方も足しているためです。</p>
+
+    <figure class="fig">
+        <svg viewBox="0 0 800 210" role="img" aria-label="予想問題の初回正答率。1セット目60パーセント、2セット目55パーセント。合格ライン70パーセント、申込ライン80パーセント">
+            <line x1="536" y1="34" x2="536" y2="168" stroke="var(--text)" stroke-width="2.5"/>
+            <line x1="604" y1="34" x2="604" y2="168" stroke="var(--accent-strong)" stroke-width="2.5"/>
+            <text class="svg-t" x="528" y="24" text-anchor="end">合格 70%</text>
+            <text class="svg-b" x="612" y="24">申込 80%</text>
+            <text class="svg-s" x="60" y="58">予想① 12/8</text>
+            <line x1="60" y1="84" x2="740" y2="84" stroke="var(--border)" stroke-width="4"/>
+            <circle cx="468" cy="84" r="10" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text class="svg-b" x="468" y="66" text-anchor="middle">60%</text>
+            <text class="svg-s" x="60" y="128">予想②</text>
+            <line x1="60" y1="154" x2="740" y2="154" stroke="var(--border)" stroke-width="4"/>
+            <circle cx="434" cy="154" r="10" fill="var(--accent)" stroke="#FFFFFF" stroke-width="2.5"/>
+            <text class="svg-b" x="434" y="136" text-anchor="middle">55%</text>
+            <text class="svg-t" x="60" y="192" text-anchor="middle">0%</text>
+            <text class="svg-t" x="740" y="192" text-anchor="middle">100%</text>
+        </svg>
+        <figcaption>2セット目の方が下がりました。20問なので1問で5%動きますが、それでも申込ラインまでは5問ぶん足りません。</figcaption>
+    </figure>
+
+    <h2>日々の記録</h2>
+    <p>数字が残っている日だけ書いています。残っていない日は、残っていないと書きます。</p>
+
+    <!-- 追記ここから: 新しい日付の .entry を、最後の .entry の後ろ（「追記ここまで」の直前）に足す。日付・実数・間違えたテーマだけ。感情や勉強時間は記録がある場合のみ。 -->
+    <div class="entry">
+        <h3>2026年11月29日（日）<span class="when">　計画を決めた日</span></h3>
+        <p>Excel VBA スタンダードを12月末に受けることにして、出題範囲に沿った自作問題150問（基礎60・応用50・実践40）を一問一答に入れました。過去問が出ていない試験なので、問題集から自分で用意する形です。入れた時点では未挑戦150問。当初の計画では勉強開始は12月8日のつもりでした。</p>
+    </div>
+
+    <div class="entry">
+        <h3>11月30日（月）<span class="when">　37問、正答率49%</span></h3>
+        <p>計画より先に解き始めていて、夜の時点で37問回答、正答率49%、マスター18問。半分も取れていません。プログラミング自体は仕事で書いていますが、落としたのはVBA固有の約束事の方でした。初期値、Variant、Const、<code>Select Case</code> の書き方、Functionの戻り値、F8とF9の違いあたりです。</p>
+        <p>この日に、要点を1つ読んで対応する問題を1問解く形に変え、問題を3問足して153問にしました。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月1日〜2日<span class="when">　回答済み68/153</span></h3>
+        <p>12月1日は解説の書き直しと、正答率の表示をセッション内だけにする変更。当日の回答数の記録はありません。12月2日の朝の時点で回答済み68/153問。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月3日〜5日</h3>
+        <p>日ごとの数字が残っていません。12月2日の68問から12月6日の87問までの19問を、どの日に解いたかは今となっては分かりません。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月6日（日）<span class="when">　87/153、復習待ち20問</span></h3>
+        <p>回答済み87/153、習得67、復習待ち20、未着手66。累計114回答で90正解、約79%ですが、これは解き直し込みなので実力の数字ではありません。</p>
+        <p>教科書の要点を134から143に増やし、予想問題①②を各20問追加。問題は153問から193問になりました。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月7日（月）<span class="when">　申込条件を決めた</span></h3>
+        <p>全143要点に図解を付けました。文字だけの説明に疲れたためです。申込条件は「模擬で8割」に決めました。合格が700点／1000点なので、7割ちょうどで申し込むと当日の下振れで落ちます。当日の回答数の記録はなし。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月8日（火）<span class="when">　予想問題①、表示20/20で初回60%</span></h3>
+        <p>夜の時点で回答済み130/193、その後22時台に172問まで進みました（習得146、復習待ち26、未着手21、総回答250回・正解198回。分母は追加前の193問）。</p>
+        <p>予想問題①は画面上20/20でした。間違えた問題を正解するまで繰り返す仕様だったからで、初回だけ数えると12/20＝60%、誤答8問。100%を実力と勘違いしかけたのがこの日の失敗です。落としたのはIntegerの上限、<code>CInt</code> の丸め、定数への再代入、文字列と数値の <code>+</code>、負のStep、<code>Exit For</code> の位置、Functionの戻り値、0除算のエラー番号。基礎で間違えた論点が、コード読解の形でまた出てきました。</p>
+        <p>同日中に予想問題③④と全範囲カバー62問を足し、問題は295問に。40問・50分の模擬試験モードも作りました。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月9日（水）<span class="when">　予想問題②、初回55%</span></h3>
+        <p>②の結果を確認。表示19/20＝95%は解き直し込みで、初回は11/20＝55%。初回誤答9問のうち8問は解き直しで正解、1問は2回とも誤答でした。実際に解いた日時の記録は残っていません。</p>
+        <p>①が言語仕様の端だったのに対して、②はExcel側の挙動です。<code>Resume Next</code>、VLookupが見つからない場合、<code>Resize</code>、<code>ShowAllData</code>、VLookupの近似一致、オブジェクト変数の <code>Set</code>、モーダレスフォーム、TextBox同士の加算、InputBoxのキャンセル。</p>
+        <p>仕様も変えました。通常モードでは間違えた問題をキューの後ろに足さず、正解まで繰り返すのは間違い専用モードだけに。表示の数字が実力より良く見える状態をやめるためです。</p>
+    </div>
+
+    <div class="entry">
+        <h3>12月10日（木）<span class="when">　4択だけで練習していたずれ</span></h3>
+        <p>本番想定セットA/Bを各40問足して375問にしました。そのあと公式テキスト付属模擬の録画40問を照合したら、形式がだいぶ違いました。付属模擬はキーボード入力34問（85%）・4択6問（15%）で、全40問にコード付き。先に作った自作セットは4択100%です。選択肢を見れば分かる練習と、名前を綴りまで自分で打つ練習は別物なので、A/Bとも入力34問＋4択6問、全問コード付きに書き直しました。公式問題の本文やコードは使わず、形式の集計だけに合わせた自作問題です。</p>
+        <p>夕方にも回答記録があり、12月10日時点で回答済み194問、習得193問、復習待ち1問、未着手181問。復習待ちに残っているのはVLookupの近似一致の1問です。A/Bはまだ解いていません。</p>
+    </div>
+    <!-- 追記ここまで -->
+
+    <figure class="fig">
+        <img class="screen screen-sm" src="../vba-guide/ch1-screen.png" width="1280" height="1500" alt="解いている一問一答の第1章の画面。要点の図解と問題1問が出ている">
+        <figcaption>解いている一問一答の画面（第1章、公開サンプルの表示）。要点の図解 → 例題 → 問題1問の順です。</figcaption>
+    </figure>
+
+    <h2>間違えたことと要点</h2>
+    <p>12月10日までに一度でも間違えたのは50問でした。基礎20問、応用5問、実践7問、予想①8問、予想②9問、予想③1問。問題文は載せず、間違えたテーマと要点、短い自作例だけにしています。繰り返したものから書きます。</p>
+
+    <h3>Exit Forより後ろの行は実行されない</h3>
+    <p class="miss">基礎・応用・予想①で誤答。予想①の1問は全誤答中でいちばん試行数が多く、7回解いて正解3回。</p>
+    <p><code>Exit For</code> を知らなかったわけではなく、抜ける判定がカウンタ加算の前か後ろかで落としました。判定が前なら、その回は数えられません。</p>
+    <pre><code>For i = 1 To 9
+    If i = 4 Then Exit For
+    n = n + 1
+Next i
+' n は3</code></pre>
+
+    <h3>Functionは関数名に代入して値を返す</h3>
+    <p class="miss">基礎で2問、予想①でも再発。</p>
+    <p>VBAに戻り値用の <code>Return</code> はありません。計算しただけでは足りず、関数名そのものへ代入します。代入しなければ数値型なら0が返ります。</p>
+    <pre><code>Function Area(w As Long, h As Long) As Long
+    Area = w * h
+End Function</code></pre>
+
+    <h3>型は初期値・上限・変換で事故る</h3>
+    <p class="miss">予想①の冒頭で連続して誤答。TextBoxの加算は予想②。</p>
+    <ul>
+        <li>数値型の初期値は0、BooleanはFalse、VariantはEmpty</li>
+        <li><code>Dim count, total As Long</code> でLongなのは <code>total</code> だけ。<code>count</code> はVariant</li>
+        <li>Integerの上限は32,767。行数や件数は最初からLong</li>
+        <li><code>CInt</code> は偶数丸め。<code>CInt(6.5)</code> は6、<code>CInt(7.5)</code> は8</li>
+        <li><code>"3" + 4</code> は数値の7、<code>"3" + "4"</code> は文字列の "34"</li>
+        <li>TextBoxの値は文字列。計算前に <code>CLng</code> などで変換し、連結は <code>&amp;</code></li>
+    </ul>
+
+    <h3>WorksheetFunction.VLookupは見つからないと実行時エラー</h3>
+    <p class="miss">実践と予想②で3問。12月10日時点で復習待ちに残っている1問もこれ。</p>
+    <p>シート上のVLOOKUPならエラー値が表示されますが、<code>WorksheetFunction.VLookup</code> で完全一致の対象がなければVBAの実行時エラーになります。<code>On Error</code> で受けるか、<code>Application.VLookup</code> の結果を <code>IsError</code> で判定します。近似一致では検索値を超えない最大の区分が選ばれ、基準が0・500・1000なら760は500の行。列が昇順であることが前提です。</p>
+
+    <h3>エラー処理は置く位置と戻る位置までが仕様</h3>
+    <p class="miss">実践・予想①②③にまたがって誤答。直近の誤答も <code>On Error</code> の配置。</p>
+    <ul>
+        <li><code>On Error</code> はその行を実行した後から有効。危険な処理より前に置く</li>
+        <li><code>Resume Next</code> は失敗した行の次から再開</li>
+        <li><code>On Error GoTo 0</code> は現在のエラーハンドラを無効化</li>
+        <li>正常な行を1つ実行しただけでは <code>Err.Number</code> は消えない。消すなら <code>Err.Clear</code></li>
+        <li>0除算はエラー番号11</li>
+    </ul>
+    <pre><code>On Error GoTo Failed
+Set wb = Workbooks.Open(path)
+Exit Sub
+Failed:
+    MsgBox "開けませんでした"</code></pre>
+
+    <h3>ByRefとByValは呼び出し元が変わるかで見る</h3>
+    <p class="miss">基礎1問と実践2問。対の両方で誤答。</p>
+    <p><code>ByRef</code> は呼び出し元の変数そのものを操作し、<code>ByVal</code> はコピーを操作するので呼び出し元は変わりません。</p>
+    <pre><code>Sub Reserve(ByRef stock As Long)
+    stock = stock - 3
+End Sub
+' stockが12なら呼び出し後は9。ByValなら12のまま</code></pre>
+
+    <h3>オブジェクト変数にはSet</h3>
+    <p class="miss">予想②。5回解いて正解2回。</p>
+    <pre><code>Dim ws As Worksheet
+Set ws = Worksheets("集計")</code></pre>
+
+    <h3>Excel側の「できない状態」</h3>
+    <p class="miss">予想②で3問。</p>
+    <ul>
+        <li><code>Resize(行数, 列数)</code> は基準セルから大きさを決める。<code>Range("C2").Resize(2, 3)</code> はC2:E3</li>
+        <li>絞り込み中でないシートに <code>ShowAllData</code> を実行するとエラー</li>
+        <li><code>Application.InputBox</code> はキャンセル時にFalseを返す。数値0と取り違えないよう型を見る</li>
+    </ul>
+    <pre><code>If ws.FilterMode Then ws.ShowAllData</code></pre>
+
+    <h3>そのほかに間違えたもの</h3>
+    <table>
+        <thead><tr><th>テーマ</th><th>要点</th></tr></thead>
+        <tr><td>Optional引数</td><td>必須引数より後ろ、既定値つき</td></tr>
+        <tr><td>Select Case</td><td>範囲は <code>To</code>、大小比較は <code>Is</code> が必要</td></tr>
+        <tr><td>For Each／With</td><td>対象を先に確定。<code>With</code> 内のドット始まりは指定オブジェクトのもの</td></tr>
+        <tr><td>Currency</td><td>金額など固定小数点で持ちたい値</td></tr>
+        <tr><td>Const</td><td>宣言時に値を決定、後から代入不可</td></tr>
+        <tr><td>Offset</td><td><code>Offset(行, 列)</code>。第1引数が上下、第2引数が左右</td></tr>
+        <tr><td>CurrentRegion</td><td>空白行・空白列で囲まれた連続データ範囲</td></tr>
+        <tr><td>シート末尾への追加</td><td><code>Worksheets.Add After:=Worksheets(Worksheets.Count)</code></td></tr>
+        <tr><td>Until</td><td>条件がTrueで終了。後判定なら最低1回は実行</td></tr>
+        <tr><td>Call</td><td>Callありは引数を括弧で囲む、なしの通常呼び出しは括弧なし</td></tr>
+        <tr><td>Erase</td><td>静的配列は初期化、動的配列は領域解放</td></tr>
+        <tr><td>VBEのキー</td><td>F9がブレークポイント、F8がステップ実行、F5が実行</td></tr>
+        <tr><td>Stop</td><td>その行で中断。デバッグ後に残さない</td></tr>
+        <tr><td>Static変数</td><td>プロシージャを抜けても値を保持</td></tr>
+        <tr><td>テーブル行追加</td><td><code>ListRows.Add</code> が返すListRowへ値を入れる</td></tr>
+        <tr><td>負のStep</td><td>終値にぴったり着くとは限らない。実際に通る値だけを数える</td></tr>
+        <tr><td>vbModeless</td><td>フォームを表示したままシートも操作可</td></tr>
+    </table>
+    <p>並べてみると、文法を知らないから落としたというより、VBA固有の型変換、ループとエラー処理の実行順、Excelオブジェクトがエラーを出す条件で落としています。</p>
+
+    <h2>次にやること</h2>
+    <ul>
+        <li>入力34問＋4択6問に書き直した本番想定セットA/Bを、40問・50分で解く。初回の数字だけを見る</li>
+        <li>復習待ちに残っているVLookup近似一致の1問を潰す</li>
+        <li>未着手181問のうち、全範囲カバー62問で抜けている範囲を確認する</li>
+        <li>模擬で8割取れたら申し込む。取れるまでは申し込まない</li>
+    </ul>
+    <p>試験の概要と出題範囲は<a href="https://miupa.jp/vba-guide/">VBAエキスパート対策ガイド</a>に、解いている一問一答の第1章は<a href="https://miupa.jp/vba-sample/ch1/">無料サンプル</a>として公開しています。全章版の案内は<a href="https://miupa.jp/vba-sample/">こちら</a>です。</p>
+
+    <p class="note">更新履歴：2026年12月10日 公開。11月29日から12月10日までの記録を、学習プラットフォームの回答データと日々のメモから遡って作成。日別の数字が残っていない期間はそのまま明記。</p>
+    <p class="back">← <a href="https://miupa.jp/">MiUPa のポートフォリオに戻る</a></p>
+</body>
+</html>
