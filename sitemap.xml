@@ -66,64 +66,66 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <!-- blog:start -->
     <url>
-        <loc>https://miupa.jp/vba-study-log/</loc>
+        <loc>https://miupa.jp/blog/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-11-29/</loc>
+        <loc>https://miupa.jp/blog/2026-11-29-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-11-30/</loc>
+        <loc>https://miupa.jp/blog/2026-11-30-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-01-02/</loc>
+        <loc>https://miupa.jp/blog/2026-12-01-02-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-03-05/</loc>
+        <loc>https://miupa.jp/blog/2026-12-03-05-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-06/</loc>
+        <loc>https://miupa.jp/blog/2026-12-06-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-07/</loc>
+        <loc>https://miupa.jp/blog/2026-12-07-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-08/</loc>
+        <loc>https://miupa.jp/blog/2026-12-08-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-09/</loc>
+        <loc>https://miupa.jp/blog/2026-12-09-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
     <url>
-        <loc>https://miupa.jp/vba-study-log/2026-12-10/</loc>
+        <loc>https://miupa.jp/blog/2026-12-10-vba-study/</loc>
         <lastmod>2026-12-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+    <!-- blog:end -->
 </urlset>

@@ -1,0 +1,59 @@
+/* miupa.jp ブログ（一覧・記事）共通。DESIGN.md のライトテーマ／ゴシックに準拠 */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#EEF1F4;--text:#1B1E23;--muted:#5F6871;--accent:#2563A8;--accent-strong:#0F3562;--accent-soft:#E4ECF4;--on-accent:#FFFFFF;--border:#D9DEE4;color-scheme:light only}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.9;font-size:17px}
+.site-bar{max-width:760px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px}
+.site-bar nav a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:14px}
+main{max-width:680px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:32px;line-height:1.45;margin:12px 0 18px;font-weight:600;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.55;margin:48px 0 14px;font-weight:600}
+p{margin:0 0 1.35em}
+a{color:var(--accent-strong)}
+.date{color:var(--muted);font-size:14px;margin:0}
+.author{color:var(--muted);font-size:14px;padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:38px}
+.crumbs{color:var(--muted);font-size:13px;margin:0 0 18px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.intro{font-size:18px}
+.small{color:var(--muted);font-size:14px;line-height:1.7}
+
+/* 一覧：カードではなく日付の罫線リスト。月見出しで積み上がりが見える形 */
+.month{font-size:15px;font-weight:600;color:var(--accent-strong);margin:52px 0 0;padding-bottom:6px;border-bottom:2px solid var(--accent-strong)}
+.month:first-of-type{margin-top:36px}
+.entry{display:grid;grid-template-columns:7.5em 1fr;gap:4px 20px;padding:20px 0 18px;border-bottom:1px solid var(--border)}
+.entry .when{color:var(--muted);font-size:13px;line-height:1.7;padding-top:5px}
+.entry .cat{display:block;font-size:12px}
+.entry h2{margin:0 0 4px;font-size:19px;line-height:1.6}
+.entry h2 a{color:var(--text);text-decoration:none}
+.entry h2 a:hover{text-decoration:underline}
+.entry p{margin:0;color:#3d454e;font-size:15px;line-height:1.8}
+.entry .where{color:var(--muted);font-size:12px;white-space:nowrap}
+.entry.latest h2{font-size:23px}
+.entry.latest p{font-size:16px}
+
+.question{background:var(--surface-2);padding:22px 24px;margin:26px 0;border-radius:8px}
+.question .label{font-size:13px;color:var(--muted);margin:0 0 10px}
+.question p{margin:0 0 14px}
+.question ol{margin:14px 0 0;padding-left:1.5em}
+.question li{margin:5px 0;line-height:1.7}
+pre{background:#fff;border:1px solid var(--border);padding:16px;overflow-x:auto;line-height:1.65;margin:16px 0;font-size:14px}
+code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em}
+p code,li code{background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.answer{font-weight:600}
+figure{margin:34px 0} figure img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:8px}
+figcaption{color:var(--muted);font-size:13px;line-height:1.7;margin-top:8px;text-align:center}
+.foot{margin-top:64px;padding-top:26px;border-top:1px solid var(--border);font-size:15px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px;font-size:14px;line-height:1.65}
+.pager .next{text-align:right}.pager span{display:block;color:var(--muted);font-size:12px}
+details{margin:18px 0 34px;border-left:3px solid var(--accent);padding:2px 0 2px 16px}
+summary{cursor:pointer;color:var(--accent-strong);font-weight:600}
+details p{margin:14px 0 0}
+@media(max-width:560px){
+  body{font-size:16px}main{padding-top:18px}h1{font-size:27px}
+  .entry{grid-template-columns:1fr;gap:2px}
+  .entry .when{padding-top:0}
+  .entry .cat{display:inline;margin-left:10px}
+  .entry h2{font-size:18px}.entry.latest h2{font-size:20px}
+  .question{padding:18px}.pager{grid-template-columns:1fr}.pager .next{text-align:left}
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light only">
+<title>予想問題②、初回55%｜VBA勉強記録</title><meta name="description" content="VBA予想問題②の表示は19/20で95%、初回は11/20で55%。①の60%より下がった結果と、TextBoxの100と50を足す問題を確認しました。"><meta name="author" content="MiUPa"><meta name="robots" content="index,follow"><link rel="canonical" href="https://miupa.jp/blog/2026-12-09-vba-study/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://miupa.jp/blog/2026-12-09-vba-study/"><meta property="og:title" content="予想問題②、初回55%｜VBA勉強記録"><meta property="og:description" content="VBA予想問題②の表示は19/20で95%、初回は11/20で55%。①の60%より下がった結果と、TextBoxの100と50を足す問題を確認しました。"><meta property="og:site_name" content="MiUPa"><meta property="og:locale" content="ja_JP"><meta property="og:image" content="https://miupa.jp/assets/images/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="予想問題②、初回55%｜VBA勉強記録"><meta name="twitter:description" content="VBA予想問題②の表示は19/20で95%、初回は11/20で55%。①の60%より下がった結果と、TextBoxの100と50を足す問題を確認しました。"><meta name="twitter:image" content="https://miupa.jp/assets/images/og-image.jpg">
+<link rel="alternate" type="application/rss+xml" title="MiUPa ブログ" href="https://miupa.jp/blog/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "予想問題②、初回55%", "url": "https://miupa.jp/blog/2026-12-09-vba-study/", "description": "VBA予想問題②の表示は19/20で95%、初回は11/20で55%。①の60%より下がった結果と、TextBoxの100と50を足す問題を確認しました。", "inLanguage": "ja", "datePublished": "2026-12-09", "dateModified": "2026-12-10", "author": {"@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/"}, "publisher": {"@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/"}, "isPartOf": {"@type": "Blog", "name": "MiUPa ブログ", "url": "https://miupa.jp/blog/"}, "about": {"@type": "Thing", "name": "VBAエキスパート Excel VBA スタンダード"}, "articleSection": "VBA勉強記録"}</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3Q0TK9GK8H');</script><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3562'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="../blog.css"></head><body>
+<header class="site-bar"><a class="brand" href="https://miupa.jp/">MiUPa</a><nav><a href="https://miupa.jp/blog/">Blog</a><a href="https://miupa.jp/#tools">Tools</a></nav></header><main><p class="crumbs"><a href="https://miupa.jp/">MiUPa</a> / <a href="https://miupa.jp/blog/">Blog</a></p><article><p class="date"><time datetime="2026-12-09">2026年12月9日（結果確認日。実際に解いた日時の記録は残っていません）</time>　VBA勉強記録</p><h1>予想問題②、初回55%</h1><p class="author">MiUPa</p>
+<p>①の初回は60%。②は55%でした。</p>
+<p>下がっています。表示だけなら19/20で95%ですが、これは解き直し込みで、初回は11/20。初回に間違えた9問のうち8問は解き直しで正解し、1問は2回とも間違えました。</p>
+<p>①は言語仕様の端、②はExcel側の挙動で落としています。</p>
+<h2>TextBoxの100と50</h2>
+<div class="question"><p class="label">間違えた問題</p><p>ユーザーフォームの TextBox1 に「100」、TextBox2 に「50」と入力されています。次のコードで表示される内容はどれですか。</p><pre><code>MsgBox TextBox1.Value + TextBox2.Value</code></pre><ol><li>150</li><li>エラーになる</li><li>100</li><li>10050</li></ol></div>
+<details><summary>答えと解説</summary><p><span class="answer">答えは10050です。</span></p><p>TextBoxの値は文字列です。見た目が数字でも、文字列同士の<code>+</code>は連結になります。計算するなら<code>CLng</code>などで変換します。</p></details>
+<h2>表にない値とRangeを入れる変数</h2>
+<div class="question"><p class="label">間違えた問題</p><p>表 A1:B3 に「X」という値が含まれていないとき、次のコードを実行するとどうなりますか。</p><pre><code>Dim v As Variant
+v = WorksheetFunction.VLookup(&quot;X&quot;, Range(&quot;A1:B3&quot;), 2, False)
+MsgBox v</code></pre><ol><li>v にエラー値が入り、MsgBox は空になる</li><li>実行時エラーが発生して止まる</li><li>v は 0 になる</li><li>v は Empty になる</li></ol></div>
+<details><summary>答えと解説</summary><p><span class="answer">答えは、実行時エラーで止まる、です。</span>シート上ならエラー値が表示されますが、<code>WorksheetFunction.VLookup</code>ではVBAの実行時エラーになります。<code>On Error</code>で受けるか、<code>Application.VLookup</code>の結果を<code>IsError</code>で見る必要があります。</p></details>
+<p>もう1問。こちらは5回解いて正解2回でした。</p>
+<div class="question"><p class="label">間違えた問題</p><p>次のコードを実行すると、どうなりますか。</p><pre><code>Dim rng As Range
+rng = Range(&quot;A1&quot;)
+MsgBox rng.Address</code></pre><ol><li>正常に動き、$A$1 が表示される</li><li>実行時エラーになる</li><li>コンパイルエラーになる</li><li>A1 の値が表示される</li></ol></div>
+<details><summary>答えと解説</summary><p><span class="answer">答えは実行時エラーです。</span>Rangeのようなオブジェクトを変数へ入れるときは、<code>Set rng = Range("A1")</code>と書きます。</p></details>
+<p>残りは<code>Resume Next</code>、<code>Resize</code>、絞り込み中でないシートへの<code>ShowAllData</code>、VLookupの近似一致、モーダレスフォーム、InputBoxのキャンセルです。</p>
+<p>仕様も変えました。通常モードでは間違えた問題を後ろへ足さず、正解まで繰り返すのは間違い専用モードだけにしました。95%という、実力より良く見える数字を出すのをやめるためです。</p>
+<p>画面から95%を消すと、残るのは55%です。</p></article>
+<div class="foot"><!-- blog:pager:start --><nav class="pager"><div class=""><span>前の記事</span><a href="../2026-12-08-vba-study/">画面は20/20、初回は12/20。100%を実力と勘違いしかけた</a></div><div class="next"><span>次の記事</span><a href="../2026-12-10-vba-study/">公式テキスト付属模擬は40問中34問が入力。練習は4択100%だった</a></div></nav><!-- blog:pager:end --><p><a href="../">ブログの記事一覧へ</a></p></div></main></body></html>

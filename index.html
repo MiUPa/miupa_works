@@ -9,6 +9,7 @@
 <meta name="author" content="MiUPa">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://miupa.jp/">
+<link rel="alternate" type="application/rss+xml" title="MiUPa ブログ" href="https://miupa.jp/blog/feed.xml">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
@@ -152,7 +153,7 @@ crossorigin="anonymous"></script>
 <li><a href="#works">Works</a></li>
 <li><a href="#tools">Tools</a></li>
 <li><a href="#about">About</a></li>
-<li><a href="#blog">Blog</a></li>
+<li><a href="blog/">Blog</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
 </nav>
@@ -261,15 +262,6 @@ crossorigin="anonymous"></script>
 <p>VBAエキスパート（Excel VBAスタンダード）対策に作った一問一答問題集から、第1章「変数とデータ型・宣言」の全10問を無料サンプルとして配布しています。フォームに登録するとメールで届きます。</p>
 <div class="tech-stack">
 <span>Excel VBA</span><span>資格試験</span><span>学習コンテンツ</span>
-</div>
-</div>
-</a>
-<a href="vba-study-log/" class="tool-card">
-<div class="tool-body">
-<h3>VBAエキスパート勉強記録 <span class="badge">更新中</span></h3>
-<p>12月末の受験に向けた勉強記録。予想問題の初回は60%と55%で、申込ラインの8割に未達。日々の回答数と、実際に間違えた論点の要点をそのまま残しています。</p>
-<div class="tech-stack">
-<span>Excel VBA</span><span>資格試験</span><span>勉強記録</span>
 </div>
 </div>
 </a>
@@ -391,19 +383,16 @@ crossorigin="anonymous"></script>
 <div class="container">
 <p class="section-eyebrow">Blog</p>
 <h2>記事</h2>
-<p class="section-lead">開発に関する記事や、プロダクトの紹介をnoteで公開しています。</p>
-<div class="article-list">
-<article class="article-card">
-<h3><a href="https://note.com/miupa_/n/n81d543648303" target="_blank" rel="noopener noreferrer">ChatGPTは答えをくれる。AIカテキョは、考え方をくれる。βバージョン公開</a></h3>
-<p>生成AIを活用した、「答え」ではなく「考え方」を教えてくれるAI家庭教師サービスの開発背景と思想について。</p>
-</article>
-<article class="article-card">
-<h3><a href="https://note.com/miupa_/n/n2b4200463376" target="_blank" rel="noopener noreferrer">「今日のランチどこにする？」を5秒で終わらせるアプリを作った</a></h3>
-<p>日常の小さな悩みを解決するために開発した、ランチ選びを効率化するWebアプリケーションの紹介。</p>
-</article>
-</div>
+<p class="section-lead">作ったものの話と、勉強の記録。新しいものが上です。</p>
+<div class="post-list"><!-- blog:latest:start -->
+<article class="post-row"><p class="post-when"><time datetime="2026-12-10">2026年12月10日</time><span class="post-cat">VBA勉強記録</span></p><div><h3><a href="blog/2026-12-10-vba-study/">公式テキスト付属模擬は40問中34問が入力。練習は4択100%だった</a></h3><p>自作セットを入力34問・4択6問へ書き直しました。次は40問50分で、初回の数字だけを見ます。</p></div></article>
+<article class="post-row"><p class="post-when"><time datetime="2026-12-09">2026年12月9日</time><span class="post-cat">VBA勉強記録</span></p><div><h3><a href="blog/2026-12-09-vba-study/">予想問題②、初回55%</a></h3><p>①の60%より下がりました。TextBoxの100と50を足す問題が、この日の主役です。</p></div></article>
+<article class="post-row"><p class="post-when"><time datetime="2026-12-08">2026年12月8日</time><span class="post-cat">VBA勉強記録</span></p><div><h3><a href="blog/2026-12-08-vba-study/">画面は20/20、初回は12/20。100%を実力と勘違いしかけた</a></h3><p>7回解いて正解3回だった問題があります。11月30日に落とした論点も、コードの形で戻ってきました。</p></div></article>
+<article class="post-row"><p class="post-when"><time datetime="2026-12-07">2026年12月7日</time><span class="post-cat">VBA勉強記録</span></p><div><h3><a href="blog/2026-12-07-vba-study/">文字がつらくて143要点に図を付けた。点数はまだ測っていない</a></h3><p>図を付けた実画面と、模擬8割で申し込むと決めた日の記録。</p></div></article>
+<article class="post-row"><p class="post-when"><time datetime="2026-12-06">2026年12月6日</time><span class="post-cat">VBA勉強記録</span></p><div><h3><a href="blog/2026-12-06-vba-study/">79%の内訳を数え直した</a></h3><p>114回答で90正解。解き直しが入った数字と、復習待ち20問・未着手66問の内訳です。</p></div></article>
+<!-- blog:latest:end --></div>
 <p class="blog-link">
-<a href="https://note.com/miupa_" target="_blank" rel="noopener noreferrer" class="button button-ghost">noteで他の記事を読む →</a>
+<a href="blog/" class="button button-ghost">ブログの記事をすべて見る</a>
 </p>
 </div>
 </section>
@@ -456,7 +445,7 @@ crossorigin="anonymous"></script>
 <script src="assets/js/contact.js"></script>
 <script>
 (function () {
-    var tools = ['truck-loading', 'pdf-invoice-csv', 'sales-list-tool', 'gas-form-kit', 'vba-sample', 'vba-study-log', 'handwriter', 'mercari-compare', 'projects/egokoroChecker'];
+    var tools = ['truck-loading', 'pdf-invoice-csv', 'sales-list-tool', 'gas-form-kit', 'vba-sample', 'handwriter', 'mercari-compare', 'projects/egokoroChecker'];
     document.querySelectorAll('a[href]').forEach(function (a) {
         var href = a.getAttribute('href');
         tools.forEach(function (t) {
