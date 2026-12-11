@@ -1,0 +1,3 @@
+order_id,shipping_postal_code,shipping_state,shipping_city,shipping_address_1,shipping_address_2,shipping_name
+SAMPLE-001,1000001,東京都,サンプル区,見本町1-2-3,見本ビル101,山田 花子
+SAMPLE-002,5300001,大阪府,サンプル市,見本通4-5,,佐藤 太郎
