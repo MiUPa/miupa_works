@@ -1,99 +1,177 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
 <channel>
-  <title>MiUPa ブログ</title>
-  <link>https://miupa.jp/blog/</link>
-  <atom:link href="https://miupa.jp/blog/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>MiUPaのブログ。Chrome拡張や小さなツールの開発の話と、VBAエキスパート Excel VBA スタンダードの勉強記録を、日付順に置いています。</description>
-  <language>ja</language>
-  <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0900</lastBuildDate>
-  <item>
-    <title>公式テキスト付属模擬は40問中34問が入力。練習は4択100%だった</title>
-    <link>https://miupa.jp/blog/2026-12-10-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-10-vba-study/</guid>
-    <pubDate>Thu, 10 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>自作セットを入力34問・4択6問へ書き直しました。次は40問50分で、初回の数字だけを見ます。</description>
-  </item>
-  <item>
-    <title>予想問題②、初回55%</title>
-    <link>https://miupa.jp/blog/2026-12-09-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-09-vba-study/</guid>
-    <pubDate>Wed, 09 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>①の60%より下がりました。TextBoxの100と50を足す問題が、この日の主役です。</description>
-  </item>
-  <item>
-    <title>画面は20/20、初回は12/20。100%を実力と勘違いしかけた</title>
-    <link>https://miupa.jp/blog/2026-12-08-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-08-vba-study/</guid>
-    <pubDate>Tue, 08 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>7回解いて正解3回だった問題があります。11月30日に落とした論点も、コードの形で戻ってきました。</description>
-  </item>
-  <item>
-    <title>文字がつらくて143要点に図を付けた。点数はまだ測っていない</title>
-    <link>https://miupa.jp/blog/2026-12-07-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-07-vba-study/</guid>
-    <pubDate>Mon, 07 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>図を付けた実画面と、模擬8割で申し込むと決めた日の記録。</description>
-  </item>
-  <item>
-    <title>79%の内訳を数え直した</title>
-    <link>https://miupa.jp/blog/2026-12-06-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-06-vba-study/</guid>
-    <pubDate>Sun, 06 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>114回答で90正解。解き直しが入った数字と、復習待ち20問・未着手66問の内訳です。</description>
-  </item>
-  <item>
-    <title>記録のない3日間</title>
-    <link>https://miupa.jp/blog/2026-12-03-05-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-03-05-vba-study/</guid>
-    <pubDate>Sat, 05 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>回答済みは68問から87問へ。間の日ごとの数字は残っていません。</description>
-  </item>
-  <item>
-    <title>教材を直す時間のほうが長い（68/153問）</title>
-    <link>https://miupa.jp/blog/2026-12-01-02-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-12-01-02-vba-study/</guid>
-    <pubDate>Wed, 02 Dec 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>きっかけはOptionalの説明でした。全章の要点を短い文へ書き直しています。</description>
-  </item>
-  <item>
-    <title>基礎37問で49%。半分も取れなかった</title>
-    <link>https://miupa.jp/blog/2026-11-30-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-11-30-vba-study/</guid>
-    <pubDate>Mon, 30 Nov 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>Dim a, b As Longと、ReturnのないFunction。VBA固有の約束事で落としました。</description>
-  </item>
-  <item>
-    <title>問題150問、回答0問</title>
-    <link>https://miupa.jp/blog/2026-11-29-vba-study/</link>
-    <guid isPermaLink="true">https://miupa.jp/blog/2026-11-29-vba-study/</guid>
-    <pubDate>Sun, 29 Nov 2026 12:00:00 +0900</pubDate>
-    <category>VBA勉強記録</category>
-    <description>公開された過去問がないため、基礎60問・応用50問・実践40問を用意した日。</description>
-  </item>
-  <item>
-    <title>「今日のランチどこにする？」を5秒で終わらせるアプリを作った</title>
-    <link>https://note.com/miupa_/n/n2b4200463376</link>
-    <guid isPermaLink="true">https://note.com/miupa_/n/n2b4200463376</guid>
-    <pubDate>Thu, 04 Dec 2025 12:00:00 +0900</pubDate>
-    <category>開発</category>
-    <description>日常の小さな悩みを解決するために開発した、ランチ選びを効率化するWebアプリケーションの紹介。</description>
-  </item>
-  <item>
-    <title>ChatGPTは答えをくれる。AIカテキョは、考え方をくれる。【答えを教えないAI家庭教師】βバージョン公開</title>
-    <link>https://note.com/miupa_/n/n81d543648303</link>
-    <guid isPermaLink="true">https://note.com/miupa_/n/n81d543648303</guid>
-    <pubDate>Sun, 23 Nov 2025 12:00:00 +0900</pubDate>
-    <category>開発</category>
-    <description>生成AIを活用した、「答え」ではなく「考え方」を教えてくれるAI家庭教師サービスの開発背景と思想について。</description>
-  </item>
-</channel>
+	<title>MiUPa</title>
+	<atom:link href="https://miupa.jp/feed/" rel="self" type="application/rss+xml" />
+	<link>https://miupa.jp</link>
+	<description>Chrome拡張と業務自動化ツールのポートフォリオ</description>
+	<lastBuildDate>Thu, 10 Dec 2026 23:19:49 +0000</lastBuildDate>
+	<language>ja</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.2</generator>
+	<item>
+		<title>公式テキスト付属模擬は40問中34問が入力。練習は4択100%だった</title>
+		<link>https://miupa.jp/blog/2026-12-10-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Thu, 10 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-10-vba-study/</guid>
+
+					<description><![CDATA[自作セットを入力34問・4択6問へ書き直しました。次は40問50分で、初回の数字だけを見ます。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>予想問題②、初回55%</title>
+		<link>https://miupa.jp/blog/2026-12-09-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Wed, 09 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-09-vba-study/</guid>
+
+					<description><![CDATA[①の60%より下がりました。TextBoxの100と50を足す問題が、この日の主役です。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>画面は20/20、初回は12/20。100%を実力と勘違いしかけた</title>
+		<link>https://miupa.jp/blog/2026-12-08-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Tue, 08 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-08-vba-study/</guid>
+
+					<description><![CDATA[7回解いて正解3回だった問題があります。11月30日に落とした論点も、コードの形で戻ってきました。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>文字がつらくて143要点に図を付けた。点数はまだ測っていない</title>
+		<link>https://miupa.jp/blog/2026-12-07-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Mon, 07 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-07-vba-study/</guid>
+
+					<description><![CDATA[図を付けた実画面と、模擬8割で申し込むと決めた日の記録。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>79%の内訳を数え直した</title>
+		<link>https://miupa.jp/blog/2026-12-06-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Sun, 06 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-06-vba-study/</guid>
+
+					<description><![CDATA[114回答で90正解。解き直しが入った数字と、復習待ち20問・未着手66問の内訳です。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>記録のない3日間</title>
+		<link>https://miupa.jp/blog/2026-12-03-05-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Sat, 05 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-03-05-vba-study/</guid>
+
+					<description><![CDATA[回答済みは68問から87問へ。間の日ごとの数字は残っていません。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>教材を直す時間のほうが長い（68/153問）</title>
+		<link>https://miupa.jp/blog/2026-12-01-02-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Wed, 02 Dec 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-12-01-02-vba-study/</guid>
+
+					<description><![CDATA[きっかけはOptionalの説明でした。全章の要点を短い文へ書き直しています。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>基礎37問で49%。半分も取れなかった</title>
+		<link>https://miupa.jp/blog/2026-11-30-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Mon, 30 Nov 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-11-30-vba-study/</guid>
+
+					<description><![CDATA[Dim a, b As Longと、ReturnのないFunction。VBA固有の約束事で落としました。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>問題150問、回答0問</title>
+		<link>https://miupa.jp/blog/2026-11-29-vba-study/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Sun, 29 Nov 2026 03:00:00 +0000</pubDate>
+				<category><![CDATA[VBA勉強記録]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/2026-11-29-vba-study/</guid>
+
+					<description><![CDATA[公開された過去問がないため、基礎60問・応用50問・実践40問を用意した日。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>「今日のランチどこにする？」を5秒で終わらせるアプリを作った</title>
+		<link>https://note.com/miupa_/n/n2b4200463376</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Thu, 04 Dec 2025 03:00:00 +0000</pubDate>
+				<category><![CDATA[開発]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/external-n2b4200463376/</guid>
+
+					<description><![CDATA[日常の小さな悩みを解決するために開発した、ランチ選びを効率化するWebアプリケーションの紹介。]]></description>
+		
+		
+		
+			</item>
+		<item>
+		<title>ChatGPTは答えをくれる。AIカテキョは、考え方をくれる。【答えを教えないAI家庭教師】βバージョン公開</title>
+		<link>https://note.com/miupa_/n/n81d543648303</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Sun, 23 Nov 2025 03:00:00 +0000</pubDate>
+				<category><![CDATA[開発]]></category>
+		<guid isPermaLink="false">https://miupa.jp/blog/external-n81d543648303/</guid>
+
+					<description><![CDATA[生成AIを活用した、「答え」ではなく「考え方」を教えてくれるAI家庭教師サービスの開発背景と思想について。]]></description>
+		
+		
+		
+			</item>
+	</channel>
 </rss>

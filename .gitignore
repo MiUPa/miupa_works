@@ -174,3 +174,7 @@ csv/
 !.vscode/launch.json
 !.vscode/tasks.json
 .gemini-clipboard/
+
+# 非公開WordPress本体・試作（公開するのは静的書き出しだけ）
+wordpress-prototype/
+wordpress-prototype-v2/

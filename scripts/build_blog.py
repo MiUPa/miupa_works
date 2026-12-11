@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""miupa.jp ブログ生成（静的HTML、CMSなし）。
+"""miupa.jp ブログ生成。
+
+2026-12-11以降、公開HTML（トップ／ブログ）は非公開WordPress（Blocksy）から
+静的書き出ししたもの。通常の記事追加ではこのスクリプトを丸ごと実行しないこと
+（WordPress版を旧HTMLで上書きする）。sitemap.xmlとllms.txtだけなら --meta-only。
+運用手順の正本は作業側の wordpress-prototype-v2/OPERATIONS.md（公開リポジトリ外）。
+以下は旧・静的HTML生成の手順（退避した本文の雛形作成等に使う）。
 
 記事メタデータの正本は blog/posts.json。新しい記事を足す手順はこれだけ:
 
@@ -265,10 +271,16 @@ def init_missing(posts):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--meta-only", action="store_true",
+                    help="sitemap.xmlとllms.txtのブログ分だけ更新する（WordPress運用時）")
     ap.add_argument("--init-missing", action="store_true",
                     help="本文が無い自サイト記事の雛形を作ってから生成する")
     args = ap.parse_args()
     posts = load_posts()
+    if args.meta_only:
+        build_sitemap(posts); build_llms(posts)
+        print(f"ブログ{len(posts)}本で sitemap.xml / llms.txt のみ更新完了")
+        return
     if args.init_missing:
         init_missing(posts)
     build_index(posts)
