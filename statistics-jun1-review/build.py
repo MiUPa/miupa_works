@@ -7,6 +7,13 @@ markup, so this script always runs shared-comments/transform_pages.py in
 Firebase mode after rendering; regeneration must not restore that old UI.
 Canonical points to the note article: this page is the review tool, not a
 second search target, so it is not added to sitemap.xml.
+
+An inline figure is a line of its own in the source, exactly
+![caption](figs/sNN-slug.svg), with the SVG under the visual layer's figs/
+(the *.svg copy below carries it over). The caption is plain text: no math,
+no "]". Figure blocks are not counted as paragraphs, so inserting one
+renumbers nothing; the id comes from the file name and ends in -fig, which
+is what shared-comments/comments.js keys figure comments on.
 """
 import hashlib, html, re, pathlib, json, shutil, subprocess, sys
 
@@ -49,6 +56,10 @@ while i < len(lines):
         blocks.append(("math", "\n".join(tex).strip())); i = j + 1; continue
     m = re.match(r"^(#{1,3}) (.+)", ln)
     if m: flush(); blocks.append((f"h{len(m.group(1))}", m.group(2).strip())); i += 1; continue
+    # Inline figure, only as a whole line and only an SVG directly under figs/
+    # (no subdirectories, no "..", no other extension); anything else stays text.
+    m = re.fullmatch(r"!\[([^\]]+)\]\((figs/[\w-]+(?:\.[\w-]+)*\.svg)\)", ln.strip())
+    if m: flush(); blocks.append(("fig", (m.group(2), m.group(1).strip()))); i += 1; continue
     if ln.startswith("|"):
         flush(); rows = []
         while i < len(lines) and lines[i].startswith("|"): rows.append(lines[i]); i += 1
@@ -62,7 +73,7 @@ while i < len(lines):
     i += 1
 flush()
 
-sec, pno, seen, toc, npara = 0, 0, {}, [], 0
+sec, pno, seen, toc, npara, figids = 0, 0, {}, [], 0, set()
 pages={0:[]}
 body=pages[0]
 for kind, val in blocks:
@@ -71,6 +82,20 @@ for kind, val in blocks:
         m = re.match(r"(\d+) ", val); sec = int(m.group(1)) if m else sec + 1; pno = 0
         toc.append((sec, val)); pages[sec]=[]; body=pages[sec]
         body.append(f'<h2 id="s{sec}" class="blk" data-sec="{sec}" data-label="節{sec} 見出し">{inline(val)}</h2>'); continue
+    if kind == "fig":
+        # Same skeleton as the section-head figure below, inline styles and all,
+        # so template.html stays untouched. Not a paragraph: no pno, no npara.
+        path, cap = val
+        fid = re.sub(r"[^\w-]+", "-", path.rsplit("/", 1)[1][:-len(".svg")]) + "-fig"
+        if fid in figids or re.fullmatch(r"s\d+-fig", fid):
+            raise SystemExit(f"inline figure id {fid} ({path}) is already used or is a section-head figure")
+        figids.add(fid)
+        label = f"節{sec} 図：{cap}" if sec else f"冒頭 図：{cap}"
+        body.append(f'<div id="{fid}" class="blk" data-sec="{sec}" data-label="{html.escape(label, quote=True)}">'
+          f'<figure style="margin:0">'
+          f'<img src="{"../" if sec else ""}{path}" alt="{html.escape(cap, quote=True)}" style="width:100%;height:auto">'
+          f'<figcaption>{html.escape(cap)}</figcaption></figure>'
+          f'<button type="button" class="para-btn">コメント</button></div>'); continue
     pno += 1; npara += 1
     raw = val if isinstance(val, str) else "\n".join(val)
     h = hashlib.sha256(re.sub(r"\s+", "", raw).encode()).hexdigest()[:8]
