@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統計検定準1級 勉強用まとめ 48/60｜48 手がかりが複数あるときの予測｜レビュー版</title>
+<meta name="description" content="統計検定準1級の勉強用まとめ全60節・確認問題60問のレビュー版です。気になる部分をドラッグで選択すると、その場所にそのままコメントできます。間違いの指摘を歓迎します。">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://note.com/miupa_/n/n4b4ed2fd7a69">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miupa.jp/statistics-jun1-review/">
+<meta property="og:title" content="統計検定準1級 私の勉強用まとめ｜行ごとに指摘できるレビュー版">
+<meta property="og:description" content="全60節・確認問題60問。気になる部分を選択して、その場所にコメントできます。">
+<meta property="og:site_name" content="MiUPa">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3Q0TK9GK8H');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"統計検定準1級 私の勉強用まとめ（全60節・確認問題60問）レビュー版","url":"https://miupa.jp/statistics-jun1-review/","inLanguage":"ja","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"MiUPa","url":"https://miupa.jp/"},"isBasedOn":"https://note.com/miupa_/n/n4b4ed2fd7a69"}</script>
+<style>
+:root{color-scheme:light only;--bg:#fff;--surface:#fff;--surface-2:#eef1f4;--text:#1b1e23;--muted:#5f6871;--accent:#2563a8;--accent-strong:#0f3562;--accent-soft:#e4ecf4;--on-accent:#fff;--border:#d9dee4;--mark:#fff0b3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;font-size:.9rem}
+header.top a{color:var(--accent-strong);text-decoration:none;font-weight:600}
+header.top.sp{flex:1}
+button{font:inherit;cursor:pointer}
+.pill{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.4rem 1.1rem}
+.pill:hover{background:var(--accent-strong)}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.35rem 1rem}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:76rem;margin:0 auto}
+nav.toc{border-right:1px solid var(--border);padding:1rem.6rem 3rem;position:sticky;top:49px;height:calc(100vh - 49px);overflow:auto;font-size:.83rem;line-height:1.5}
+nav.toc h2{font-size:.85rem;margin:.2rem.6rem.6rem;color:var(--muted)}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc a{display:block;padding:.28rem.6rem;border-radius:6px;color:var(--text);text-decoration:none}
+nav.toc a:hover{background:var(--surface-2)}nav.toc a.on{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+main{padding:1.6rem 2.2rem 5rem;max-width:50rem}
+h1{font-size:1.65rem;line-height:1.45;margin:.2rem 0.4rem}
+.meta{color:var(--muted);font-size:.88rem}
+.howto{background:var(--accent-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1.1rem 0 1.6rem;font-size:.93rem}
+article h2{font-size:1.3rem;margin:2.6rem 0.8rem;padding-top:.6rem;border-top:2px solid var(--accent-strong);scroll-margin-top:70px}
+article h3{font-size:1.05rem;margin:1.4rem 0.3rem}
+.blk{position:relative;padding:.1rem.4rem.1rem 2.2rem;border-radius:8px;scroll-margin-top:80px}
+.blk:hover{background:#f7f9fb}
+.blk:target,.blk.flash{background:var(--mark)}
+.pno{position:absolute;left:.2rem;top:.45rem;font-size:.72rem;color:var(--muted);width:1.7rem;text-align:right;user-select:none}
+.para-btn{position:absolute;right:.2rem;top:.25rem;font-size:.72rem;padding:.1rem.55rem;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);opacity:0}
+.blk:hover.para-btn,.para-btn:focus{opacity:1}
+p{margin:.55rem 0}.tbl{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--border);padding:.35rem.6rem;text-align:left}
+.math.display{overflow-x:auto;padding:.4rem 0}
+::selection{background:var(--mark)}
+#selbtn{position:fixed;z-index:60;display:none;box-shadow:0 2px 14px rgba(27,30,35,.18)}
+#ctx{position:fixed;z-index:70;display:none;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 30px rgba(27,30,35,.18);padding:.3rem;min-width:190px}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:.5rem.7rem;border-radius:6px}
+#ctx button:hover{background:var(--accent-soft)}
+#panel{position:fixed;top:0;right:0;z-index:80;width:min(380px,100vw);height:100dvh;background:#fff;border-left:1px solid var(--border);box-shadow:-8px 0 30px rgba(27,30,35,.12);padding:1.1rem;overflow:auto;display:none}
+#panel h2{font-size:1rem;margin:0 2rem.7rem 0}
+#panel.x{position:absolute;top:.7rem;right:.8rem;background:none;border:0;font-size:1.2rem;color:var(--muted)}
+.quote{background:var(--mark);border-radius:8px;padding:.6rem.8rem;font-size:.9rem;max-height:9rem;overflow:auto;white-space:pre-wrap}
+.where{color:var(--muted);font-size:.82rem;margin:.4rem 0}
+#panel textarea,#panel input[type=text],#panel input[type=email]{width:100%;border:1px solid var(--border);border-radius:10px;padding:.6rem;font:inherit;margin:.25rem 0.7rem}
+#panel label{font-size:.85rem;font-weight:600}
+.mine{border:1px solid var(--border);border-radius:10px;padding:.6rem.8rem;margin:.6rem 0;font-size:.88rem}
+.mine.st{font-size:.75rem;background:var(--surface-2);border-radius:999px;padding:.05rem.6rem;color:var(--muted)}
+#tocbtn{display:none}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+nav.toc{display:none;position:fixed;z-index:50;left:0;top:49px;width:min(300px,86vw);background:#fff;box-shadow:8px 0 30px rgba(27,30,35,.15)}
+nav.toc.open{display:block}#tocbtn{display:inline-block}
+main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
+.para-btn{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<button id="tocbtn" class="ghost" type="button">目次</button>
+<a href="/">MiUPa</a><span>統計検定準1級 勉強用まとめ</span><span class="sp"></span>
+<button id="minebtn" class="ghost" type="button">自分のコメント</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="目次"><h2>全60節</h2><ol><li><a href="../s01/">1 確率とは、場合の数を比べること</a></li><li><a href="../s02/">2 起こらない方を数える</a></li><li><a href="../s03/">3 「または」は重なりを引く</a></li><li><a href="../s04/">4 情報が増えると分母が変わる</a></li><li><a href="../s05/">5 原因ごとに分けて足す</a></li><li><a href="../s06/">6 結果から原因へさかのぼる</a></li><li><a href="../s07/">7 関係がない二つの出来事</a></li><li><a href="../s08/">8 同時には起こらない二つの出来事</a></li><li><a href="../s09/">9 平均は、でこぼこをならす</a></li><li><a href="../s10/">10 平均だけでは散らばりが分からない</a></li><li><a href="../s11/">11 必要な数学の道具</a></li><li><a href="../s12/">12 偶然で決まる数と、その一覧</a></li><li><a href="../s13/">13 長い目で見た平均</a></li><li><a href="../s14/">14 分布の散らばりを測る</a></li><li><a href="../s15/">15 ずらすことと、倍にすること</a></li><li><a href="../s16/">16 切れ目のない量は面積で数える</a></li><li><a href="../s17/">17 ある値以下にたまった確率</a></li><li><a href="../s18/">18 二つの量を一緒に見る</a></li><li><a href="../s19/">19 一緒に動くかどうか</a></li><li><a href="../s20/">20 全体を、組の中と組の間に分ける</a></li><li><a href="../s21/">21 分布の形を表す言葉</a></li><li><a href="../s22/">22 知りたい全体と、手元の一部</a></li><li><a href="../s23/">23 足し合わせた量の散らばり</a></li><li><a href="../s24/">24 たくさん平均すると落ち着く</a></li><li><a href="../s25/">25 平均の形が釣鐘に近づく</a></li><li><a href="../s26/">26 量を作り替えたときの密度</a></li><li><a href="../s27/">27 変換した平均の散らばり</a></li><li><a href="../s28/">28 近づき方の名前と、極値</a></li><li><a href="../s29/">29 試す回数が先に決まっているとき</a></li><li><a href="../s30/">30 珍しい出来事が何件起きるか</a></li><li><a href="../s31/">31 ものさしをそろえて正規分布の表を読む</a></li><li><a href="../s32/">32 数え方の違いで生まれる分布</a></li><li><a href="../s33/">33 待ち時間と、切れ目なく変わる量</a></li><li><a href="../s34/">34 統計量そのものの分布</a></li><li><a href="../s35/">35 一番出やすくなる山の頂上を探す</a></li><li><a href="../s36/">36 山の計算を楽にし、よく使う頂上を覚える</a></li><li><a href="../s37/">37 別の当て方</a></li><li><a href="../s38/">38 良い当て方とは何か</a></li><li><a href="../s39/">39 一つの値ではなく幅で答える</a></li><li><a href="../s40/">40 散らばりが分からないとき、割合のとき、分散のとき</a></li><li><a href="../s41/">41 二つを比べることと、幅の決まり方</a></li><li><a href="../s42/">42 差はないと仮置きして珍しさを測る</a></li><li><a href="../s43/">43 割合と分散の検定</a></li><li><a href="../s44/">44 表のずれを足し合わせる</a></li><li><a href="../s45/">45 間違い方と、検定の作り方</a></li><li><a href="../s46/">46 検定で言えること、言えないこと</a></li><li><a href="../s47/">47 明日は、今日の様子だけで読む</a></li><li><a href="../s48/">48 手がかりが複数あるときの予測</a></li><li><a href="../s49/">49 買うか買わないか、件数をどう予測するか</a></li><li><a href="../s50/">50 まだ起きていない人を、捨てずに数える</a></li><li><a href="../s51/">51 群の差は、群の中の揺れより大きいか</a></li><li><a href="../s52/">52 一部を見て全体を言い当てる調べ方</a></li><li><a href="../s53/">53 たくさんの量をまとめて見る</a></li><li><a href="../s54/">54 正解のある分け方と、正解のない分け方</a></li><li><a href="../s55/">55 見えない原因を置いて説明する</a></li><li><a href="../s56/">56 昨日の値が今日に残るデータ</a></li><li><a href="../s57/">57 人数を数えた表から関連を読む</a></li><li><a href="../s58/">58 空欄の扱いとモデルの選び方</a></li><li><a href="../s59/">59 見当をデータで更新し、計算機で数える</a></li><li><a href="../s60/">60 矢印の図で原因を考える</a></li></ol></nav>
+<main>
+<h1>統計検定準1級 勉強用まとめ 48/60</h1>
+<p class="meta">レビュー版 ・ 最終更新 2026-12-14 ・ <a href="../">目次</a> ・ 本文の正本は <a href="https://note.com/miupa_/n/n4b4ed2fd7a69" target="_blank" rel="noopener">note</a></p>
+<div class="howto"><strong>間違いを見つけたら、その部分をドラッグで選択してください。</strong>「この部分にコメント」が出ます。右クリックからも選べます。スマホは長押しで選択すると下にボタンが出ます。アカウントも氏名もメールも不要です。指摘は公開されず、作者にだけ届きます。</div>
+<article id="doc">
+<div id="s48-fig" class="blk" data-sec="48" data-label="節48 図"><figure style="margin:0"><img src="../figs/s48.svg" alt="他をそろえた効きを読み、残差の癖まで点検する" style="width:100%;height:auto"><figcaption>他をそろえた効きを読み、残差の癖まで点検する</figcaption></figure><button type="button" class="para-btn">コメント</button></div><ul><li>係数は他の手がかりを同じに保ったときの変化</li><li>同じデータで項を足すとR²は下がらず、調整済みも見る</li><li>小標本のt・Fは独立・等分散・正規誤差などが前提</li><li>残差・Q-Q・VIF・DW・影響点、選択後は未使用データでも試す</li></ul><div class="math display" data-tex="R^2=1-\frac{S_E}{S_T},\quad \hat{\beta}_1=\frac{S_{xy}}{S_{xx}}" data-display="1">R^2=1-\frac{S_E}{S_T},\quad \hat{\beta}_1=\frac{S_{xy}}{S_{xx}}</div><p><strong>例</strong>　(1,2)(2,3)(3,5)(4,6)で予測0.5+1.4x、残差平方和0.2</p><p><strong>落とし穴</strong>　有意でも因果でなく、多重共線性では係数の配分が不安定</p><p class="meta">用語: 重回帰・線形模型・決定係数・自由度調整済み決定係数・変数選択・残差分析・一般化最小二乗・多重共線性・VIF・L1・L2・ラッソ・リッジ・MallowsのCp・残差プロット・Q-Qプロット・leverage・Cook距離・ダービン・ワトソン統計量・ダミー変数・部分F検定・設計行列</p><details><summary><strong>詳しい説明と確認問題</strong>（文字版）</summary><h2 id="s48" class="blk" data-sec="48" data-label="節48 見出し">48 手がかりが複数あるときの予測</h2>
+<div id="s48-a99da7fa" class="blk" data-sec="48" data-label="節48・段落1"><span class="pno">1</span><h3>ほかをそろえたときの効き</h3><button type="button" class="para-btn" aria-label="節48・段落1にコメント">コメント</button></div>
+<div id="s48-f7237e17" class="blk" data-sec="48" data-label="節48・段落2"><span class="pno">2</span><p>来客数を、気温と広告の量から予測したいとします。広告が多い日に限って暑かったなら、来客の増加をどちらへ割り振るかは、片方だけ見ても分かりません。そこで両方を一つの式に入れ、片方を同じに保ったときの、もう片方の効きを読みます。</p><button type="button" class="para-btn" aria-label="節48・段落2にコメント">コメント</button></div>
+<div id="s48-7082e34b" class="blk" data-sec="48" data-label="節48・段落3"><span class="pno">3</span><p>結果を <span class="math" data-tex="y">y</span>、手がかりを <span class="math" data-tex="x_1">x_1</span>、 <span class="math" data-tex="x_2">x_2</span> のように書き、手がかりの数を <span class="math" data-tex="p">p</span> とします。基準の高さが <span class="math" data-tex="\beta_0">\beta_0</span>、各手がかりの効きが <span class="math" data-tex="\beta_1">\beta_1</span> など、式で拾えないずれが <span class="math" data-tex="\varepsilon">\varepsilon</span> です。</p><button type="button" class="para-btn" aria-label="節48・段落3にコメント">コメント</button></div>
+<div id="s48-289594aa" class="blk" data-sec="48" data-label="節48・段落4"><span class="pno">4</span><div class="math display" data-tex="y = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p + \varepsilon" data-display="1">y = \beta_0 + \beta_1 x_1 + \cdots + \beta_p x_p + \varepsilon</div><button type="button" class="para-btn" aria-label="節48・段落4にコメント">コメント</button></div>
+<div id="s48-110ff4d9" class="blk" data-sec="48" data-label="節48・段落5"><span class="pno">5</span><p>これが重回帰です。 <span class="math" data-tex="\beta_1">\beta_1</span> は、ほかの手がかりを同じに保って <span class="math" data-tex="x_1">x_1</span> だけ1増えたときの <span class="math" data-tex="y">y</span> の変化です。手がかりが1個なら、傾きは「手がかりと結果が一緒に動く大きさ」を「手がかりの分散」で割ったものになります。</p><button type="button" class="para-btn" aria-label="節48・段落5にコメント">コメント</button></div>
+<div id="s48-cb70f253" class="blk" data-sec="48" data-label="節48・段落6"><span class="pno">6</span><h3>どれだけ当たったかと、係数の確かさ</h3><button type="button" class="para-btn" aria-label="節48・段落6にコメント">コメント</button></div>
+<div id="s48-46a45a6a" class="blk" data-sec="48" data-label="節48・段落7"><span class="pno">7</span><p>4日分の実測が5、7、9、11、予測が6、7、9、10だったとします。実測から予測を引いた残差は <span class="math" data-tex="-1">-1</span>、0、0、1で、二乗して足すと2です。実測の平均は8で、平均からの散らばりの二乗和は20です。つまり、元の散らばり20のうち残ったのは2だけなので、説明できた割合は <span class="math" data-tex="1 - \frac{2}{20} = 0.9">1 - \frac{2}{20} = 0.9</span> です。</p><button type="button" class="para-btn" aria-label="節48・段落7にコメント">コメント</button></div>
+<div id="s48-c1802020" class="blk" data-sec="48" data-label="節48・段落8"><span class="pno">8</span><p>この割合が決定係数です。データ数を <span class="math" data-tex="n">n</span>、残差平方和を <span class="math" data-tex="S_E">S_E</span>、全平方和を <span class="math" data-tex="S_T">S_T</span> と書きます。</p><button type="button" class="para-btn" aria-label="節48・段落8にコメント">コメント</button></div>
+<div id="s48-8de84c04" class="blk" data-sec="48" data-label="節48・段落9"><span class="pno">9</span><div class="math display" data-tex="R^2 = 1 - \frac{S_E}{S_T}" data-display="1">R^2 = 1 - \frac{S_E}{S_T}</div><button type="button" class="para-btn" aria-label="節48・段落9にコメント">コメント</button></div>
+<div id="s48-f08a8ae3" class="blk" data-sec="48" data-label="節48・段落10"><span class="pno">10</span><p>ただし手がかりを増やすだけで決定係数は下がりません。個数の分だけ割り引くのが自由度調整済み決定係数（調整済み決定係数）で、上の例で手がかりが2個なら <span class="math" data-tex="1 - (1-0.9)\frac{4-1}{4-2-1} = 0.7">1 - (1-0.9)\frac{4-1}{4-2-1} = 0.7</span> です。</p><button type="button" class="para-btn" aria-label="節48・段落10にコメント">コメント</button></div>
+<div id="s48-a6c21216" class="blk" data-sec="48" data-label="節48・段落11"><span class="pno">11</span><div class="math display" data-tex="1 - (1-R^2)\frac{n-1}{n-p-1}" data-display="1">1 - (1-R^2)\frac{n-1}{n-p-1}</div><button type="button" class="para-btn" aria-label="節48・段落11にコメント">コメント</button></div>
+<div id="s48-f9ef32fb" class="blk" data-sec="48" data-label="節48・段落12"><span class="pno">12</span><p>係数そのものの確かさも別に見ます。ある係数が1.8、その推定の揺れである標準誤差が0.6なら、0から揺れ3個分離れています。この <span class="math" data-tex="\frac{1.8}{0.6} = 3">\frac{1.8}{0.6} = 3</span> が <span class="math" data-tex="t">t</span> 値です。式全体に説明力があるかは、説明できた散らばりと残りの散らばりを比べる <span class="math" data-tex="F">F</span> 検定で見ます。</p><button type="button" class="para-btn" aria-label="節48・段落12にコメント">コメント</button></div>
+<div id="s48-a4daa9a5" class="blk" data-sec="48" data-label="節48・段落13"><span class="pno">13</span><h3>単回帰を電卓で最後まで計算する</h3><button type="button" class="para-btn" aria-label="節48・段落13にコメント">コメント</button></div>
+<div id="s48-573a4294" class="blk" data-sec="48" data-label="節48・段落14"><span class="pno">14</span><p>手がかりが1個の単回帰では、<span class="math" data-tex="x">x</span> のずれの二乗和 <span class="math" data-tex="S_{xx}">S_{xx}</span> と、ずれ同士の積の合計 <span class="math" data-tex="S_{xy}">S_{xy}</span> を先に作る。傾きは一緒に動く分を <span class="math" data-tex="x">x</span> の広がりで割り、直線が平均の点を通るよう切片を決める。この直線による予測値を <span class="math" data-tex="\hat{y}">\hat{y}</span> と書く。</p><button type="button" class="para-btn" aria-label="節48・段落14にコメント">コメント</button></div>
+<div id="s48-2e4d3b65" class="blk" data-sec="48" data-label="節48・段落15"><span class="pno">15</span><div class="math display" data-tex="S_{xx}=\sum (x_i-\bar{x})^2,\quad S_{xy}=\sum (x_i-\bar{x})(y_i-\bar{y}),\quad \hat{\beta}_1=\frac{S_{xy}}{S_{xx}},\quad \hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}" data-display="1">S_{xx}=\sum (x_i-\bar{x})^2,\quad S_{xy}=\sum (x_i-\bar{x})(y_i-\bar{y}),\quad \hat{\beta}_1=\frac{S_{xy}}{S_{xx}},\quad \hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}</div><button type="button" class="para-btn" aria-label="節48・段落15にコメント">コメント</button></div>
+<div id="s48-2b866faf" class="blk" data-sec="48" data-label="節48・段落16"><span class="pno">16</span><p>4件が <span class="math" data-tex="(1,2),(2,3),(3,5),(4,6)">(1,2),(2,3),(3,5),(4,6)</span> なら、平均は <span class="math" data-tex="\bar{x}=2.5">\bar{x}=2.5</span>、<span class="math" data-tex="\bar{y}=4">\bar{y}=4</span> で、<span class="math" data-tex="S_{xx}=5">S_{xx}=5</span>、<span class="math" data-tex="S_{xy}=7">S_{xy}=7</span> である。傾きは1.4、切片は <span class="math" data-tex="4-1.4\times 2.5=0.5">4-1.4\times 2.5=0.5</span> となる。予測は1.9、3.3、4.7、6.1、残差は0.1、<span class="math" data-tex="-0.3">-0.3</span>、0.3、<span class="math" data-tex="-0.1">-0.1</span> なので残差平方和 <span class="math" data-tex="S_E">S_E</span> は0.2である。残差分散は傾きと切片を決めた分を差し引いて割り、<span class="math" data-tex="s^2=0.2/2=0.1">s^2=0.2/2=0.1</span>、<span class="math" data-tex="s">s</span> は約0.316である。手がかりが <span class="math" data-tex="p">p</span> 個なら分母は <span class="math" data-tex="n-p-1">n-p-1</span> だ。</p><button type="button" class="para-btn" aria-label="節48・段落16にコメント">コメント</button></div>
+<div id="s48-7166172f" class="blk" data-sec="48" data-label="節48・段落17"><span class="pno">17</span><p>式全体の <span class="math" data-tex="F">F</span> は、説明できた平方和を <span class="math" data-tex="p">p</span> で割り、残差分散と比べたものだ。</p><button type="button" class="para-btn" aria-label="節48・段落17にコメント">コメント</button></div>
+<div id="s48-3a34c666" class="blk" data-sec="48" data-label="節48・段落18"><span class="pno">18</span><div class="math display" data-tex="s^2=\frac{S_E}{n-p-1},\quad F=\frac{(S_T-S_E)/p}{S_E/(n-p-1)}" data-display="1">s^2=\frac{S_E}{n-p-1},\quad F=\frac{(S_T-S_E)/p}{S_E/(n-p-1)}</div><button type="button" class="para-btn" aria-label="節48・段落18にコメント">コメント</button></div>
+<div id="s48-25917f7f" class="blk" data-sec="48" data-label="節48・段落19"><span class="pno">19</span><p>全平方和 <span class="math" data-tex="S_T">S_T</span> は10なので、<span class="math" data-tex="F=(9.8/1)/(0.2/2)=98">F=(9.8/1)/(0.2/2)=98</span> である。手がかりが全部無効という仮置きの下では、この比は分子・分母の自由度で決まるF分布に従う。F分布の中心や平均は自由度で変わり、分母の自由度が小さいと平均が1よりかなり大きい、あるいは存在しないこともあるので、「1の近く」ではなく表の臨界値と比べる。ここでは自由度が1と2であり、98をその臨界値と比べる。</p><button type="button" class="para-btn" aria-label="節48・段落19にコメント">コメント</button></div>
+<div id="s48-9536707c" class="blk" data-sec="48" data-label="節48・段落20"><span class="pno">20</span><p>新しい <span class="math" data-tex="x_0">x_0</span> での平均応答の標準誤差は左、新しい1件の予測は右である。</p><button type="button" class="para-btn" aria-label="節48・段落20にコメント">コメント</button></div>
+<div id="s48-8522716a" class="blk" data-sec="48" data-label="節48・段落21"><span class="pno">21</span><div class="math display" data-tex="\mathrm{SE}_{\mathrm{mean}}=s\sqrt{\frac{1}{n}+\frac{(x_0-\bar{x})^2}{S_{xx}}},\quad \mathrm{SE}_{\mathrm{pred}}=s\sqrt{1+\frac{1}{n}+\frac{(x_0-\bar{x})^2}{S_{xx}}}" data-display="1">\mathrm{SE}_{\mathrm{mean}}=s\sqrt{\frac{1}{n}+\frac{(x_0-\bar{x})^2}{S_{xx}}},\quad \mathrm{SE}_{\mathrm{pred}}=s\sqrt{1+\frac{1}{n}+\frac{(x_0-\bar{x})^2}{S_{xx}}}</div><button type="button" class="para-btn" aria-label="節48・段落21にコメント">コメント</button></div>
+<div id="s48-825fd3be" class="blk" data-sec="48" data-label="節48・段落22"><span class="pno">22</span><p>中心 <span class="math" data-tex="x_0=2.5">x_0=2.5</span> では標準誤差は平均応答が約0.158、予測が約0.354になる。根号の中の余分な1がその1件自体の誤差だ。中心から離れるほど傾きの誤りが効いて広がる。区間は予測値の前後に自由度 <span class="math" data-tex="n-p-1">n-p-1</span> の <span class="math" data-tex="t">t</span> の臨界値と標準誤差の積を付ける。</p><button type="button" class="para-btn" aria-label="節48・段落22にコメント">コメント</button></div>
+<div id="s48-b0d474f0" class="blk" data-sec="48" data-label="節48・段落23"><span class="pno">23</span><h3>式を選ぶことと、残差に残る癖</h3><button type="button" class="para-btn" aria-label="節48・段落23にコメント">コメント</button></div>
+<div id="s48-9d56c119" class="blk" data-sec="48" data-label="節48・段落24"><span class="pno">24</span><p>手がかりを増やせば手元のデータには合いますが、新しいデータでは外れやすくなります。複雑さに罰則を付けて比べる <span class="math" data-tex="AIC">AIC</span> と <span class="math" data-tex="BIC">BIC</span>（定義と計算は節58）、および後で計算する <span class="math" data-tex="C_p">C_p</span> は小さいほどよく、交差検証は一部を残しておいて、その残した側で当たり具合を試します。</p><button type="button" class="para-btn" aria-label="節48・段落24にコメント">コメント</button></div>
+<div id="s48-17642fcd" class="blk" data-sec="48" data-label="節48・段落25"><span class="pno">25</span><p>当てはめた後は残差の図を見ます。横軸に予測値、縦軸に残差を取り、0の線のまわりに癖なく散らばるのが理想です。曲がって並べば直線の形が合わず、漏斗のように広がれば場所によってずれの大きさが違う不等分散です。正規分布らしいかは <span class="math" data-tex="Q\text{-}Q">Q\text{-}Q</span> プロットで見て、点がほぼ直線に乗ればよしとします。調整済み決定係数は、役に立たない手がかりを足すと下がることもあるので、増えたかどうか自体が手がかりになります。手がかりの値だけ極端な点はレバレッジが高く、除くと式が大きく動く点は <span class="math" data-tex="Cook">Cook</span> 距離で見つけます。時間順の残差が似てしまうかは <span class="math" data-tex="DW">DW</span> 統計量で見て、2付近なら相関なし、0寄りなら正の相関、4寄りなら負の相関です。</p><button type="button" class="para-btn" aria-label="節48・段落25にコメント">コメント</button></div>
+<div id="s48-2ef7c054" class="blk" data-sec="48" data-label="節48・段落26"><span class="pno">26</span><p>手がかり同士が似すぎると、効きの割り振りが定まらない多重共線性になります。重なりの大きさを示す <span class="math" data-tex="VIF">VIF</span> が大きいときは、係数を全体に縮めるリッジや、一部を0にするラッソが対処になります。誤差の大きさや相関に応じて重みを変える一般化最小二乗もあります。有意でも因果とは言えず、外れ値は原因を確かめる前に消しません。新しい1件の予測区間は、その1件自体の揺れも含むため、平均の区間より広くなります。</p><button type="button" class="para-btn" aria-label="節48・段落26にコメント">コメント</button></div>
+<div id="s48-616f62ca" class="blk" data-sec="48" data-label="節48・段落27"><span class="pno">27</span><h3>手がかりの出し入れを決める</h3><button type="button" class="para-btn" aria-label="節48・段落27にコメント">コメント</button></div>
+<div id="s48-98262616" class="blk" data-sec="48" data-label="節48・段落28"><span class="pno">28</span><p>気温、曜日、広告などから式に入れるものを選ぶ作業が変数選択です。一つずつ足す方法や、全部入れて一つずつ抜く方法があります。選んだ後の有意さは甘く見えやすいので、未使用のデータでも試します。</p><button type="button" class="para-btn" aria-label="節48・段落28にコメント">コメント</button></div>
+<div id="s48-de2af46c" class="blk" data-sec="48" data-label="節48・段落29"><span class="pno">29</span><h3>残差の並びを正規分布と比べる</h3><button type="button" class="para-btn" aria-label="節48・段落29にコメント">コメント</button></div>
+<div id="s48-49fb43f7" class="blk" data-sec="48" data-label="節48・段落30"><span class="pno">30</span><p>残差を小さい順に並べ、正規分布なら同じ順位で期待される値と向かい合わせた図が正規Q-Qプロットです。点がほぼ直線なら近く、両端だけ離れれば、極端な値が多すぎるなどと読めます。</p><button type="button" class="para-btn" aria-label="節48・段落30にコメント">コメント</button></div>
+<div id="s48-89278c99" class="blk" data-sec="48" data-label="節48・段落31"><span class="pno">31</span><h3>係数の標準誤差と、回帰出力の読み方</h3><button type="button" class="para-btn" aria-label="節48・段落31にコメント">コメント</button></div>
+<div id="s48-5e00e9ff" class="blk" data-sec="48" data-label="節48・段落32"><span class="pno">32</span><p>結果の平均を、手がかりに係数を掛けて足した直線的な式で表すモデルを線形模型といい、単回帰と重回帰はその例です。単回帰では、残差から推定した誤差の標準偏差を <span class="math" data-tex="s">s</span> として、傾きと切片の標準誤差は</p><button type="button" class="para-btn" aria-label="節48・段落32にコメント">コメント</button></div>
+<div id="s48-f90d297b" class="blk" data-sec="48" data-label="節48・段落33"><span class="pno">33</span><div class="math display" data-tex="\mathrm{SE}(\hat{\beta}_1)=\frac{s}{\sqrt{S_{xx}}},\quad
+\mathrm{SE}(\hat{\beta}_0)=s\sqrt{\frac{1}{n}+\frac{\bar{x}^2}{S_{xx}}}" data-display="1">\mathrm{SE}(\hat{\beta}_1)=\frac{s}{\sqrt{S_{xx}}},\quad
+\mathrm{SE}(\hat{\beta}_0)=s\sqrt{\frac{1}{n}+\frac{\bar{x}^2}{S_{xx}}}</div><button type="button" class="para-btn" aria-label="節48・段落33にコメント">コメント</button></div>
+<div id="s48-2b9274a1" class="blk" data-sec="48" data-label="節48・段落34"><span class="pno">34</span><p>です。<span class="math" data-tex="x">x</span> の広がり <span class="math" data-tex="S_{xx}">S_{xx}</span> が大きいほど傾きは定まります。本文の例では <span class="math" data-tex="s^2=0.1">s^2=0.1</span>、<span class="math" data-tex="S_{xx}=5">S_{xx}=5</span> なので傾きの標準誤差は <span class="math" data-tex="\sqrt{0.1/5}\approx0.141">\sqrt{0.1/5}\approx0.141</span>、<span class="math" data-tex="t=1.4/0.141\approx9.90">t=1.4/0.141\approx9.90</span> です。自由度は <span class="math" data-tex="n-p-1=2">n-p-1=2</span> です。</p><button type="button" class="para-btn" aria-label="節48・段落34にコメント">コメント</button></div>
+<div id="s48-beb4da91" class="blk" data-sec="48" data-label="節48・段落35"><span class="pno">35</span><p>普通電卓では、ずれを1個ずつ作る代わりに</p><button type="button" class="para-btn" aria-label="節48・段落35にコメント">コメント</button></div>
+<div id="s48-caa3f2a3" class="blk" data-sec="48" data-label="節48・段落36"><span class="pno">36</span><div class="math display" data-tex="S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n},\quad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}" data-display="1">S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n},\quad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}</div><button type="button" class="para-btn" aria-label="節48・段落36にコメント">コメント</button></div>
+<div id="s48-cc68e0ec" class="blk" data-sec="48" data-label="節48・段落37"><span class="pno">37</span><p>も使えます。途中で丸めず、合計を先に作ります。</p><button type="button" class="para-btn" aria-label="節48・段落37にコメント">コメント</button></div>
+<div id="s48-b30c20d2" class="blk" data-sec="48" data-label="節48・段落38"><span class="pno">38</span><p>係数の <span class="math" data-tex="t">t</span> と区間、式全体や、後で扱う部分の <span class="math" data-tex="F">F</span> 検定を小標本でちょうど使う前提は、手がかりを決めたものとみたときに結果の平均が置いた直線的な式で表せ、誤差同士が独立で、平均0、分散が等しく、正規分布に従うことです。節37のガウス・マルコフの結論に誤差の正規性は要りませんでしたが、<span class="math" data-tex="t">t</span> や <span class="math" data-tex="F">F</span> の臨界値にはこの前提が付きます。個数が多ければ近似になる場合もありますが、不等分散や誤差同士の相関があるときは、通常の標準誤差をそのまま信じません。新しい1件の予測区間では、その1件の誤差も同じ仕組みから独立に来ることが加わります。</p><button type="button" class="para-btn" aria-label="節48・段落38にコメント">コメント</button></div>
+<div id="s48-41dc72f6" class="blk" data-sec="48" data-label="節48・段落39"><span class="pno">39</span><p>回帰出力は1行ずつ「係数、標準誤差、<span class="math" data-tex="t=">t=</span> 係数／標準誤差、P値、信頼区間」と読みます。P値が両側か、区間の信頼係数が何%かは見出しで確かめます。係数の区間は <span class="math" data-tex="\hat{\beta}\pm t_{n-p-1}\mathrm{SE}(\hat{\beta})">\hat{\beta}\pm t_{n-p-1}\mathrm{SE}(\hat{\beta})</span> です。全体のF、自由度、残差の標準偏差、決定係数は別の場所にあることが多いので、係数1個の話と式全体の話を混ぜません。</p><button type="button" class="para-btn" aria-label="節48・段落39にコメント">コメント</button></div>
+<div id="s48-ef74c555" class="blk" data-sec="48" data-label="節48・段落40"><span class="pno">40</span><p>複数の手がかりをまとめて外せるかは部分F検定で見ます。大きい式の残差平方和を <span class="math" data-tex="S_F">S_F</span>、手がかりを <span class="math" data-tex="q">q</span> 個外した小さい式を <span class="math" data-tex="S_R">S_R</span>、大きい式の手がかり数を <span class="math" data-tex="p">p</span> とすると</p><button type="button" class="para-btn" aria-label="節48・段落40にコメント">コメント</button></div>
+<div id="s48-5956de80" class="blk" data-sec="48" data-label="節48・段落41"><span class="pno">41</span><div class="math display" data-tex="F=\frac{(S_R-S_F)/q}{S_F/(n-p-1)}" data-display="1">F=\frac{(S_R-S_F)/q}{S_F/(n-p-1)}</div><button type="button" class="para-btn" aria-label="節48・段落41にコメント">コメント</button></div>
+<div id="s48-5018c519" class="blk" data-sec="48" data-label="節48・段落42"><span class="pno">42</span><p>自由度は <span class="math" data-tex="q">q</span> と <span class="math" data-tex="n-p-1">n-p-1</span> です。<span class="math" data-tex="S_R=120">S_R=120</span>、<span class="math" data-tex="S_F=100">S_F=100</span>、<span class="math" data-tex="q=2">q=2</span>、分母の自由度20なら <span class="math" data-tex="F=2">F=2</span> です。</p><button type="button" class="para-btn" aria-label="節48・段落42にコメント">コメント</button></div>
+<div id="s48-69b8654f" class="blk" data-sec="48" data-label="節48・段落43"><span class="pno">43</span><p>分類を入れるダミー変数は、その分類なら1、そうでなければ0の変数です。分類が <span class="math" data-tex="k">k</span> 個なら、切片がある式では通常 <span class="math" data-tex="k-1">k-1</span> 個を入れ、入れなかった1つが基準です。係数は、ほかの手がかりを同じに保ったときの基準との平均の差として読みます。</p><button type="button" class="para-btn" aria-label="節48・段落43にコメント">コメント</button></div>
+<div id="s48-9f2c7b94" class="blk" data-sec="48" data-label="節48・段落44"><span class="pno">44</span><h3>線形模型を行列で書く</h3><button type="button" class="para-btn" aria-label="節48・段落44にコメント">コメント</button></div>
+<div id="s48-850ffc16" class="blk" data-sec="48" data-label="節48・段落45"><span class="pno">45</span><p>太字は、数を縦に並べたベクトルを表します。結果 <span class="math" data-tex="n">n</span> 個を <span class="math" data-tex="\mathbf{y}">\mathbf{y}</span>、切片も含む係数 <span class="math" data-tex="\beta_0">\beta_0</span> から <span class="math" data-tex="\beta_p">\beta_p</span> までを <span class="math" data-tex="\boldsymbol{\beta}">\boldsymbol{\beta}</span>、誤差 <span class="math" data-tex="n">n</span> 個を <span class="math" data-tex="\boldsymbol{\varepsilon}">\boldsymbol{\varepsilon}</span> とします。データを行、手がかりを列に並べ、第1列を切片のための1の列、残りの列を各手がかりの値にした <span class="math" data-tex="n">n</span> 行 <span class="math" data-tex="p+1">p+1</span> 列の表が設計行列 <span class="math" data-tex="X">X</span> です。<span class="math" data-tex="i">i</span> 行目には、<span class="math" data-tex="i">i</span> 番目のデータについて1とその手がかりの値が並びます。模型は</p><button type="button" class="para-btn" aria-label="節48・段落45にコメント">コメント</button></div>
+<div id="s48-0c24a561" class="blk" data-sec="48" data-label="節48・段落46"><span class="pno">46</span><div class="math display" data-tex="\mathbf{y}=X\boldsymbol{\beta}+\boldsymbol{\varepsilon}" data-display="1">\mathbf{y}=X\boldsymbol{\beta}+\boldsymbol{\varepsilon}</div><button type="button" class="para-btn" aria-label="節48・段落46にコメント">コメント</button></div>
+<div id="s48-c4f8f37b" class="blk" data-sec="48" data-label="節48・段落47"><span class="pno">47</span><p>と書け、1行だけ見ればこの節の冒頭の式に戻ります。<span class="math" data-tex="X^{\top}">X^{\top}</span> は節11の転置、つまり行と列を入れ替えた行列で、右上の <span class="math" data-tex="-1">-1</span> は逆行列の印です。どの列も、ほかの列を何倍かして足したものになっておらず、<span class="math" data-tex="X^{\top}X">X^{\top}X</span> の逆行列があるとき、最小二乗推定量（山形の印は推定値を表します）とその共分散は</p><button type="button" class="para-btn" aria-label="節48・段落47にコメント">コメント</button></div>
+<div id="s48-4b00b5c8" class="blk" data-sec="48" data-label="節48・段落48"><span class="pno">48</span><div class="math display" data-tex="\hat{\boldsymbol{\beta}}=(X^{\top}X)^{-1}X^{\top}\mathbf{y},\quad V(\hat{\boldsymbol{\beta}})=\sigma^2(X^{\top}X)^{-1}" data-display="1">\hat{\boldsymbol{\beta}}=(X^{\top}X)^{-1}X^{\top}\mathbf{y},\quad V(\hat{\boldsymbol{\beta}})=\sigma^2(X^{\top}X)^{-1}</div><button type="button" class="para-btn" aria-label="節48・段落48にコメント">コメント</button></div>
+<div id="s48-c8ae776d" class="blk" data-sec="48" data-label="節48・段落49"><span class="pno">49</span><p>です。共分散の式は、手がかりを決めたものとみて、誤差同士が独立で、平均0、分散がすべて <span class="math" data-tex="\sigma^2">\sigma^2</span> のときに成り立ちます。<span class="math" data-tex="V(\hat{\boldsymbol{\beta}})">V(\hat{\boldsymbol{\beta}})</span> は、斜めの対角成分に各係数の推定量の分散、それ以外の場所に二つずつの共分散を並べた共分散行列です。<span class="math" data-tex="\sigma^2">\sigma^2</span> が分からないときは残差から推定した <span class="math" data-tex="s^2">s^2</span> で置き換え、その共分散行列の対角成分の平方根が各係数の標準誤差になります。</p><button type="button" class="para-btn" aria-label="節48・段落49にコメント">コメント</button></div>
+<div id="s48-6cdb6417" class="blk" data-sec="48" data-label="節48・段落50"><span class="pno">50</span><p>単回帰では、<span class="math" data-tex="i">i</span> 番目の手がかりと結果を <span class="math" data-tex="x_i">x_i</span>、<span class="math" data-tex="y_i">y_i</span> として</p><button type="button" class="para-btn" aria-label="節48・段落50にコメント">コメント</button></div>
+<div id="s48-a0c47356" class="blk" data-sec="48" data-label="節48・段落51"><span class="pno">51</span><div class="math display" data-tex="X^{\top}X=\begin{pmatrix}n&amp;\sum x_i\\\sum x_i&amp;\sum x_i^2\end{pmatrix},\quad X^{\top}\mathbf{y}=\begin{pmatrix}\sum y_i\\\sum x_iy_i\end{pmatrix}" data-display="1">X^{\top}X=\begin{pmatrix}n&amp;\sum x_i\\\sum x_i&amp;\sum x_i^2\end{pmatrix},\quad X^{\top}\mathbf{y}=\begin{pmatrix}\sum y_i\\\sum x_iy_i\end{pmatrix}</div><button type="button" class="para-btn" aria-label="節48・段落51にコメント">コメント</button></div>
+<div id="s48-ced02d49" class="blk" data-sec="48" data-label="節48・段落52"><span class="pno">52</span><p>なので <span class="math" data-tex="2\times2">2\times2</span> であり、節11の逆行列の式を掛ければ切片と傾きへ、<span class="math" data-tex="s^2(X^{\top}X)^{-1}">s^2(X^{\top}X)^{-1}</span> の対角成分からは上で書いた二つの標準誤差へ戻せます。手がかりが多いときの大きな逆行列を手計算で完走する必要はなく、記法が何を並べたものかと、対角成分の読み方を押さえます。</p><button type="button" class="para-btn" aria-label="節48・段落52にコメント">コメント</button></div>
+<div id="s48-3d07a8f8" class="blk" data-sec="48" data-label="節48・段落53"><span class="pno">53</span><h3>残差分析、VIF、DW、影響の大きい点</h3><button type="button" class="para-btn" aria-label="節48・段落53にコメント">コメント</button></div>
+<div id="s48-1cf06133" class="blk" data-sec="48" data-label="節48・段落54"><span class="pno">54</span><p>当てはめた後に残差の大きさや並びを調べることが残差分析、その図が残差プロットです。手がかり <span class="math" data-tex="x_j">x_j</span> を残りの手がかりで予測した決定係数を <span class="math" data-tex="R_j^2">R_j^2</span> とすると</p><button type="button" class="para-btn" aria-label="節48・段落54にコメント">コメント</button></div>
+<div id="s48-1c755a22" class="blk" data-sec="48" data-label="節48・段落55"><span class="pno">55</span><div class="math display" data-tex="\mathrm{VIF}_j=\frac{1}{1-R_j^2}" data-display="1">\mathrm{VIF}_j=\frac{1}{1-R_j^2}</div><button type="button" class="para-btn" aria-label="節48・段落55にコメント">コメント</button></div>
+<div id="s48-0fe3eb8e" class="blk" data-sec="48" data-label="節48・段落56"><span class="pno">56</span><p>です。<span class="math" data-tex="R_j^2=0.8">R_j^2=0.8</span> ならVIFは5で、その係数の標準誤差は、ほかの手がかりと無相関な場合に比べて約 <span class="math" data-tex="\sqrt{5}\approx2.24">\sqrt{5}\approx2.24</span> 倍です。VIFに絶対の合格線はなく、係数を分けて読みたいのか、同じ範囲の予測だけなのかで困り方が違います。多重共線性では係数の割り振りは不安定でも、手がかりの組合せが観測範囲内なら予測が直ちに悪くなるとは限りません。</p><button type="button" class="para-btn" aria-label="節48・段落56にコメント">コメント</button></div>
+<div id="s48-140184b9" class="blk" data-sec="48" data-label="節48・段落57"><span class="pno">57</span><p>時間順の残差を <span class="math" data-tex="e_t">e_t</span> とすると、ダービン・ワトソン統計量は</p><button type="button" class="para-btn" aria-label="節48・段落57にコメント">コメント</button></div>
+<div id="s48-18fddd25" class="blk" data-sec="48" data-label="節48・段落58"><span class="pno">58</span><div class="math display" data-tex="\mathrm{DW}=\frac{\sum_{t=2}^n(e_t-e_{t-1})^2}{\sum_{t=1}^n e_t^2}" data-display="1">\mathrm{DW}=\frac{\sum_{t=2}^n(e_t-e_{t-1})^2}{\sum_{t=1}^n e_t^2}</div><button type="button" class="para-btn" aria-label="節48・段落58にコメント">コメント</button></div>
+<div id="s48-6d0a08d2" class="blk" data-sec="48" data-label="節48・段落59"><span class="pno">59</span><p>で、0から4の間です。1時点差の残差相関を <span class="math" data-tex="r_1">r_1</span> とすれば、およそ <span class="math" data-tex="2(1-r_1)">2(1-r_1)</span> です。<span class="math" data-tex="r_1=0.7">r_1=0.7</span> なら約0.6で、正の相関を疑います。臨界値は個数と手がかり数で変わり、判定できない範囲もあります。</p><button type="button" class="para-btn" aria-label="節48・段落59にコメント">コメント</button></div>
+<div id="s48-e2b4a902" class="blk" data-sec="48" data-label="節48・段落60"><span class="pno">60</span><p>leverage（レバレッジ）は、手がかりの値が中心からどれだけ離れているかです。単回帰では <span class="math" data-tex="h_i=1/n+(x_i-\bar{x})^2/S_{xx}">h_i=1/n+(x_i-\bar{x})^2/S_{xx}</span> です。Cook距離は、その1件を除くと予測全体がどれだけ動くかを見ます。レバレッジが高くても直線に乗っていれば影響は小さいことがあり、残差が大きくても中心付近なら直線をあまり回しません。両方が大きい点が要注意です。</p><button type="button" class="para-btn" aria-label="節48・段落60にコメント">コメント</button></div>
+<div id="s48-ab8ce74d" class="blk" data-sec="48" data-label="節48・段落61"><span class="pno">61</span><h3>L1、L2、MallowsのCp、一般化最小二乗</h3><button type="button" class="para-btn" aria-label="節48・段落61にコメント">コメント</button></div>
+<div id="s48-e44e0f68" class="blk" data-sec="48" data-label="節48・段落62"><span class="pno">62</span><p>残差平方和に係数の大きさへの罰則を足す方法では、罰則の強さを <span class="math" data-tex="\lambda">\lambda</span> と書きます。L1は <span class="math" data-tex="\lambda\sum|\beta_j|">\lambda\sum|\beta_j|</span> でラッソ、L2は <span class="math" data-tex="\lambda\sum\beta_j^2">\lambda\sum\beta_j^2</span> でリッジです。L1は係数の一部をちょうど0にでき、L2は全体を縮めます。手がかりの単位で罰則の効き方が変わるので、通常は手がかりを標準化し、切片には罰則を掛けません。<span class="math" data-tex="\lambda">\lambda</span> は交差検証などで選びます。</p><button type="button" class="para-btn" aria-label="節48・段落62にコメント">コメント</button></div>
+<div id="s48-8e8797c4" class="blk" data-sec="48" data-label="節48・段落63"><span class="pno">63</span><p>Mallowsの <span class="math" data-tex="C_p">C_p</span> は、候補の式の残差平方和を <span class="math" data-tex="S_E">S_E</span>、切片も含めて決める係数の個数を <span class="math" data-tex="k">k</span>、十分大きい式から推定した誤差分散を <span class="math" data-tex="\hat{\sigma}^2">\hat{\sigma}^2</span> として</p><button type="button" class="para-btn" aria-label="節48・段落63にコメント">コメント</button></div>
+<div id="s48-ce4e780c" class="blk" data-sec="48" data-label="節48・段落64"><span class="pno">64</span><div class="math display" data-tex="C_p=\frac{S_E}{\hat{\sigma}^2}-n+2k" data-display="1">C_p=\frac{S_E}{\hat{\sigma}^2}-n+2k</div><button type="button" class="para-btn" aria-label="節48・段落64にコメント">コメント</button></div>
+<div id="s48-c67405f2" class="blk" data-sec="48" data-label="節48・段落65"><span class="pno">65</span><p>です。小さい候補を見て、<span class="math" data-tex="C_p">C_p</span> が <span class="math" data-tex="k">k</span> の近くにあるかも確認します。<span class="math" data-tex="S_E=100">S_E=100</span>、<span class="math" data-tex="\hat{\sigma}^2=5">\hat{\sigma}^2=5</span>、<span class="math" data-tex="n=26">n=26</span>、<span class="math" data-tex="k=6">k=6</span> なら <span class="math" data-tex="C_p=6">C_p=6</span> です。</p><button type="button" class="para-btn" aria-label="節48・段落65にコメント">コメント</button></div>
+<div id="s48-d10bb6e6" class="blk" data-sec="48" data-label="節48・段落66"><span class="pno">66</span><p>一般化最小二乗は、誤差の分散が場所で違う、あるいは誤差同士に相関があるとき、その散らばりの表を使って重み付けし直す最小二乗法です。誤差の仕組みの置き方が違うと、通常の最小二乗法より良いとは限りません。</p><button type="button" class="para-btn" aria-label="節48・段落66にコメント">コメント</button></div>
+<div id="s48-40a17a62" class="blk" data-sec="48" data-label="節48・段落67"><span class="pno">67</span><h3>重回帰の出力を、表のまま読む</h3><button type="button" class="para-btn" aria-label="節48・段落67にコメント">コメント</button></div>
+<div id="s48-dcf895bb" class="blk" data-sec="48" data-label="節48・段落68"><span class="pno">68</span><p>30日分の来客数を、広告量 <span class="math" data-tex="x">x</span>、週末なら1のダミー変数 <span class="math" data-tex="D">D</span>、その積 <span class="math" data-tex="xD">xD</span> で予測した出力が次だとします。積の項は、広告の効き方が週末で変わる交互作用です。</p><button type="button" class="para-btn" aria-label="節48・段落68にコメント">コメント</button></div>
+<div id="s48-05887b88" class="blk" data-sec="48" data-label="節48・段落69"><span class="pno">69</span><div class="tbl"><table><tr><th>項</th><th>係数</th><th>標準誤差</th><th><span class="math" data-tex="t">t</span></th></tr><tr><td>切片</td><td>10.0</td><td>2.0</td><td>5.0</td></tr><tr><td>広告 <span class="math" data-tex="x">x</span></td><td>2.4</td><td>0.6</td><td>4.0</td></tr><tr><td>週末 <span class="math" data-tex="D">D</span></td><td>3.0</td><td>1.5</td><td>2.0</td></tr><tr><td>交互作用 <span class="math" data-tex="xD">xD</span></td><td><span class="math" data-tex="-1.2">-1.2</span></td><td>0.8</td><td><span class="math" data-tex="-1.5">-1.5</span></td></tr></table></div><button type="button" class="para-btn" aria-label="節48・段落69にコメント">コメント</button></div>
+<div id="s48-744cc5ea" class="blk" data-sec="48" data-label="節48・段落70"><span class="pno">70</span><p>決定係数は0.72、手がかりは積も数えて3個なので、残差の自由度は <span class="math" data-tex="30-3-1=26">30-3-1=26</span>、自由度調整済み決定係数は <span class="math" data-tex="1-(1-0.72)\times29/26\approx0.688">1-(1-0.72)\times29/26\approx0.688</span> です。式全体の <span class="math" data-tex="F">F</span> は決定係数からも <span class="math" data-tex="(0.72/3)/\{(1-0.72)/26\}\approx22.29">(0.72/3)/\{(1-0.72)/26\}\approx22.29</span> と作れ、自由度は3と26です。係数1個の <span class="math" data-tex="t">t</span> と式全体の <span class="math" data-tex="F">F</span> を混ぜません。</p><button type="button" class="para-btn" aria-label="節48・段落70にコメント">コメント</button></div>
+<div id="s48-fa52c14e" class="blk" data-sec="48" data-label="節48・段落71"><span class="pno">71</span><p>読み方も表のまま決まります。平日の広告の傾きは2.4、週末は <span class="math" data-tex="2.4-1.2=1.2">2.4-1.2=1.2</span> です。週末ダミーの3.0は <span class="math" data-tex="x=0">x=0</span> での平日との差で、どの広告量でも一律3人多いという意味ではありません。週末で <span class="math" data-tex="x=5">x=5</span> なら予測は <span class="math" data-tex="10+2.4\times5+3.0-1.2\times5=19">10+2.4\times5+3.0-1.2\times5=19</span> 人です。自由度26の両側5%の境目を2.056とすると、交互作用の <span class="math" data-tex="|t|=1.5">|t|=1.5</span> は届かず、このデータでは傾きの違いを言い切れません。ただし「交互作用が0だと分かった」のではありません。残差プロット、Q-Qプロット、VIF、影響の大きい点は、この表の数字とは別に確認します。</p><button type="button" class="para-btn" aria-label="節48・段落71にコメント">コメント</button></div>
+<div id="s48-87dfbf84" class="blk" data-sec="48" data-label="節48・段落72"><span class="pno">72</span><h3>確認問題</h3><button type="button" class="para-btn" aria-label="節48・段落72にコメント">コメント</button></div>
+<div id="s48-bdad00dc" class="blk" data-sec="48" data-label="節48・段落73"><span class="pno">73</span><p><strong>問題</strong>　5件の生データが <span class="math" data-tex="(1,2),(2,4),(3,5),(4,7),(5,8)">(1,2),(2,4),(3,5),(4,7),(5,8)</span> で、単回帰の出力では傾きの行の標準誤差と <span class="math" data-tex="t">t</span> 値が空欄になっている。（1）回帰直線を求めよ。（2）空欄の標準誤差と <span class="math" data-tex="t">t</span> 値、および傾きの95%信頼区間を求めよ。自由度3の臨界値は3.182とする。</p><button type="button" class="para-btn" aria-label="節48・段落73にコメント">コメント</button></div>
+<div id="s48-e5455f96" class="blk" data-sec="48" data-label="節48・段落74"><span class="pno">74</span><p><strong>答えと理由</strong>　（1）<span class="math" data-tex="\hat{y}=0.7+1.5x">\hat{y}=0.7+1.5x</span> である。最初の一手は、平均と <span class="math" data-tex="S_{xx}">S_{xx}</span>、<span class="math" data-tex="S_{xy}">S_{xy}</span> を作ることである。<span class="math" data-tex="\bar{x}=3">\bar{x}=3</span>、<span class="math" data-tex="\bar{y}=5.2">\bar{y}=5.2</span>、<span class="math" data-tex="S_{xx}=10">S_{xx}=10</span>、<span class="math" data-tex="S_{xy}=15">S_{xy}=15</span> なので、傾きは1.5、切片は <span class="math" data-tex="5.2-1.5\times3=0.7">5.2-1.5\times3=0.7</span> である。（2）標準誤差0.1、<span class="math" data-tex="t">t</span> 値15、区間は約1.18から1.82である。残差は <span class="math" data-tex="-0.2">-0.2</span>、0.3、<span class="math" data-tex="-0.2">-0.2</span>、0.3、<span class="math" data-tex="-0.2">-0.2</span> で残差平方和0.30、<span class="math" data-tex="s^2=0.30/3=0.1">s^2=0.30/3=0.1</span> となる。傾きの標準誤差は <span class="math" data-tex="\sqrt{0.1/10}=0.1">\sqrt{0.1/10}=0.1</span>、<span class="math" data-tex="t=1.5/0.1=15">t=1.5/0.1=15</span>、区間は <span class="math" data-tex="1.5\pm3.182\times0.1">1.5\pm3.182\times0.1</span> である。</p><button type="button" class="para-btn" aria-label="節48・段落74にコメント">コメント</button></div></details>
+</article>
+<p class="meta"><a href="../s47/">前の節</a>　<a href="../s49/">次の節</a></p>
+<p class="meta">このページはnote本文のレビュー用複製です。修正はnoteとこちらへ反映します。</p>
+</main>
+</div>
+<button id="selbtn" class="pill" type="button">この部分にコメント</button>
+<div id="ctx" role="menu"><button id="ctx-comment" type="button">この部分にコメント</button><button id="ctx-copy" type="button">コピー</button></div>
+<aside id="panel" aria-label="コメント"></aside>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(function(){'use strict';
+var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSd_hIBHaibkUGzNusEB7nSvlL5KyfgrsCLbS2_IiiWcCk0J3Q/formResponse';
+var ENTRY={type:'entry.191184380',name:'entry.298176938',email:'entry.88747827',message:'entry.1265614861'};
+var doc=document.getElementById('doc'),selbtn=document.getElementById('selbtn'),ctx=document.getElementById('ctx'),panel=document.getElementById('panel');
+var current=null,openedAt=0;
+/* KaTeX: render lazily, keep original TeX in data-tex */
+function render(el){if(el.dataset.done||typeof katex==='undefined')return;el.dataset.done=1;
+try{katex.render(el.dataset.tex,el,{displayMode:!!el.dataset.display,throwOnError:false});}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.math').forEach(render);io.unobserve(e.target);}});},{rootMargin:'600px'});
+doc.querySelectorAll('.blk').forEach(function(b){io.observe(b);});}
+else doc.querySelectorAll('.math').forEach(render);
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll('.math').forEach(render);}
+/* TOC highlight + mobile */
+var toc=document.getElementById('toc');
+document.getElementById('tocbtn').addEventListener('click',function(){toc.classList.toggle('open');});
+toc.addEventListener('click',function(e){if(e.target.tagName==='A')toc.classList.remove('open');});
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){toc.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-10% 0px -80% 0px'});
+doc.querySelectorAll('h2.blk').forEach(function(h){io2.observe(h);});}
+
+function blkOf(node){var el=node&&node.nodeType===1?node:node&&node.parentElement;return el?el.closest('.blk'):null;}
+function texOf(blk){return Array.prototype.map.call(blk.querySelectorAll('.math'),function(m){return m.dataset.tex;}).join(' / ');}
+function capture(){
+var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
+var text=s.toString().trim();if(!text)return null;
+var r=s.getRangeAt(0);if(!doc.contains(r.commonAncestorContainer))return null;
+var blk=blkOf(r.startContainer)||blkOf(r.commonAncestorContainer);if(!blk)return null;
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+var at=whole.indexOf(text.slice(0,40));
+return {id:blk.id,label:blk.dataset.label,quote:text.slice(0,600),
+context:at>=0?whole.slice(Math.max(0,at-80),at+text.length+80):whole.slice(0,400),
+tex:texOf(blk).slice(0,600),rect:r.getBoundingClientRect()};
+}
+function hideSel(){selbtn.style.display='none';}
+function showSel(){
+var c=capture();if(!c){hideSel();return;}current=c;
+selbtn.style.display='block';
+if(window.innerWidth<=820){ /* keep clear of the OS long-press menu */
+selbtn.style.left='50%';selbtn.style.transform='translateX(-50%)';selbtn.style.top='auto';selbtn.style.bottom='18px';
+}else{
+selbtn.style.transform='';selbtn.style.bottom='auto';
+selbtn.style.left=Math.min(Math.max(8,c.rect.left),window.innerWidth-190)+'px';
+selbtn.style.top=Math.max(56,c.rect.top-46)+'px';
+}
+}
+document.addEventListener('mouseup',function(e){if(e.button===0)setTimeout(showSel,10);});
+document.addEventListener('touchend',function(){setTimeout(showSel,250);});
+document.addEventListener('selectionchange',function(){var s=window.getSelection();if(!s||s.isCollapsed){hideSel();}});
+doc.addEventListener('contextmenu',function(e){
+var c=capture();if(!c)return; /* no selection: keep the browser menu */
+e.preventDefault();current=c;hideSel();
+ctx.style.display='block';
+ctx.style.left=Math.min(e.clientX,window.innerWidth-205)+'px';
+ctx.style.top=Math.min(e.clientY,window.innerHeight-110)+'px';
+});
+document.addEventListener('click',function(e){if(!ctx.contains(e.target))ctx.style.display='none';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ctx.style.display='none';panel.style.display='none';}});
+document.getElementById('ctx-copy').addEventListener('click',function(){
+if(current&&navigator.clipboard)navigator.clipboard.writeText(current.quote);ctx.style.display='none';});
+document.getElementById('ctx-comment').addEventListener('click',function(){ctx.style.display='none';openPanel(current);});
+selbtn.addEventListener('mousedown',function(e){e.preventDefault();});
+selbtn.addEventListener('click',function(){hideSel();openPanel(current);});
+doc.addEventListener('click',function(e){
+var b=e.target.closest('.para-btn');if(!b)return;var blk=b.closest('.blk');
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+openPanel({id:blk.id,label:blk.dataset.label,quote:whole.slice(0,600),context:whole.slice(0,400),tex:texOf(blk).slice(0,600)});
+});
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function openPanel(c){
+if(!c)return;current=c;openedAt=Date.now();
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>この部分にコメント</h2>'
++'<div class="quote">'+esc(c.quote)+'</div><p class="where">'+esc(c.label)+' ・ '+esc(c.id)+'</p>'
++'<form id="cform"><label for="cbody">どこがどう間違っているか／正しいと思う内容（必須）</label>'
++'<textarea id="cbody" rows="6" required maxlength="3000"></textarea>'
++'<label for="cname">名前（任意）</label><input id="cname" type="text" autocomplete="off">'
++'<label for="cmail">返信先メール（任意）</label><input id="cmail" type="email" autocomplete="off">'
++'<div style="display:none" aria-hidden="true"><input id="chp" type="text" tabindex="-1" autocomplete="off"></div>'
++'<p id="cerr" style="color:#b00020"></p><button class="pill" id="csend" type="submit">送信する</button>'
++'<p class="where">指摘は公開されません。作者のフォームにだけ届きます。</p></form>';
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+document.getElementById('cbody').focus();
+document.getElementById('cform').addEventListener('submit',submitComment);
+}
+function submitComment(e){
+e.preventDefault();var c=current,body=document.getElementById('cbody').value.trim();
+var err=document.getElementById('cerr');
+if(!body){err.textContent='内容を入力してください。';return;}
+if(document.getElementById('chp').value||Date.now()-openedAt<1500){done(c,body);return;}
+var name=document.getElementById('cname').value.trim(),mail=document.getElementById('cmail').value.trim();
+var msg='\n場所: '+c.label+' ('+c.id+')\nURL: '+location.origin+location.pathname+'#'+c.id
++'\n\n選択部分:\n'+c.quote+'\n\n前後文脈:\n'+c.context+(c.tex?'\n\n段落内の数式(TeX):\n'+c.tex:'')+'\n\n指摘:\n'+body;
+var p=new URLSearchParams();
+p.append(ENTRY.type,'その他');p.append(ENTRY.name,name||'匿名（レビュー版）');
+p.append(ENTRY.email,mail||'anonymous@example.com');p.append(ENTRY.message,msg);
+p.append('fvv','1');p.append('pageHistory','0');p.append('fbzx','1390385662613740558');
+var btn=document.getElementById('csend');btn.disabled=true;btn.textContent='送信中…';
+fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
+.then(function(){done(c,body);})
+.catch(function(){btn.disabled=false;btn.textContent='送信する';err.textContent='送信できませんでした。時間をおいてもう一度お試しください。';});
+}
+function done(c,body){
+try{var k='jun1-my-comments',a=JSON.parse(localStorage.getItem(k)||'[]');
+a.unshift({id:c.id,label:c.label,quote:c.quote.slice(0,160),body:body,at:new Date().toISOString(),status:'送信済み・未解決'});
+localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>送信しました</h2><p>ありがとうございます。確認して、成立した指摘は本文を直します。</p><p class="where">'+esc(c.label)+'</p>';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+}
+document.getElementById('minebtn').addEventListener('click',function(){
+var a=[];try{a=JSON.parse(localStorage.getItem('jun1-my-comments')||'[]');}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>自分のコメント</h2>'
++'<p class="where">この端末から送った分だけを表示します。他の人の指摘と解決状況は公開していません。</p>'
++(a.length?a.map(function(x){return '<div class="mine"><span class="st">'+esc(x.status)+'</span> <a href="#'+esc(x.id)+'">'+esc(x.label)+'</a><div class="quote">'+esc(x.quote)+'</div><p>'+esc(x.body)+'</p></div>';}).join(''):'<p>まだありません。</p>');
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+});
+})();
+</script>
+</body>
+</html>

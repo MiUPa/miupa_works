@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統計検定準1級 勉強用まとめ 44/60｜44 表のずれを足し合わせる｜レビュー版</title>
+<meta name="description" content="統計検定準1級の勉強用まとめ全60節・確認問題60問のレビュー版です。気になる部分をドラッグで選択すると、その場所にそのままコメントできます。間違いの指摘を歓迎します。">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://note.com/miupa_/n/n4b4ed2fd7a69">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miupa.jp/statistics-jun1-review/">
+<meta property="og:title" content="統計検定準1級 私の勉強用まとめ｜行ごとに指摘できるレビュー版">
+<meta property="og:description" content="全60節・確認問題60問。気になる部分を選択して、その場所にコメントできます。">
+<meta property="og:site_name" content="MiUPa">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3Q0TK9GK8H');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"統計検定準1級 私の勉強用まとめ（全60節・確認問題60問）レビュー版","url":"https://miupa.jp/statistics-jun1-review/","inLanguage":"ja","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"MiUPa","url":"https://miupa.jp/"},"isBasedOn":"https://note.com/miupa_/n/n4b4ed2fd7a69"}</script>
+<style>
+:root{color-scheme:light only;--bg:#fff;--surface:#fff;--surface-2:#eef1f4;--text:#1b1e23;--muted:#5f6871;--accent:#2563a8;--accent-strong:#0f3562;--accent-soft:#e4ecf4;--on-accent:#fff;--border:#d9dee4;--mark:#fff0b3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;font-size:.9rem}
+header.top a{color:var(--accent-strong);text-decoration:none;font-weight:600}
+header.top.sp{flex:1}
+button{font:inherit;cursor:pointer}
+.pill{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.4rem 1.1rem}
+.pill:hover{background:var(--accent-strong)}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.35rem 1rem}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:76rem;margin:0 auto}
+nav.toc{border-right:1px solid var(--border);padding:1rem.6rem 3rem;position:sticky;top:49px;height:calc(100vh - 49px);overflow:auto;font-size:.83rem;line-height:1.5}
+nav.toc h2{font-size:.85rem;margin:.2rem.6rem.6rem;color:var(--muted)}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc a{display:block;padding:.28rem.6rem;border-radius:6px;color:var(--text);text-decoration:none}
+nav.toc a:hover{background:var(--surface-2)}nav.toc a.on{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+main{padding:1.6rem 2.2rem 5rem;max-width:50rem}
+h1{font-size:1.65rem;line-height:1.45;margin:.2rem 0.4rem}
+.meta{color:var(--muted);font-size:.88rem}
+.howto{background:var(--accent-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1.1rem 0 1.6rem;font-size:.93rem}
+article h2{font-size:1.3rem;margin:2.6rem 0.8rem;padding-top:.6rem;border-top:2px solid var(--accent-strong);scroll-margin-top:70px}
+article h3{font-size:1.05rem;margin:1.4rem 0.3rem}
+.blk{position:relative;padding:.1rem.4rem.1rem 2.2rem;border-radius:8px;scroll-margin-top:80px}
+.blk:hover{background:#f7f9fb}
+.blk:target,.blk.flash{background:var(--mark)}
+.pno{position:absolute;left:.2rem;top:.45rem;font-size:.72rem;color:var(--muted);width:1.7rem;text-align:right;user-select:none}
+.para-btn{position:absolute;right:.2rem;top:.25rem;font-size:.72rem;padding:.1rem.55rem;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);opacity:0}
+.blk:hover.para-btn,.para-btn:focus{opacity:1}
+p{margin:.55rem 0}.tbl{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--border);padding:.35rem.6rem;text-align:left}
+.math.display{overflow-x:auto;padding:.4rem 0}
+::selection{background:var(--mark)}
+#selbtn{position:fixed;z-index:60;display:none;box-shadow:0 2px 14px rgba(27,30,35,.18)}
+#ctx{position:fixed;z-index:70;display:none;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 30px rgba(27,30,35,.18);padding:.3rem;min-width:190px}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:.5rem.7rem;border-radius:6px}
+#ctx button:hover{background:var(--accent-soft)}
+#panel{position:fixed;top:0;right:0;z-index:80;width:min(380px,100vw);height:100dvh;background:#fff;border-left:1px solid var(--border);box-shadow:-8px 0 30px rgba(27,30,35,.12);padding:1.1rem;overflow:auto;display:none}
+#panel h2{font-size:1rem;margin:0 2rem.7rem 0}
+#panel.x{position:absolute;top:.7rem;right:.8rem;background:none;border:0;font-size:1.2rem;color:var(--muted)}
+.quote{background:var(--mark);border-radius:8px;padding:.6rem.8rem;font-size:.9rem;max-height:9rem;overflow:auto;white-space:pre-wrap}
+.where{color:var(--muted);font-size:.82rem;margin:.4rem 0}
+#panel textarea,#panel input[type=text],#panel input[type=email]{width:100%;border:1px solid var(--border);border-radius:10px;padding:.6rem;font:inherit;margin:.25rem 0.7rem}
+#panel label{font-size:.85rem;font-weight:600}
+.mine{border:1px solid var(--border);border-radius:10px;padding:.6rem.8rem;margin:.6rem 0;font-size:.88rem}
+.mine.st{font-size:.75rem;background:var(--surface-2);border-radius:999px;padding:.05rem.6rem;color:var(--muted)}
+#tocbtn{display:none}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+nav.toc{display:none;position:fixed;z-index:50;left:0;top:49px;width:min(300px,86vw);background:#fff;box-shadow:8px 0 30px rgba(27,30,35,.15)}
+nav.toc.open{display:block}#tocbtn{display:inline-block}
+main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
+.para-btn{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<button id="tocbtn" class="ghost" type="button">目次</button>
+<a href="/">MiUPa</a><span>統計検定準1級 勉強用まとめ</span><span class="sp"></span>
+<button id="minebtn" class="ghost" type="button">自分のコメント</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="目次"><h2>全60節</h2><ol><li><a href="../s01/">1 確率とは、場合の数を比べること</a></li><li><a href="../s02/">2 起こらない方を数える</a></li><li><a href="../s03/">3 「または」は重なりを引く</a></li><li><a href="../s04/">4 情報が増えると分母が変わる</a></li><li><a href="../s05/">5 原因ごとに分けて足す</a></li><li><a href="../s06/">6 結果から原因へさかのぼる</a></li><li><a href="../s07/">7 関係がない二つの出来事</a></li><li><a href="../s08/">8 同時には起こらない二つの出来事</a></li><li><a href="../s09/">9 平均は、でこぼこをならす</a></li><li><a href="../s10/">10 平均だけでは散らばりが分からない</a></li><li><a href="../s11/">11 必要な数学の道具</a></li><li><a href="../s12/">12 偶然で決まる数と、その一覧</a></li><li><a href="../s13/">13 長い目で見た平均</a></li><li><a href="../s14/">14 分布の散らばりを測る</a></li><li><a href="../s15/">15 ずらすことと、倍にすること</a></li><li><a href="../s16/">16 切れ目のない量は面積で数える</a></li><li><a href="../s17/">17 ある値以下にたまった確率</a></li><li><a href="../s18/">18 二つの量を一緒に見る</a></li><li><a href="../s19/">19 一緒に動くかどうか</a></li><li><a href="../s20/">20 全体を、組の中と組の間に分ける</a></li><li><a href="../s21/">21 分布の形を表す言葉</a></li><li><a href="../s22/">22 知りたい全体と、手元の一部</a></li><li><a href="../s23/">23 足し合わせた量の散らばり</a></li><li><a href="../s24/">24 たくさん平均すると落ち着く</a></li><li><a href="../s25/">25 平均の形が釣鐘に近づく</a></li><li><a href="../s26/">26 量を作り替えたときの密度</a></li><li><a href="../s27/">27 変換した平均の散らばり</a></li><li><a href="../s28/">28 近づき方の名前と、極値</a></li><li><a href="../s29/">29 試す回数が先に決まっているとき</a></li><li><a href="../s30/">30 珍しい出来事が何件起きるか</a></li><li><a href="../s31/">31 ものさしをそろえて正規分布の表を読む</a></li><li><a href="../s32/">32 数え方の違いで生まれる分布</a></li><li><a href="../s33/">33 待ち時間と、切れ目なく変わる量</a></li><li><a href="../s34/">34 統計量そのものの分布</a></li><li><a href="../s35/">35 一番出やすくなる山の頂上を探す</a></li><li><a href="../s36/">36 山の計算を楽にし、よく使う頂上を覚える</a></li><li><a href="../s37/">37 別の当て方</a></li><li><a href="../s38/">38 良い当て方とは何か</a></li><li><a href="../s39/">39 一つの値ではなく幅で答える</a></li><li><a href="../s40/">40 散らばりが分からないとき、割合のとき、分散のとき</a></li><li><a href="../s41/">41 二つを比べることと、幅の決まり方</a></li><li><a href="../s42/">42 差はないと仮置きして珍しさを測る</a></li><li><a href="../s43/">43 割合と分散の検定</a></li><li><a href="../s44/">44 表のずれを足し合わせる</a></li><li><a href="../s45/">45 間違い方と、検定の作り方</a></li><li><a href="../s46/">46 検定で言えること、言えないこと</a></li><li><a href="../s47/">47 明日は、今日の様子だけで読む</a></li><li><a href="../s48/">48 手がかりが複数あるときの予測</a></li><li><a href="../s49/">49 買うか買わないか、件数をどう予測するか</a></li><li><a href="../s50/">50 まだ起きていない人を、捨てずに数える</a></li><li><a href="../s51/">51 群の差は、群の中の揺れより大きいか</a></li><li><a href="../s52/">52 一部を見て全体を言い当てる調べ方</a></li><li><a href="../s53/">53 たくさんの量をまとめて見る</a></li><li><a href="../s54/">54 正解のある分け方と、正解のない分け方</a></li><li><a href="../s55/">55 見えない原因を置いて説明する</a></li><li><a href="../s56/">56 昨日の値が今日に残るデータ</a></li><li><a href="../s57/">57 人数を数えた表から関連を読む</a></li><li><a href="../s58/">58 空欄の扱いとモデルの選び方</a></li><li><a href="../s59/">59 見当をデータで更新し、計算機で数える</a></li><li><a href="../s60/">60 矢印の図で原因を考える</a></li></ol></nav>
+<main>
+<h1>統計検定準1級 勉強用まとめ 44/60</h1>
+<p class="meta">レビュー版 ・ 最終更新 2026-12-14 ・ <a href="../">目次</a> ・ 本文の正本は <a href="https://note.com/miupa_/n/n4b4ed2fd7a69" target="_blank" rel="noopener">note</a></p>
+<div class="howto"><strong>間違いを見つけたら、その部分をドラッグで選択してください。</strong>「この部分にコメント」が出ます。右クリックからも選べます。スマホは長押しで選択すると下にボタンが出ます。アカウントも氏名もメールも不要です。指摘は公開されず、作者にだけ届きます。</div>
+<article id="doc">
+<div id="s44-fig" class="blk" data-sec="44" data-label="節44 図"><figure style="margin:0"><img src="../figs/s44.svg" alt="観測と期待のずれを、期待で割って足す" style="width:100%;height:auto"><figcaption>観測と期待のずれを、期待で割って足す</figcaption></figure><button type="button" class="para-btn">コメント</button></div><ul><li>適合度の自由度は区分−1−推定した母数の個数</li><li>独立性の期待度数は行合計×列合計÷総数</li><li>独立性の自由度は（行−1）×（列−1）</li><li>イエーツの補正は2×2用。期待度数が小さい表は疑う</li></ul><div class="math display" data-tex="\sum\frac{(O-E)^2}{E},\quad E=\frac{\text{行の合計}\times\text{列の合計}}{\text{総数}}" data-display="1">\sum\frac{(O-E)^2}{E},\quad E=\frac{\text{行の合計}\times\text{列の合計}}{\text{総数}}</div><p><strong>例</strong>　16・8・6、期待各10 → 5.6＜5.991で棄却しない</p><p><strong>落とし穴</strong>　外から与えられた母数は自由度から引かない</p><p class="meta">用語: 観測度数・期待度数・適合度検定・独立性検定・イエーツの補正・フィッシャーの正確検定</p><details><summary><strong>詳しい説明と確認問題</strong>（文字版）</summary><h2 id="s44" class="blk" data-sec="44" data-label="節44 見出し">44 表のずれを足し合わせる</h2>
+<div id="s44-acd2c08c" class="blk" data-sec="44" data-label="節44・段落1"><span class="pno">1</span><p>3色が同じ割合で出るはずの袋から30回引いたら、16個、8個、6個だったとします。見込みは各10個です。ずれを二乗して見込みで割ると、3.6、0.4、1.6で、合計5.6です。合計が30に決まっているので自由に動けるのは2つ、自由度2の5パーセントの境目は5.991です。5.6は届かないので棄却しません。観測度数を <span class="math" data-tex="O">O</span>、期待度数を <span class="math" data-tex="E">E</span> と書くと、統計量は次の形です。</p><button type="button" class="para-btn" aria-label="節44・段落1にコメント">コメント</button></div>
+<div id="s44-0e823520" class="blk" data-sec="44" data-label="節44・段落2"><span class="pno">2</span><div class="math display" data-tex="\sum\frac{(O-E)^2}{E}" data-display="1">\sum\frac{(O-E)^2}{E}</div><button type="button" class="para-btn" aria-label="節44・段落2にコメント">コメント</button></div>
+<div id="s44-3215e1ec" class="blk" data-sec="44" data-label="節44・段落3"><span class="pno">3</span><p>想定した割合に合うかを見るのが適合度検定、二つの分類が無関係かを見るのが独立性検定です。期待度数は仮置きの下での見込みです。データから母数を推定したら、その個数だけ自由度を引きます。独立性検定では、自由度は「行の数から1を引いたもの」と「列の数から1を引いたもの」の積が基本です。期待度数が小さいマスが多いと、この近似は崩れます。</p><button type="button" class="para-btn" aria-label="節44・段落3にコメント">コメント</button></div>
+<div id="s44-23ff6e5e" class="blk" data-sec="44" data-label="節44・段落4"><span class="pno">4</span><h3>イエーツの補正</h3><button type="button" class="para-btn" aria-label="節44・段落4にコメント">コメント</button></div>
+<div id="s44-bc7eb79f" class="blk" data-sec="44" data-label="節44・段落5"><span class="pno">5</span><p>2行2列の表で、とびとびの度数をなだらかなカイ二乗分布で近似するずれを弱めるのがイエーツの補正である。観測16、期待10のマスは、差6を5.5に縮めてから二乗し10で割り、3.6でなく約3.03にする。</p><button type="button" class="para-btn" aria-label="節44・段落5にコメント">コメント</button></div>
+<div id="s44-f3730015" class="blk" data-sec="44" data-label="節44・段落6"><span class="pno">6</span><h3>独立性検定の期待度数と、自由度を引く理由</h3><button type="button" class="para-btn" aria-label="節44・段落6にコメント">コメント</button></div>
+<div id="s44-264425f8" class="blk" data-sec="44" data-label="節44・段落7"><span class="pno">7</span><p>独立性検定では、関連がないと置いた期待度数は</p><button type="button" class="para-btn" aria-label="節44・段落7にコメント">コメント</button></div>
+<div id="s44-e8e46547" class="blk" data-sec="44" data-label="節44・段落8"><span class="pno">8</span><div class="math display" data-tex="E=\frac{\text{その行の合計}\times\text{その列の合計}}{\text{総数}}" data-display="1">E=\frac{\text{その行の合計}\times\text{その列の合計}}{\text{総数}}</div><button type="button" class="para-btn" aria-label="節44・段落8にコメント">コメント</button></div>
+<div id="s44-598af0ac" class="blk" data-sec="44" data-label="節44・段落9"><span class="pno">9</span><p>です。店Aが購入18人・非購入32人、店Bが12人・38人なら、合計は購入30人、非購入70人、各店50人です。期待度数は各店とも購入15人、非購入35人で、カイ二乗統計量は <span class="math" data-tex="2\{(3^2/15)+(3^2/35)\}\approx1.71">2\{(3^2/15)+(3^2/35)\}\approx1.71</span>、自由度は <span class="math" data-tex="(2-1)(2-1)=1">(2-1)(2-1)=1</span> です。</p><button type="button" class="para-btn" aria-label="節44・段落9にコメント">コメント</button></div>
+<div id="s44-93c1c720" class="blk" data-sec="44" data-label="節44・段落10"><span class="pno">10</span><p>適合度検定で区分が <span class="math" data-tex="m">m</span> 個あり、合計が固定され、同じデータから母数を <span class="math" data-tex="q">q</span> 個推定して期待度数を作ったら、自由度は原則として <span class="math" data-tex="m-1-q">m-1-q</span> です。外から与えられた母数なら、その分は引きません。イエーツの補正は2行2列用で、各マスを <span class="math" data-tex="\{\max(|O-E|-0.5,0)\}^2/E">\{\max(|O-E|-0.5,0)\}^2/E</span> とします。ここで <span class="math" data-tex="\max(a,0)">\max(a,0)</span> は <span class="math" data-tex="a">a</span> と0の大きい方です。差が0.5未満なら0として扱い、負の差を二乗しません。</p><button type="button" class="para-btn" aria-label="節44・段落10にコメント">コメント</button></div>
+<div id="s44-7907ca51" class="blk" data-sec="44" data-label="節44・段落11"><span class="pno">11</span><p>カイ二乗近似の目安として、期待度数5未満のマスが多い表、とくに2行2列で5未満がある表は疑います。これは絶対の境目ではありません。小さい表では節57のフィッシャーの正確検定を使います。</p><button type="button" class="para-btn" aria-label="節44・段落11にコメント">コメント</button></div>
+<div id="s44-87dfbf84" class="blk" data-sec="44" data-label="節44・段落12"><span class="pno">12</span><h3>確認問題</h3><button type="button" class="para-btn" aria-label="節44・段落12にコメント">コメント</button></div>
+<div id="s44-c186f373" class="blk" data-sec="44" data-label="節44・段落13"><span class="pno">13</span><p><strong>問題</strong>　（1）店Aでは40人中24人、店Bでは40人中12人が購入した。関連がないという仮置きで、期待度数、カイ二乗統計量、自由度を求め、5%の臨界値3.841で判定せよ。（2）5つの区分の適合度検定で、合計が固定され、同じデータから母数を1個推定して期待度数を作った。自由度を求めよ。</p><button type="button" class="para-btn" aria-label="節44・段落13にコメント">コメント</button></div>
+<div id="s44-851fa122" class="blk" data-sec="44" data-label="節44・段落14"><span class="pno">14</span><p><strong>答えと理由</strong>　（1）期待度数は各店とも購入18人、非購入22人、カイ二乗統計量は約7.27、自由度1で、棄却する。最初の一手は、行の合計と列の合計を掛けて総数80で割ることである。統計量は <span class="math" data-tex="2\{(6^2/18)+(6^2/22)\}\approx7.27">2\{(6^2/18)+(6^2/22)\}\approx7.27</span> で、3.841を超える。（2）自由度は3である。区分5個から、合計が固定された分と推定した母数1個の分を引いて <span class="math" data-tex="5-1-1=3">5-1-1=3</span> である。</p><button type="button" class="para-btn" aria-label="節44・段落14にコメント">コメント</button></div></details>
+</article>
+<p class="meta"><a href="../s43/">前の節</a>　<a href="../s45/">次の節</a></p>
+<p class="meta">このページはnote本文のレビュー用複製です。修正はnoteとこちらへ反映します。</p>
+</main>
+</div>
+<button id="selbtn" class="pill" type="button">この部分にコメント</button>
+<div id="ctx" role="menu"><button id="ctx-comment" type="button">この部分にコメント</button><button id="ctx-copy" type="button">コピー</button></div>
+<aside id="panel" aria-label="コメント"></aside>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(function(){'use strict';
+var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSd_hIBHaibkUGzNusEB7nSvlL5KyfgrsCLbS2_IiiWcCk0J3Q/formResponse';
+var ENTRY={type:'entry.191184380',name:'entry.298176938',email:'entry.88747827',message:'entry.1265614861'};
+var doc=document.getElementById('doc'),selbtn=document.getElementById('selbtn'),ctx=document.getElementById('ctx'),panel=document.getElementById('panel');
+var current=null,openedAt=0;
+/* KaTeX: render lazily, keep original TeX in data-tex */
+function render(el){if(el.dataset.done||typeof katex==='undefined')return;el.dataset.done=1;
+try{katex.render(el.dataset.tex,el,{displayMode:!!el.dataset.display,throwOnError:false});}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.math').forEach(render);io.unobserve(e.target);}});},{rootMargin:'600px'});
+doc.querySelectorAll('.blk').forEach(function(b){io.observe(b);});}
+else doc.querySelectorAll('.math').forEach(render);
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll('.math').forEach(render);}
+/* TOC highlight + mobile */
+var toc=document.getElementById('toc');
+document.getElementById('tocbtn').addEventListener('click',function(){toc.classList.toggle('open');});
+toc.addEventListener('click',function(e){if(e.target.tagName==='A')toc.classList.remove('open');});
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){toc.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-10% 0px -80% 0px'});
+doc.querySelectorAll('h2.blk').forEach(function(h){io2.observe(h);});}
+
+function blkOf(node){var el=node&&node.nodeType===1?node:node&&node.parentElement;return el?el.closest('.blk'):null;}
+function texOf(blk){return Array.prototype.map.call(blk.querySelectorAll('.math'),function(m){return m.dataset.tex;}).join(' / ');}
+function capture(){
+var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
+var text=s.toString().trim();if(!text)return null;
+var r=s.getRangeAt(0);if(!doc.contains(r.commonAncestorContainer))return null;
+var blk=blkOf(r.startContainer)||blkOf(r.commonAncestorContainer);if(!blk)return null;
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+var at=whole.indexOf(text.slice(0,40));
+return {id:blk.id,label:blk.dataset.label,quote:text.slice(0,600),
+context:at>=0?whole.slice(Math.max(0,at-80),at+text.length+80):whole.slice(0,400),
+tex:texOf(blk).slice(0,600),rect:r.getBoundingClientRect()};
+}
+function hideSel(){selbtn.style.display='none';}
+function showSel(){
+var c=capture();if(!c){hideSel();return;}current=c;
+selbtn.style.display='block';
+if(window.innerWidth<=820){ /* keep clear of the OS long-press menu */
+selbtn.style.left='50%';selbtn.style.transform='translateX(-50%)';selbtn.style.top='auto';selbtn.style.bottom='18px';
+}else{
+selbtn.style.transform='';selbtn.style.bottom='auto';
+selbtn.style.left=Math.min(Math.max(8,c.rect.left),window.innerWidth-190)+'px';
+selbtn.style.top=Math.max(56,c.rect.top-46)+'px';
+}
+}
+document.addEventListener('mouseup',function(e){if(e.button===0)setTimeout(showSel,10);});
+document.addEventListener('touchend',function(){setTimeout(showSel,250);});
+document.addEventListener('selectionchange',function(){var s=window.getSelection();if(!s||s.isCollapsed){hideSel();}});
+doc.addEventListener('contextmenu',function(e){
+var c=capture();if(!c)return; /* no selection: keep the browser menu */
+e.preventDefault();current=c;hideSel();
+ctx.style.display='block';
+ctx.style.left=Math.min(e.clientX,window.innerWidth-205)+'px';
+ctx.style.top=Math.min(e.clientY,window.innerHeight-110)+'px';
+});
+document.addEventListener('click',function(e){if(!ctx.contains(e.target))ctx.style.display='none';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ctx.style.display='none';panel.style.display='none';}});
+document.getElementById('ctx-copy').addEventListener('click',function(){
+if(current&&navigator.clipboard)navigator.clipboard.writeText(current.quote);ctx.style.display='none';});
+document.getElementById('ctx-comment').addEventListener('click',function(){ctx.style.display='none';openPanel(current);});
+selbtn.addEventListener('mousedown',function(e){e.preventDefault();});
+selbtn.addEventListener('click',function(){hideSel();openPanel(current);});
+doc.addEventListener('click',function(e){
+var b=e.target.closest('.para-btn');if(!b)return;var blk=b.closest('.blk');
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+openPanel({id:blk.id,label:blk.dataset.label,quote:whole.slice(0,600),context:whole.slice(0,400),tex:texOf(blk).slice(0,600)});
+});
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function openPanel(c){
+if(!c)return;current=c;openedAt=Date.now();
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>この部分にコメント</h2>'
++'<div class="quote">'+esc(c.quote)+'</div><p class="where">'+esc(c.label)+' ・ '+esc(c.id)+'</p>'
++'<form id="cform"><label for="cbody">どこがどう間違っているか／正しいと思う内容（必須）</label>'
++'<textarea id="cbody" rows="6" required maxlength="3000"></textarea>'
++'<label for="cname">名前（任意）</label><input id="cname" type="text" autocomplete="off">'
++'<label for="cmail">返信先メール（任意）</label><input id="cmail" type="email" autocomplete="off">'
++'<div style="display:none" aria-hidden="true"><input id="chp" type="text" tabindex="-1" autocomplete="off"></div>'
++'<p id="cerr" style="color:#b00020"></p><button class="pill" id="csend" type="submit">送信する</button>'
++'<p class="where">指摘は公開されません。作者のフォームにだけ届きます。</p></form>';
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+document.getElementById('cbody').focus();
+document.getElementById('cform').addEventListener('submit',submitComment);
+}
+function submitComment(e){
+e.preventDefault();var c=current,body=document.getElementById('cbody').value.trim();
+var err=document.getElementById('cerr');
+if(!body){err.textContent='内容を入力してください。';return;}
+if(document.getElementById('chp').value||Date.now()-openedAt<1500){done(c,body);return;}
+var name=document.getElementById('cname').value.trim(),mail=document.getElementById('cmail').value.trim();
+var msg='\n場所: '+c.label+' ('+c.id+')\nURL: '+location.origin+location.pathname+'#'+c.id
++'\n\n選択部分:\n'+c.quote+'\n\n前後文脈:\n'+c.context+(c.tex?'\n\n段落内の数式(TeX):\n'+c.tex:'')+'\n\n指摘:\n'+body;
+var p=new URLSearchParams();
+p.append(ENTRY.type,'その他');p.append(ENTRY.name,name||'匿名（レビュー版）');
+p.append(ENTRY.email,mail||'anonymous@example.com');p.append(ENTRY.message,msg);
+p.append('fvv','1');p.append('pageHistory','0');p.append('fbzx','1390385662613740558');
+var btn=document.getElementById('csend');btn.disabled=true;btn.textContent='送信中…';
+fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
+.then(function(){done(c,body);})
+.catch(function(){btn.disabled=false;btn.textContent='送信する';err.textContent='送信できませんでした。時間をおいてもう一度お試しください。';});
+}
+function done(c,body){
+try{var k='jun1-my-comments',a=JSON.parse(localStorage.getItem(k)||'[]');
+a.unshift({id:c.id,label:c.label,quote:c.quote.slice(0,160),body:body,at:new Date().toISOString(),status:'送信済み・未解決'});
+localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>送信しました</h2><p>ありがとうございます。確認して、成立した指摘は本文を直します。</p><p class="where">'+esc(c.label)+'</p>';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+}
+document.getElementById('minebtn').addEventListener('click',function(){
+var a=[];try{a=JSON.parse(localStorage.getItem('jun1-my-comments')||'[]');}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>自分のコメント</h2>'
++'<p class="where">この端末から送った分だけを表示します。他の人の指摘と解決状況は公開していません。</p>'
++(a.length?a.map(function(x){return '<div class="mine"><span class="st">'+esc(x.status)+'</span> <a href="#'+esc(x.id)+'">'+esc(x.label)+'</a><div class="quote">'+esc(x.quote)+'</div><p>'+esc(x.body)+'</p></div>';}).join(''):'<p>まだありません。</p>');
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+});
+})();
+</script>
+</body>
+</html>

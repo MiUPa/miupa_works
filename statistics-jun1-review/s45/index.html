@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統計検定準1級 勉強用まとめ 45/60｜45 間違い方と、検定の作り方｜レビュー版</title>
+<meta name="description" content="統計検定準1級の勉強用まとめ全60節・確認問題60問のレビュー版です。気になる部分をドラッグで選択すると、その場所にそのままコメントできます。間違いの指摘を歓迎します。">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://note.com/miupa_/n/n4b4ed2fd7a69">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miupa.jp/statistics-jun1-review/">
+<meta property="og:title" content="統計検定準1級 私の勉強用まとめ｜行ごとに指摘できるレビュー版">
+<meta property="og:description" content="全60節・確認問題60問。気になる部分を選択して、その場所にコメントできます。">
+<meta property="og:site_name" content="MiUPa">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3Q0TK9GK8H');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"統計検定準1級 私の勉強用まとめ（全60節・確認問題60問）レビュー版","url":"https://miupa.jp/statistics-jun1-review/","inLanguage":"ja","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"MiUPa","url":"https://miupa.jp/"},"isBasedOn":"https://note.com/miupa_/n/n4b4ed2fd7a69"}</script>
+<style>
+:root{color-scheme:light only;--bg:#fff;--surface:#fff;--surface-2:#eef1f4;--text:#1b1e23;--muted:#5f6871;--accent:#2563a8;--accent-strong:#0f3562;--accent-soft:#e4ecf4;--on-accent:#fff;--border:#d9dee4;--mark:#fff0b3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;font-size:.9rem}
+header.top a{color:var(--accent-strong);text-decoration:none;font-weight:600}
+header.top.sp{flex:1}
+button{font:inherit;cursor:pointer}
+.pill{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.4rem 1.1rem}
+.pill:hover{background:var(--accent-strong)}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.35rem 1rem}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:76rem;margin:0 auto}
+nav.toc{border-right:1px solid var(--border);padding:1rem.6rem 3rem;position:sticky;top:49px;height:calc(100vh - 49px);overflow:auto;font-size:.83rem;line-height:1.5}
+nav.toc h2{font-size:.85rem;margin:.2rem.6rem.6rem;color:var(--muted)}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc a{display:block;padding:.28rem.6rem;border-radius:6px;color:var(--text);text-decoration:none}
+nav.toc a:hover{background:var(--surface-2)}nav.toc a.on{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+main{padding:1.6rem 2.2rem 5rem;max-width:50rem}
+h1{font-size:1.65rem;line-height:1.45;margin:.2rem 0.4rem}
+.meta{color:var(--muted);font-size:.88rem}
+.howto{background:var(--accent-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1.1rem 0 1.6rem;font-size:.93rem}
+article h2{font-size:1.3rem;margin:2.6rem 0.8rem;padding-top:.6rem;border-top:2px solid var(--accent-strong);scroll-margin-top:70px}
+article h3{font-size:1.05rem;margin:1.4rem 0.3rem}
+.blk{position:relative;padding:.1rem.4rem.1rem 2.2rem;border-radius:8px;scroll-margin-top:80px}
+.blk:hover{background:#f7f9fb}
+.blk:target,.blk.flash{background:var(--mark)}
+.pno{position:absolute;left:.2rem;top:.45rem;font-size:.72rem;color:var(--muted);width:1.7rem;text-align:right;user-select:none}
+.para-btn{position:absolute;right:.2rem;top:.25rem;font-size:.72rem;padding:.1rem.55rem;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);opacity:0}
+.blk:hover.para-btn,.para-btn:focus{opacity:1}
+p{margin:.55rem 0}.tbl{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--border);padding:.35rem.6rem;text-align:left}
+.math.display{overflow-x:auto;padding:.4rem 0}
+::selection{background:var(--mark)}
+#selbtn{position:fixed;z-index:60;display:none;box-shadow:0 2px 14px rgba(27,30,35,.18)}
+#ctx{position:fixed;z-index:70;display:none;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 30px rgba(27,30,35,.18);padding:.3rem;min-width:190px}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:.5rem.7rem;border-radius:6px}
+#ctx button:hover{background:var(--accent-soft)}
+#panel{position:fixed;top:0;right:0;z-index:80;width:min(380px,100vw);height:100dvh;background:#fff;border-left:1px solid var(--border);box-shadow:-8px 0 30px rgba(27,30,35,.12);padding:1.1rem;overflow:auto;display:none}
+#panel h2{font-size:1rem;margin:0 2rem.7rem 0}
+#panel.x{position:absolute;top:.7rem;right:.8rem;background:none;border:0;font-size:1.2rem;color:var(--muted)}
+.quote{background:var(--mark);border-radius:8px;padding:.6rem.8rem;font-size:.9rem;max-height:9rem;overflow:auto;white-space:pre-wrap}
+.where{color:var(--muted);font-size:.82rem;margin:.4rem 0}
+#panel textarea,#panel input[type=text],#panel input[type=email]{width:100%;border:1px solid var(--border);border-radius:10px;padding:.6rem;font:inherit;margin:.25rem 0.7rem}
+#panel label{font-size:.85rem;font-weight:600}
+.mine{border:1px solid var(--border);border-radius:10px;padding:.6rem.8rem;margin:.6rem 0;font-size:.88rem}
+.mine.st{font-size:.75rem;background:var(--surface-2);border-radius:999px;padding:.05rem.6rem;color:var(--muted)}
+#tocbtn{display:none}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+nav.toc{display:none;position:fixed;z-index:50;left:0;top:49px;width:min(300px,86vw);background:#fff;box-shadow:8px 0 30px rgba(27,30,35,.15)}
+nav.toc.open{display:block}#tocbtn{display:inline-block}
+main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
+.para-btn{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<button id="tocbtn" class="ghost" type="button">目次</button>
+<a href="/">MiUPa</a><span>統計検定準1級 勉強用まとめ</span><span class="sp"></span>
+<button id="minebtn" class="ghost" type="button">自分のコメント</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="目次"><h2>全60節</h2><ol><li><a href="../s01/">1 確率とは、場合の数を比べること</a></li><li><a href="../s02/">2 起こらない方を数える</a></li><li><a href="../s03/">3 「または」は重なりを引く</a></li><li><a href="../s04/">4 情報が増えると分母が変わる</a></li><li><a href="../s05/">5 原因ごとに分けて足す</a></li><li><a href="../s06/">6 結果から原因へさかのぼる</a></li><li><a href="../s07/">7 関係がない二つの出来事</a></li><li><a href="../s08/">8 同時には起こらない二つの出来事</a></li><li><a href="../s09/">9 平均は、でこぼこをならす</a></li><li><a href="../s10/">10 平均だけでは散らばりが分からない</a></li><li><a href="../s11/">11 必要な数学の道具</a></li><li><a href="../s12/">12 偶然で決まる数と、その一覧</a></li><li><a href="../s13/">13 長い目で見た平均</a></li><li><a href="../s14/">14 分布の散らばりを測る</a></li><li><a href="../s15/">15 ずらすことと、倍にすること</a></li><li><a href="../s16/">16 切れ目のない量は面積で数える</a></li><li><a href="../s17/">17 ある値以下にたまった確率</a></li><li><a href="../s18/">18 二つの量を一緒に見る</a></li><li><a href="../s19/">19 一緒に動くかどうか</a></li><li><a href="../s20/">20 全体を、組の中と組の間に分ける</a></li><li><a href="../s21/">21 分布の形を表す言葉</a></li><li><a href="../s22/">22 知りたい全体と、手元の一部</a></li><li><a href="../s23/">23 足し合わせた量の散らばり</a></li><li><a href="../s24/">24 たくさん平均すると落ち着く</a></li><li><a href="../s25/">25 平均の形が釣鐘に近づく</a></li><li><a href="../s26/">26 量を作り替えたときの密度</a></li><li><a href="../s27/">27 変換した平均の散らばり</a></li><li><a href="../s28/">28 近づき方の名前と、極値</a></li><li><a href="../s29/">29 試す回数が先に決まっているとき</a></li><li><a href="../s30/">30 珍しい出来事が何件起きるか</a></li><li><a href="../s31/">31 ものさしをそろえて正規分布の表を読む</a></li><li><a href="../s32/">32 数え方の違いで生まれる分布</a></li><li><a href="../s33/">33 待ち時間と、切れ目なく変わる量</a></li><li><a href="../s34/">34 統計量そのものの分布</a></li><li><a href="../s35/">35 一番出やすくなる山の頂上を探す</a></li><li><a href="../s36/">36 山の計算を楽にし、よく使う頂上を覚える</a></li><li><a href="../s37/">37 別の当て方</a></li><li><a href="../s38/">38 良い当て方とは何か</a></li><li><a href="../s39/">39 一つの値ではなく幅で答える</a></li><li><a href="../s40/">40 散らばりが分からないとき、割合のとき、分散のとき</a></li><li><a href="../s41/">41 二つを比べることと、幅の決まり方</a></li><li><a href="../s42/">42 差はないと仮置きして珍しさを測る</a></li><li><a href="../s43/">43 割合と分散の検定</a></li><li><a href="../s44/">44 表のずれを足し合わせる</a></li><li><a href="../s45/">45 間違い方と、検定の作り方</a></li><li><a href="../s46/">46 検定で言えること、言えないこと</a></li><li><a href="../s47/">47 明日は、今日の様子だけで読む</a></li><li><a href="../s48/">48 手がかりが複数あるときの予測</a></li><li><a href="../s49/">49 買うか買わないか、件数をどう予測するか</a></li><li><a href="../s50/">50 まだ起きていない人を、捨てずに数える</a></li><li><a href="../s51/">51 群の差は、群の中の揺れより大きいか</a></li><li><a href="../s52/">52 一部を見て全体を言い当てる調べ方</a></li><li><a href="../s53/">53 たくさんの量をまとめて見る</a></li><li><a href="../s54/">54 正解のある分け方と、正解のない分け方</a></li><li><a href="../s55/">55 見えない原因を置いて説明する</a></li><li><a href="../s56/">56 昨日の値が今日に残るデータ</a></li><li><a href="../s57/">57 人数を数えた表から関連を読む</a></li><li><a href="../s58/">58 空欄の扱いとモデルの選び方</a></li><li><a href="../s59/">59 見当をデータで更新し、計算機で数える</a></li><li><a href="../s60/">60 矢印の図で原因を考える</a></li></ol></nav>
+<main>
+<h1>統計検定準1級 勉強用まとめ 45/60</h1>
+<p class="meta">レビュー版 ・ 最終更新 2026-12-14 ・ <a href="../">目次</a> ・ 本文の正本は <a href="https://note.com/miupa_/n/n4b4ed2fd7a69" target="_blank" rel="noopener">note</a></p>
+<div class="howto"><strong>間違いを見つけたら、その部分をドラッグで選択してください。</strong>「この部分にコメント」が出ます。右クリックからも選べます。スマホは長押しで選択すると下にボタンが出ます。アカウントも氏名もメールも不要です。指摘は公開されず、作者にだけ届きます。</div>
+<article id="doc">
+<div id="s45-fig" class="blk" data-sec="45" data-label="節45 図"><figure style="margin:0"><img src="../figs/s45.svg" alt="誤報αを抑え、見逃しβを小さくする" style="width:100%;height:auto"><figcaption>誤報αを抑え、見逃しβを小さくする</figcaption></figure><button type="button" class="para-btn">コメント</button></div><ul><li>検出力は1−β。差が大きく、nが多く、ばらつきが小さいほど高い</li><li>ワルドは頂上の誤差、スコアは仮置きの傾き、尤度比は高さの差</li><li>単純仮説同士では尤度比の大きい順に棄却域へ入れる</li><li>2群・同数・等分散の必要個数は係数2付きで1群当たり</li></ul><div class="math display" data-tex="\text{ワルド}=\frac{(\hat{\theta}-\theta_0)^2}{V(\hat{\theta})},\ \text{スコア}=\frac{\{\ell&#x27;(\theta_0)\}^2}{I(\theta_0)},\ \text{尤度比}=2\{\ell(\hat{\theta})-\ell(\theta_0)\}" data-display="1">\text{ワルド}=\frac{(\hat{\theta}-\theta_0)^2}{V(\hat{\theta})},\ \text{スコア}=\frac{\{\ell&#x27;(\theta_0)\}^2}{I(\theta_0)},\ \text{尤度比}=2\{\ell(\hat{\theta})-\ell(\theta_0)\}</div><p><strong>例</strong>　H₀:μ＝100、本当105で検出力約0.705。2群なら1群63個の例</p><p><strong>落とし穴</strong>　必要個数の式は正規近似。個数や分散が違う2群にそのまま使わない</p><p class="meta">用語: 第1種の過誤・第2種の過誤・検出力・検出力曲線・非心分布・非心パラメータ・ワルド検定・スコア検定・尤度比検定・ネイマン・ピアソン・単純仮説・サンプルサイズ</p><details><summary><strong>詳しい説明と確認問題</strong>（文字版）</summary><h2 id="s45" class="blk" data-sec="45" data-label="節45 見出し">45 間違い方と、検定の作り方</h2>
+<div id="s45-c97db407" class="blk" data-sec="45" data-label="節45・段落1"><span class="pno">1</span><p>本当は差がないのに「ある」と言うのが第1種の過誤で、その確率が <span class="math" data-tex="\alpha">\alpha</span> です。本当は差があるのに見逃すのが第2種の過誤で、確率を <span class="math" data-tex="\beta">\beta</span> と書きます。差を見つける力である検出力は <span class="math" data-tex="1-\beta">1-\beta</span> です。差が大きく、データが多く、ばらつきが小さいほど検出力は上がります。境目を厳しくすれば誤報は減りますが、見逃しは増えます。</p><button type="button" class="para-btn" aria-label="節45・段落1にコメント">コメント</button></div>
+<div id="s45-4ce50d9a" class="blk" data-sec="45" data-label="節45・段落2"><span class="pno">2</span><p>検定の作り方には、差を標準誤差で割るワルド検定（Wald検定）、仮置きの場所で尤度の山の傾きを見るスコア検定、仮置きと頂上で尤度を比べる尤度比検定があります。誤報の確率を抑えた中で検出力を一番大きくする考え方が、ネイマン・ピアソンの考え方です。</p><button type="button" class="para-btn" aria-label="節45・段落2にコメント">コメント</button></div>
+<div id="s45-37ea2468" class="blk" data-sec="45" data-label="節45・段落3"><span class="pno">3</span><h3>非心分布</h3><button type="button" class="para-btn" aria-label="節45・段落3にコメント">コメント</button></div>
+<div id="s45-8e4ba4c8" class="blk" data-sec="45" data-label="節45・段落4"><span class="pno">4</span><p>仮置きが本当は外れているとき、カイ二乗分布やt分布、F分布の中心がずれた形を非心分布という。ずれが大きいほど棄却されやすいので、検出力の計算に使う。</p><button type="button" class="para-btn" aria-label="節45・段落4にコメント">コメント</button></div>
+<div id="s45-edace3b5" class="blk" data-sec="45" data-label="節45・段落5"><span class="pno">5</span><h3>検出力曲線</h3><button type="button" class="para-btn" aria-label="節45・段落5にコメント">コメント</button></div>
+<div id="s45-642f2efb" class="blk" data-sec="45" data-label="節45・段落6"><span class="pno">6</span><p>本当の差の大きさごとに、見つけられる確率を描いたものが検出力曲線である。差0では誤報率の5%、差が離れるほど上がり、やがて100%に近づく坂になる。</p><button type="button" class="para-btn" aria-label="節45・段落6にコメント">コメント</button></div>
+<div id="s45-5e94518f" class="blk" data-sec="45" data-label="節45・段落7"><span class="pno">7</span><h3>ワルド・スコア・尤度比を、同じ例で並べる</h3><button type="button" class="para-btn" aria-label="節45・段落7にコメント">コメント</button></div>
+<div id="s45-0aabc77f" class="blk" data-sec="45" data-label="節45・段落8"><span class="pno">8</span><p>母数が1個で、仮置きを <span class="math" data-tex="\theta_0">\theta_0</span>、最尤推定値を <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span>、対数尤度を <span class="math" data-tex="\ell(\theta)">\ell(\theta)</span> とします。対数尤度の傾き <span class="math" data-tex="\ell&#x27;(\theta_0)">\ell&#x27;(\theta_0)</span> をスコア、データ全体のフィッシャー情報量を <span class="math" data-tex="I(\theta)">I(\theta)</span> と書きます。</p><button type="button" class="para-btn" aria-label="節45・段落8にコメント">コメント</button></div>
+<div id="s45-8c9c2e4a" class="blk" data-sec="45" data-label="節45・段落9"><span class="pno">9</span><div class="math display" data-tex="\text{ワルド}=\frac{(\hat{\theta}-\theta_0)^2}{V(\hat{\theta})},\quad
+\text{スコア}=\frac{\{\ell&#x27;(\theta_0)\}^2}{I(\theta_0)},\quad
+\text{尤度比}=2\{\ell(\hat{\theta})-\ell(\theta_0)\}" data-display="1">\text{ワルド}=\frac{(\hat{\theta}-\theta_0)^2}{V(\hat{\theta})},\quad
+\text{スコア}=\frac{\{\ell&#x27;(\theta_0)\}^2}{I(\theta_0)},\quad
+\text{尤度比}=2\{\ell(\hat{\theta})-\ell(\theta_0)\}</div><button type="button" class="para-btn" aria-label="節45・段落9にコメント">コメント</button></div>
+<div id="s45-7d5f3b17" class="blk" data-sec="45" data-label="節45・段落10"><span class="pno">10</span><p>ここで <span class="math" data-tex="V(\hat{\theta})">V(\hat{\theta})</span> は、頂上で推定した推定量の分散です。ワルドは頂上での標準誤差、スコアは仮置きの場所での傾き、尤度比は山の高さの差を見ます。仮置きが正しく、データが十分多く、真値が範囲の端でないなど通常の条件では、どれも近似的にカイ二乗分布に従います。自由度は、仮置きで固定する独立な制限の個数です。</p><button type="button" class="para-btn" aria-label="節45・段落10にコメント">コメント</button></div>
+<div id="s45-6e24c29c" class="blk" data-sec="45" data-label="節45・段落11"><span class="pno">11</span><p>100回中60回成功し、<span class="math" data-tex="H_0:p=0.5">H_0:p=0.5</span> とします。<span class="math" data-tex="\hat{p}=0.6">\hat{p}=0.6</span> です。ワルドは <span class="math" data-tex="0.1^2/\{0.6\times0.4/100\}\approx4.17">0.1^2/\{0.6\times0.4/100\}\approx4.17</span>、スコアは定義式のとおり <span class="math" data-tex="\ell&#x27;(0.5)=60/0.5-40/0.5=40">\ell&#x27;(0.5)=60/0.5-40/0.5=40</span>、<span class="math" data-tex="I(0.5)=100/(0.5\times0.5)=400">I(0.5)=100/(0.5\times0.5)=400</span> から <span class="math" data-tex="40^2/400=4.00">40^2/400=4.00</span>（二項分布では仮置きの分散を使う <span class="math" data-tex="0.1^2/\{0.5\times0.5/100\}">0.1^2/\{0.5\times0.5/100\}</span> に一致します）、尤度比は、<span class="math" data-tex="\log1.2\approx0.1823">\log1.2\approx0.1823</span>、<span class="math" data-tex="\log0.8\approx-0.2231">\log0.8\approx-0.2231</span> と値が与えられれば <span class="math" data-tex="2\{60\times0.1823+40\times(-0.2231)\}\approx4.03">2\{60\times0.1823+40\times(-0.2231)\}\approx4.03</span> です。普通電卓で対数そのものを作ることは前提しません。制限は1個なので自由度1で読みます。符号を残した <span class="math" data-tex="z">z</span> の形では、ワルドとスコアはそれぞれ上の平方根に差の符号を付けます。</p><button type="button" class="para-btn" aria-label="節45・段落11にコメント">コメント</button></div>
+<div id="s45-7761fb85" class="blk" data-sec="45" data-label="節45・段落12"><span class="pno">12</span><p>ネイマン・ピアソンの考え方では、帰無仮説も対立仮説も母数を1点に決めた単純仮説のとき、対立仮説の尤度を帰無仮説の尤度で割った比が大きいデータから棄却域に入れます。境目は第1種の過誤の確率が <span class="math" data-tex="\alpha">\alpha</span> になるよう決めます。これが、その <span class="math" data-tex="\alpha">\alpha</span> で検出力を最大にする検定を与えます。</p><button type="button" class="para-btn" aria-label="節45・段落12にコメント">コメント</button></div>
+<div id="s45-67eca9fe" class="blk" data-sec="45" data-label="節45・段落13"><span class="pno">13</span><h3>検出力と必要個数を計算する</h3><button type="button" class="para-btn" aria-label="節45・段落13にコメント">コメント</button></div>
+<div id="s45-931a549d" class="blk" data-sec="45" data-label="節45・段落14"><span class="pno">14</span><p><span class="math" data-tex="H_0:\mu=100">H_0:\mu=100</span>、母標準偏差10、25個、両側5%とします。標準誤差は2なので、標本平均が96.08以下か103.92以上で棄却します。本当の平均が105なら、上の境目は <span class="math" data-tex="(103.92-105)/2=-0.54">(103.92-105)/2=-0.54</span> です。標準正規分布で <span class="math" data-tex="-0.54">-0.54</span> より上が約0.7054、下の端に入る確率はほぼ0なので、検出力は約0.705です。手順は「仮置きで棄却域を決める、本当の値の分布でその範囲の確率を読む」です。</p><button type="button" class="para-btn" aria-label="節45・段落14にコメント">コメント</button></div>
+<div id="s45-a0b78983" class="blk" data-sec="45" data-label="節45・段落15"><span class="pno">15</span><p>1群の平均で、見つけたい差を <span class="math" data-tex="\delta">\delta</span>、検出力80%に対応する標準正規分布の値を0.84とすると、両側5%の近似の必要個数は</p><button type="button" class="para-btn" aria-label="節45・段落15にコメント">コメント</button></div>
+<div id="s45-ad370ca0" class="blk" data-sec="45" data-label="節45・段落16"><span class="pno">16</span><div class="math display" data-tex="n\ge\left\{\frac{(1.96+0.84)\sigma}{\delta}\right\}^2" data-display="1">n\ge\left\{\frac{(1.96+0.84)\sigma}{\delta}\right\}^2</div><button type="button" class="para-btn" aria-label="節45・段落16にコメント">コメント</button></div>
+<div id="s45-2ce84351" class="blk" data-sec="45" data-label="節45・段落17"><span class="pno">17</span><p>です。<span class="math" data-tex="\sigma=10">\sigma=10</span>、<span class="math" data-tex="\delta=5">\delta=5</span> なら31.36以上で32個です。右片側5%なら1.96を1.645に替えます。差が半分なら個数は約4倍です。</p><button type="button" class="para-btn" aria-label="節45・段落17にコメント">コメント</button></div>
+<div id="s45-6819cf72" class="blk" data-sec="45" data-label="節45・段落18"><span class="pno">18</span><p>独立な2群の平均の差では、群が二つある分だけ標準誤差が増えます。2群の母標準偏差がどちらも <span class="math" data-tex="\sigma">\sigma</span>、1群当たりの個数がどちらも <span class="math" data-tex="n">n</span> なら、平均の差の標準誤差は <span class="math" data-tex="\sigma\sqrt{1/n+1/n}=\sigma\sqrt{2/n}">\sigma\sqrt{1/n+1/n}=\sigma\sqrt{2/n}</span> です。見つけたい差を <span class="math" data-tex="\delta">\delta</span> とすると、両側5%、検出力80%の正規近似では、1群当たりの必要個数は</p><button type="button" class="para-btn" aria-label="節45・段落18にコメント">コメント</button></div>
+<div id="s45-44669e68" class="blk" data-sec="45" data-label="節45・段落19"><span class="pno">19</span><div class="math display" data-tex="n\ge 2\left\{\frac{(1.96+0.84)\sigma}{\delta}\right\}^2" data-display="1">n\ge 2\left\{\frac{(1.96+0.84)\sigma}{\delta}\right\}^2</div><button type="button" class="para-btn" aria-label="節45・段落19にコメント">コメント</button></div>
+<div id="s45-c458fbeb" class="blk" data-sec="45" data-label="節45・段落20"><span class="pno">20</span><p>です。1群の式に係数2が付き、しかもこれは合計ではなく1群当たりです。<span class="math" data-tex="\sigma=10">\sigma=10</span>、<span class="math" data-tex="\delta=5">\delta=5</span> なら <span class="math" data-tex="2\times31.36=62.72">2\times31.36=62.72</span> 以上で1群63個、合計126個です。ここでは <span class="math" data-tex="\sigma">\sigma</span> を既知または計画値とした正規近似で、<span class="math" data-tex="t">t</span> 分布で詰めると必要個数は少し変わりえます。群の個数が違う場合や母分散が違う場合は、この同数・等分散の式をそのまま使いません。</p><button type="button" class="para-btn" aria-label="節45・段落20にコメント">コメント</button></div>
+<div id="s45-7dcef763" class="blk" data-sec="45" data-label="節45・段落21"><span class="pno">21</span><p>仮置きが外れているときのずれの大きさを表す数が非心パラメータです。1個の制限でも、形は分布で違います。非心 <span class="math" data-tex="t">t</span> 分布では本当の差を標準誤差で割った符号つきのずれで表し、カイ二乗型ではそれに当たる量の二乗で表します。ずれの絶対値が大きいほど非心分布が棄却域へ寄り、検出力が上がります。</p><button type="button" class="para-btn" aria-label="節45・段落21にコメント">コメント</button></div>
+<div id="s45-87dfbf84" class="blk" data-sec="45" data-label="節45・段落22"><span class="pno">22</span><h3>確認問題</h3><button type="button" class="para-btn" aria-label="節45・段落22にコメント">コメント</button></div>
+<div id="s45-10565c8c" class="blk" data-sec="45" data-label="節45・段落23"><span class="pno">23</span><p><strong>問題</strong>　<span class="math" data-tex="H_0:\mu=100">H_0:\mu=100</span>、<span class="math" data-tex="H_1:\mu&gt;100">H_1:\mu&gt;100</span> を、母標準偏差15、36個、右片側5%で検定する。臨界値は1.645、標準正規分布で1.56以下になる確率は0.9406とする。（1）本当の平均が108のときの検出力を求めよ。（2）別の計画では、独立な2群を同数とし、共通の母標準偏差18、見つけたい平均の差6を、両側5%、検出力80%で検定する。検出力80%に対応する値を0.84として、正規近似の1群当たりの必要個数を求めよ。</p><button type="button" class="para-btn" aria-label="節45・段落23にコメント">コメント</button></div>
+<div id="s45-b8a14191" class="blk" data-sec="45" data-label="節45・段落24"><span class="pno">24</span><p><strong>答えと理由</strong>　（1）約0.941である。最初の一手は、仮置きの下で棄却域を決めることである。標準誤差は <span class="math" data-tex="15/\sqrt{36}=2.5">15/\sqrt{36}=2.5</span> なので、標本平均が <span class="math" data-tex="100+1.645\times2.5\approx104.11">100+1.645\times2.5\approx104.11</span> 以上で棄却する。本当の平均108では境目が <span class="math" data-tex="(104.11-108)/2.5\approx-1.56">(104.11-108)/2.5\approx-1.56</span> となり、それより上の確率は約0.941である。（2）1群142個である。2群・同数・等分散では係数2が付き、<span class="math" data-tex="2\{(1.96+0.84)\times18/6\}^2=141.12">2\{(1.96+0.84)\times18/6\}^2=141.12</span> なので切り上げる。合計ではなく1群当たりの個数である。</p><button type="button" class="para-btn" aria-label="節45・段落24にコメント">コメント</button></div></details>
+</article>
+<p class="meta"><a href="../s44/">前の節</a>　<a href="../s46/">次の節</a></p>
+<p class="meta">このページはnote本文のレビュー用複製です。修正はnoteとこちらへ反映します。</p>
+</main>
+</div>
+<button id="selbtn" class="pill" type="button">この部分にコメント</button>
+<div id="ctx" role="menu"><button id="ctx-comment" type="button">この部分にコメント</button><button id="ctx-copy" type="button">コピー</button></div>
+<aside id="panel" aria-label="コメント"></aside>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(function(){'use strict';
+var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSd_hIBHaibkUGzNusEB7nSvlL5KyfgrsCLbS2_IiiWcCk0J3Q/formResponse';
+var ENTRY={type:'entry.191184380',name:'entry.298176938',email:'entry.88747827',message:'entry.1265614861'};
+var doc=document.getElementById('doc'),selbtn=document.getElementById('selbtn'),ctx=document.getElementById('ctx'),panel=document.getElementById('panel');
+var current=null,openedAt=0;
+/* KaTeX: render lazily, keep original TeX in data-tex */
+function render(el){if(el.dataset.done||typeof katex==='undefined')return;el.dataset.done=1;
+try{katex.render(el.dataset.tex,el,{displayMode:!!el.dataset.display,throwOnError:false});}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.math').forEach(render);io.unobserve(e.target);}});},{rootMargin:'600px'});
+doc.querySelectorAll('.blk').forEach(function(b){io.observe(b);});}
+else doc.querySelectorAll('.math').forEach(render);
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll('.math').forEach(render);}
+/* TOC highlight + mobile */
+var toc=document.getElementById('toc');
+document.getElementById('tocbtn').addEventListener('click',function(){toc.classList.toggle('open');});
+toc.addEventListener('click',function(e){if(e.target.tagName==='A')toc.classList.remove('open');});
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){toc.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-10% 0px -80% 0px'});
+doc.querySelectorAll('h2.blk').forEach(function(h){io2.observe(h);});}
+
+function blkOf(node){var el=node&&node.nodeType===1?node:node&&node.parentElement;return el?el.closest('.blk'):null;}
+function texOf(blk){return Array.prototype.map.call(blk.querySelectorAll('.math'),function(m){return m.dataset.tex;}).join(' / ');}
+function capture(){
+var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
+var text=s.toString().trim();if(!text)return null;
+var r=s.getRangeAt(0);if(!doc.contains(r.commonAncestorContainer))return null;
+var blk=blkOf(r.startContainer)||blkOf(r.commonAncestorContainer);if(!blk)return null;
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+var at=whole.indexOf(text.slice(0,40));
+return {id:blk.id,label:blk.dataset.label,quote:text.slice(0,600),
+context:at>=0?whole.slice(Math.max(0,at-80),at+text.length+80):whole.slice(0,400),
+tex:texOf(blk).slice(0,600),rect:r.getBoundingClientRect()};
+}
+function hideSel(){selbtn.style.display='none';}
+function showSel(){
+var c=capture();if(!c){hideSel();return;}current=c;
+selbtn.style.display='block';
+if(window.innerWidth<=820){ /* keep clear of the OS long-press menu */
+selbtn.style.left='50%';selbtn.style.transform='translateX(-50%)';selbtn.style.top='auto';selbtn.style.bottom='18px';
+}else{
+selbtn.style.transform='';selbtn.style.bottom='auto';
+selbtn.style.left=Math.min(Math.max(8,c.rect.left),window.innerWidth-190)+'px';
+selbtn.style.top=Math.max(56,c.rect.top-46)+'px';
+}
+}
+document.addEventListener('mouseup',function(e){if(e.button===0)setTimeout(showSel,10);});
+document.addEventListener('touchend',function(){setTimeout(showSel,250);});
+document.addEventListener('selectionchange',function(){var s=window.getSelection();if(!s||s.isCollapsed){hideSel();}});
+doc.addEventListener('contextmenu',function(e){
+var c=capture();if(!c)return; /* no selection: keep the browser menu */
+e.preventDefault();current=c;hideSel();
+ctx.style.display='block';
+ctx.style.left=Math.min(e.clientX,window.innerWidth-205)+'px';
+ctx.style.top=Math.min(e.clientY,window.innerHeight-110)+'px';
+});
+document.addEventListener('click',function(e){if(!ctx.contains(e.target))ctx.style.display='none';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ctx.style.display='none';panel.style.display='none';}});
+document.getElementById('ctx-copy').addEventListener('click',function(){
+if(current&&navigator.clipboard)navigator.clipboard.writeText(current.quote);ctx.style.display='none';});
+document.getElementById('ctx-comment').addEventListener('click',function(){ctx.style.display='none';openPanel(current);});
+selbtn.addEventListener('mousedown',function(e){e.preventDefault();});
+selbtn.addEventListener('click',function(){hideSel();openPanel(current);});
+doc.addEventListener('click',function(e){
+var b=e.target.closest('.para-btn');if(!b)return;var blk=b.closest('.blk');
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+openPanel({id:blk.id,label:blk.dataset.label,quote:whole.slice(0,600),context:whole.slice(0,400),tex:texOf(blk).slice(0,600)});
+});
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function openPanel(c){
+if(!c)return;current=c;openedAt=Date.now();
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>この部分にコメント</h2>'
++'<div class="quote">'+esc(c.quote)+'</div><p class="where">'+esc(c.label)+' ・ '+esc(c.id)+'</p>'
++'<form id="cform"><label for="cbody">どこがどう間違っているか／正しいと思う内容（必須）</label>'
++'<textarea id="cbody" rows="6" required maxlength="3000"></textarea>'
++'<label for="cname">名前（任意）</label><input id="cname" type="text" autocomplete="off">'
++'<label for="cmail">返信先メール（任意）</label><input id="cmail" type="email" autocomplete="off">'
++'<div style="display:none" aria-hidden="true"><input id="chp" type="text" tabindex="-1" autocomplete="off"></div>'
++'<p id="cerr" style="color:#b00020"></p><button class="pill" id="csend" type="submit">送信する</button>'
++'<p class="where">指摘は公開されません。作者のフォームにだけ届きます。</p></form>';
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+document.getElementById('cbody').focus();
+document.getElementById('cform').addEventListener('submit',submitComment);
+}
+function submitComment(e){
+e.preventDefault();var c=current,body=document.getElementById('cbody').value.trim();
+var err=document.getElementById('cerr');
+if(!body){err.textContent='内容を入力してください。';return;}
+if(document.getElementById('chp').value||Date.now()-openedAt<1500){done(c,body);return;}
+var name=document.getElementById('cname').value.trim(),mail=document.getElementById('cmail').value.trim();
+var msg='\n場所: '+c.label+' ('+c.id+')\nURL: '+location.origin+location.pathname+'#'+c.id
++'\n\n選択部分:\n'+c.quote+'\n\n前後文脈:\n'+c.context+(c.tex?'\n\n段落内の数式(TeX):\n'+c.tex:'')+'\n\n指摘:\n'+body;
+var p=new URLSearchParams();
+p.append(ENTRY.type,'その他');p.append(ENTRY.name,name||'匿名（レビュー版）');
+p.append(ENTRY.email,mail||'anonymous@example.com');p.append(ENTRY.message,msg);
+p.append('fvv','1');p.append('pageHistory','0');p.append('fbzx','1390385662613740558');
+var btn=document.getElementById('csend');btn.disabled=true;btn.textContent='送信中…';
+fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
+.then(function(){done(c,body);})
+.catch(function(){btn.disabled=false;btn.textContent='送信する';err.textContent='送信できませんでした。時間をおいてもう一度お試しください。';});
+}
+function done(c,body){
+try{var k='jun1-my-comments',a=JSON.parse(localStorage.getItem(k)||'[]');
+a.unshift({id:c.id,label:c.label,quote:c.quote.slice(0,160),body:body,at:new Date().toISOString(),status:'送信済み・未解決'});
+localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>送信しました</h2><p>ありがとうございます。確認して、成立した指摘は本文を直します。</p><p class="where">'+esc(c.label)+'</p>';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+}
+document.getElementById('minebtn').addEventListener('click',function(){
+var a=[];try{a=JSON.parse(localStorage.getItem('jun1-my-comments')||'[]');}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>自分のコメント</h2>'
++'<p class="where">この端末から送った分だけを表示します。他の人の指摘と解決状況は公開していません。</p>'
++(a.length?a.map(function(x){return '<div class="mine"><span class="st">'+esc(x.status)+'</span> <a href="#'+esc(x.id)+'">'+esc(x.label)+'</a><div class="quote">'+esc(x.quote)+'</div><p>'+esc(x.body)+'</p></div>';}).join(''):'<p>まだありません。</p>');
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+});
+})();
+</script>
+</body>
+</html>

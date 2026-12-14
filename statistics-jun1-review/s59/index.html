@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統計検定準1級 勉強用まとめ 59/60｜59 見当をデータで更新し、計算機で数える｜レビュー版</title>
+<meta name="description" content="統計検定準1級の勉強用まとめ全60節・確認問題60問のレビュー版です。気になる部分をドラッグで選択すると、その場所にそのままコメントできます。間違いの指摘を歓迎します。">
+<meta name="color-scheme" content="light only">
+<link rel="canonical" href="https://note.com/miupa_/n/n4b4ed2fd7a69">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://miupa.jp/statistics-jun1-review/">
+<meta property="og:title" content="統計検定準1級 私の勉強用まとめ｜行ごとに指摘できるレビュー版">
+<meta property="og:description" content="全60節・確認問題60問。気になる部分を選択して、その場所にコメントできます。">
+<meta property="og:site_name" content="MiUPa">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3Q0TK9GK8H"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3Q0TK9GK8H');</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"統計検定準1級 私の勉強用まとめ（全60節・確認問題60問）レビュー版","url":"https://miupa.jp/statistics-jun1-review/","inLanguage":"ja","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"MiUPa","url":"https://miupa.jp/"},"isBasedOn":"https://note.com/miupa_/n/n4b4ed2fd7a69"}</script>
+<style>
+:root{color-scheme:light only;--bg:#fff;--surface:#fff;--surface-2:#eef1f4;--text:#1b1e23;--muted:#5f6871;--accent:#2563a8;--accent-strong:#0f3562;--accent-soft:#e4ecf4;--on-accent:#fff;--border:#d9dee4;--mark:#fff0b3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.8}
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:.55rem 1rem;display:flex;gap:1rem;align-items:center;font-size:.9rem}
+header.top a{color:var(--accent-strong);text-decoration:none;font-weight:600}
+header.top.sp{flex:1}
+button{font:inherit;cursor:pointer}
+.pill{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.4rem 1.1rem}
+.pill:hover{background:var(--accent-strong)}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.35rem 1rem}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:76rem;margin:0 auto}
+nav.toc{border-right:1px solid var(--border);padding:1rem.6rem 3rem;position:sticky;top:49px;height:calc(100vh - 49px);overflow:auto;font-size:.83rem;line-height:1.5}
+nav.toc h2{font-size:.85rem;margin:.2rem.6rem.6rem;color:var(--muted)}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc a{display:block;padding:.28rem.6rem;border-radius:6px;color:var(--text);text-decoration:none}
+nav.toc a:hover{background:var(--surface-2)}nav.toc a.on{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+main{padding:1.6rem 2.2rem 5rem;max-width:50rem}
+h1{font-size:1.65rem;line-height:1.45;margin:.2rem 0.4rem}
+.meta{color:var(--muted);font-size:.88rem}
+.howto{background:var(--accent-soft);border-radius:10px;padding:.8rem 1.1rem;margin:1.1rem 0 1.6rem;font-size:.93rem}
+article h2{font-size:1.3rem;margin:2.6rem 0.8rem;padding-top:.6rem;border-top:2px solid var(--accent-strong);scroll-margin-top:70px}
+article h3{font-size:1.05rem;margin:1.4rem 0.3rem}
+.blk{position:relative;padding:.1rem.4rem.1rem 2.2rem;border-radius:8px;scroll-margin-top:80px}
+.blk:hover{background:#f7f9fb}
+.blk:target,.blk.flash{background:var(--mark)}
+.pno{position:absolute;left:.2rem;top:.45rem;font-size:.72rem;color:var(--muted);width:1.7rem;text-align:right;user-select:none}
+.para-btn{position:absolute;right:.2rem;top:.25rem;font-size:.72rem;padding:.1rem.55rem;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);opacity:0}
+.blk:hover.para-btn,.para-btn:focus{opacity:1}
+p{margin:.55rem 0}.tbl{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--border);padding:.35rem.6rem;text-align:left}
+.math.display{overflow-x:auto;padding:.4rem 0}
+::selection{background:var(--mark)}
+#selbtn{position:fixed;z-index:60;display:none;box-shadow:0 2px 14px rgba(27,30,35,.18)}
+#ctx{position:fixed;z-index:70;display:none;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 30px rgba(27,30,35,.18);padding:.3rem;min-width:190px}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:.5rem.7rem;border-radius:6px}
+#ctx button:hover{background:var(--accent-soft)}
+#panel{position:fixed;top:0;right:0;z-index:80;width:min(380px,100vw);height:100dvh;background:#fff;border-left:1px solid var(--border);box-shadow:-8px 0 30px rgba(27,30,35,.12);padding:1.1rem;overflow:auto;display:none}
+#panel h2{font-size:1rem;margin:0 2rem.7rem 0}
+#panel.x{position:absolute;top:.7rem;right:.8rem;background:none;border:0;font-size:1.2rem;color:var(--muted)}
+.quote{background:var(--mark);border-radius:8px;padding:.6rem.8rem;font-size:.9rem;max-height:9rem;overflow:auto;white-space:pre-wrap}
+.where{color:var(--muted);font-size:.82rem;margin:.4rem 0}
+#panel textarea,#panel input[type=text],#panel input[type=email]{width:100%;border:1px solid var(--border);border-radius:10px;padding:.6rem;font:inherit;margin:.25rem 0.7rem}
+#panel label{font-size:.85rem;font-weight:600}
+.mine{border:1px solid var(--border);border-radius:10px;padding:.6rem.8rem;margin:.6rem 0;font-size:.88rem}
+.mine.st{font-size:.75rem;background:var(--surface-2);border-radius:999px;padding:.05rem.6rem;color:var(--muted)}
+#tocbtn{display:none}
+@media(max-width:820px){
+.layout{grid-template-columns:1fr}
+nav.toc{display:none;position:fixed;z-index:50;left:0;top:49px;width:min(300px,86vw);background:#fff;box-shadow:8px 0 30px rgba(27,30,35,.15)}
+nav.toc.open{display:block}#tocbtn{display:inline-block}
+main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
+.para-btn{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+<button id="tocbtn" class="ghost" type="button">目次</button>
+<a href="/">MiUPa</a><span>統計検定準1級 勉強用まとめ</span><span class="sp"></span>
+<button id="minebtn" class="ghost" type="button">自分のコメント</button>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="目次"><h2>全60節</h2><ol><li><a href="../s01/">1 確率とは、場合の数を比べること</a></li><li><a href="../s02/">2 起こらない方を数える</a></li><li><a href="../s03/">3 「または」は重なりを引く</a></li><li><a href="../s04/">4 情報が増えると分母が変わる</a></li><li><a href="../s05/">5 原因ごとに分けて足す</a></li><li><a href="../s06/">6 結果から原因へさかのぼる</a></li><li><a href="../s07/">7 関係がない二つの出来事</a></li><li><a href="../s08/">8 同時には起こらない二つの出来事</a></li><li><a href="../s09/">9 平均は、でこぼこをならす</a></li><li><a href="../s10/">10 平均だけでは散らばりが分からない</a></li><li><a href="../s11/">11 必要な数学の道具</a></li><li><a href="../s12/">12 偶然で決まる数と、その一覧</a></li><li><a href="../s13/">13 長い目で見た平均</a></li><li><a href="../s14/">14 分布の散らばりを測る</a></li><li><a href="../s15/">15 ずらすことと、倍にすること</a></li><li><a href="../s16/">16 切れ目のない量は面積で数える</a></li><li><a href="../s17/">17 ある値以下にたまった確率</a></li><li><a href="../s18/">18 二つの量を一緒に見る</a></li><li><a href="../s19/">19 一緒に動くかどうか</a></li><li><a href="../s20/">20 全体を、組の中と組の間に分ける</a></li><li><a href="../s21/">21 分布の形を表す言葉</a></li><li><a href="../s22/">22 知りたい全体と、手元の一部</a></li><li><a href="../s23/">23 足し合わせた量の散らばり</a></li><li><a href="../s24/">24 たくさん平均すると落ち着く</a></li><li><a href="../s25/">25 平均の形が釣鐘に近づく</a></li><li><a href="../s26/">26 量を作り替えたときの密度</a></li><li><a href="../s27/">27 変換した平均の散らばり</a></li><li><a href="../s28/">28 近づき方の名前と、極値</a></li><li><a href="../s29/">29 試す回数が先に決まっているとき</a></li><li><a href="../s30/">30 珍しい出来事が何件起きるか</a></li><li><a href="../s31/">31 ものさしをそろえて正規分布の表を読む</a></li><li><a href="../s32/">32 数え方の違いで生まれる分布</a></li><li><a href="../s33/">33 待ち時間と、切れ目なく変わる量</a></li><li><a href="../s34/">34 統計量そのものの分布</a></li><li><a href="../s35/">35 一番出やすくなる山の頂上を探す</a></li><li><a href="../s36/">36 山の計算を楽にし、よく使う頂上を覚える</a></li><li><a href="../s37/">37 別の当て方</a></li><li><a href="../s38/">38 良い当て方とは何か</a></li><li><a href="../s39/">39 一つの値ではなく幅で答える</a></li><li><a href="../s40/">40 散らばりが分からないとき、割合のとき、分散のとき</a></li><li><a href="../s41/">41 二つを比べることと、幅の決まり方</a></li><li><a href="../s42/">42 差はないと仮置きして珍しさを測る</a></li><li><a href="../s43/">43 割合と分散の検定</a></li><li><a href="../s44/">44 表のずれを足し合わせる</a></li><li><a href="../s45/">45 間違い方と、検定の作り方</a></li><li><a href="../s46/">46 検定で言えること、言えないこと</a></li><li><a href="../s47/">47 明日は、今日の様子だけで読む</a></li><li><a href="../s48/">48 手がかりが複数あるときの予測</a></li><li><a href="../s49/">49 買うか買わないか、件数をどう予測するか</a></li><li><a href="../s50/">50 まだ起きていない人を、捨てずに数える</a></li><li><a href="../s51/">51 群の差は、群の中の揺れより大きいか</a></li><li><a href="../s52/">52 一部を見て全体を言い当てる調べ方</a></li><li><a href="../s53/">53 たくさんの量をまとめて見る</a></li><li><a href="../s54/">54 正解のある分け方と、正解のない分け方</a></li><li><a href="../s55/">55 見えない原因を置いて説明する</a></li><li><a href="../s56/">56 昨日の値が今日に残るデータ</a></li><li><a href="../s57/">57 人数を数えた表から関連を読む</a></li><li><a href="../s58/">58 空欄の扱いとモデルの選び方</a></li><li><a href="../s59/">59 見当をデータで更新し、計算機で数える</a></li><li><a href="../s60/">60 矢印の図で原因を考える</a></li></ol></nav>
+<main>
+<h1>統計検定準1級 勉強用まとめ 59/60</h1>
+<p class="meta">レビュー版 ・ 最終更新 2026-12-14 ・ <a href="../">目次</a> ・ 本文の正本は <a href="https://note.com/miupa_/n/n4b4ed2fd7a69" target="_blank" rel="noopener">note</a></p>
+<div class="howto"><strong>間違いを見つけたら、その部分をドラッグで選択してください。</strong>「この部分にコメント」が出ます。右クリックからも選べます。スマホは長押しで選択すると下にボタンが出ます。アカウントも氏名もメールも不要です。指摘は公開されず、作者にだけ届きます。</div>
+<article id="doc">
+<div id="s59-fig" class="blk" data-sec="59" data-label="節59 図"><figure style="margin:0"><img src="../figs/s59.svg" alt="事前の見当を尤度で更新し、書けなければ歩き回る" style="width:100%;height:auto"><figcaption>事前の見当を尤度で更新し、書けなければ歩き回る</figcaption></figure><button type="button" class="para-btn">コメント</button></div><ul><li>事後は尤度×事前に比例し、データが増えると事前は薄れる</li><li>信用区間は母数が区間にある事後確率の話</li><li>MCMCは複数連鎖の収束と実効標本サイズを見る</li><li>計算誤差は1/√Nで減り、モデルの誤りは減らない</li></ul><div class="math display" data-tex="p(\theta\mid x)\propto p(x\mid\theta)p(\theta)" data-display="1">p(\theta\mid x)\propto p(x\mid\theta)p(\theta)</div><p><strong>例</strong>　成功3・失敗7人分に6・4を足し事後平均45%</p><p><strong>落とし穴</strong>　時系列や組のあるデータに単純な復元抽出は使えない</p><p class="meta">用語: 事前分布・尤度・事後分布・共役・信用区間・HPD区間・事後予測・MCMC・MH法・ギブス法・実効標本サイズ・R-hat・階層ベイズ・縮小・乱数・疑似乱数・採択・棄却法・モンテカルロ法・ブートストラップ・ジャックナイフ</p><details><summary><strong>詳しい説明と確認問題</strong>（文字版）</summary><h2 id="s59" class="blk" data-sec="59" data-label="節59 見出し">59 見当をデータで更新し、計算機で数える</h2>
+<div id="s59-fd73f190" class="blk" data-sec="59" data-label="節59・段落1"><span class="pno">1</span><h3>事前の見当に実績を足す</h3><button type="button" class="para-btn" aria-label="節59・段落1にコメント">コメント</button></div>
+<div id="s59-e5f55eae" class="blk" data-sec="59" data-label="節59・段落2"><span class="pno">2</span><p>新しい講座の申込率を、調べる前は「申し込む3人、申し込まない7人分」の見当、つまり30%くらいと考えていた。実際に10人に案内したら6人が申し込んだ。データだけなら60%だが、見当に実績を足すと、申し込む9人分、申し込まない11人分になり、<span class="math" data-tex="9/20">9/20</span> で45%になる。実績に寄りつつ、最初の見当に少し引っ張られた。案内した人数が増えるほど、最初の3人と7人の重みは薄れていく。</p><button type="button" class="para-btn" aria-label="節59・段落2にコメント">コメント</button></div>
+<div id="s59-5120d551" class="blk" data-sec="59" data-label="節59・段落3"><span class="pno">3</span><p>調べる前の見当の分布が事前分布、データの言い分が尤度、更新後の見当が事後分布である。事後分布は、尤度と事前分布の積に比例する。未知の割合を <span class="math" data-tex="\theta">\theta</span>、データを <span class="math" data-tex="x">x</span> と書けば、左辺が事後分布、右辺が尤度と事前分布の積である。</p><button type="button" class="para-btn" aria-label="節59・段落3にコメント">コメント</button></div>
+<div id="s59-5edf7bcc" class="blk" data-sec="59" data-label="節59・段落4"><span class="pno">4</span><div class="math display" data-tex="p(\theta \mid x) \propto p(x \mid \theta) p(\theta)" data-display="1">p(\theta \mid x) \propto p(x \mid \theta) p(\theta)</div><button type="button" class="para-btn" aria-label="節59・段落4にコメント">コメント</button></div>
+<div id="s59-6fbed947" class="blk" data-sec="59" data-label="節59・段落5"><span class="pno">5</span><p>上の例は、事前分布がベータ分布で、成功と失敗の人数をそのまま足すと事後分布もベータ分布になる形だった。このように事前と事後が同じ族に収まる組み合わせを共役という。</p><button type="button" class="para-btn" aria-label="節59・段落5にコメント">コメント</button></div>
+<div id="s59-75e9e7de" class="blk" data-sec="59" data-label="節59・段落6"><span class="pno">6</span><h3>比例記号と、人数分がベータ分布になる理由</h3><button type="button" class="para-btn" aria-label="節59・段落6にコメント">コメント</button></div>
+<div id="s59-50c723a8" class="blk" data-sec="59" data-label="節59・段落7"><span class="pno">7</span><p><span class="math" data-tex="\propto">\propto</span> は「比例する」印で、形は同じだが面積を1にする定数倍が残っているという意味である。省かれた分母はデータだけで決まり <span class="math" data-tex="\theta">\theta</span> で変わらないので、形は尤度と事前分布の積で決まる。最後に面積を1へ直せば事後分布だ。</p><button type="button" class="para-btn" aria-label="節59・段落7にコメント">コメント</button></div>
+<div id="s59-7dca83b7" class="blk" data-sec="59" data-label="節59・段落8"><span class="pno">8</span><p>ベータ分布の形は、成功側 <span class="math" data-tex="a">a</span>、失敗側 <span class="math" data-tex="b">b</span> を使って次で書ける。</p><button type="button" class="para-btn" aria-label="節59・段落8にコメント">コメント</button></div>
+<div id="s59-09cf21fa" class="blk" data-sec="59" data-label="節59・段落9"><span class="pno">9</span><div class="math display" data-tex="p(\theta)\propto \theta^{a-1}(1-\theta)^{b-1}" data-display="1">p(\theta)\propto \theta^{a-1}(1-\theta)^{b-1}</div><button type="button" class="para-btn" aria-label="節59・段落9にコメント">コメント</button></div>
+<div id="s59-f7979807" class="blk" data-sec="59" data-label="節59・段落10"><span class="pno">10</span><p>成功3人分、失敗7人分の見当は <span class="math" data-tex="\theta^2(1-\theta)^6">\theta^2(1-\theta)^6</span> である。成功6人、失敗4人のデータでは、成功1人が <span class="math" data-tex="\theta">\theta</span> を、失敗1人が <span class="math" data-tex="1-\theta">1-\theta</span> を掛けるので尤度は <span class="math" data-tex="\theta^6(1-\theta)^4">\theta^6(1-\theta)^4</span> になる。積は指数が足されて <span class="math" data-tex="\theta^8(1-\theta)^{10}">\theta^8(1-\theta)^{10}</span>、つまり成功9人分、失敗11人分のベータ分布だ。指数と人数分は定義により1ずれるが、更新は人数分へ実績を足すだけでよい。人数分が多いほど山は鋭くなる。</p><button type="button" class="para-btn" aria-label="節59・段落10にコメント">コメント</button></div>
+<div id="s59-987783a2" class="blk" data-sec="59" data-label="節59・段落11"><span class="pno">11</span><h3>区間の読み方と、次の観測</h3><button type="button" class="para-btn" aria-label="節59・段落11にコメント">コメント</button></div>
+<div id="s59-04e9113b" class="blk" data-sec="59" data-label="節59・段落12"><span class="pno">12</span><p>事後分布が手に入れば、「<span class="math" data-tex="\theta">\theta</span> がこの区間にある確率が95%」と直接言える。これが信用区間で、頻度論の信頼区間、つまり同じ手順を繰り返したときに区間が真の値を含む割合の話とは、読み方が違う。</p><button type="button" class="para-btn" aria-label="節59・段落12にコメント">コメント</button></div>
+<div id="s59-54c2334c" class="blk" data-sec="59" data-label="節59・段落13"><span class="pno">13</span><p>次に来る1人の結果を予測する事後予測では、揺れが2段ある。<span class="math" data-tex="\theta">\theta</span> 自体がまだはっきりしない揺れと、<span class="math" data-tex="\theta">\theta</span> が決まっても個人の結果は偶然で動く揺れである。ただし、申込率 <span class="math" data-tex="\theta">\theta</span> の区間と、「申し込むか申し込まないか」という次の1人の結果は、同じ尺度の量ではないので幅をそのまま比べない。同じ尺度で比べられる連続量の新しい観測では、母数の不確かさに観測自体の偶然が加わるため、予測の分散は母数だけの分散より大きくなる。二値では、次の人が申し込む確率として答える。</p><button type="button" class="para-btn" aria-label="節59・段落13にコメント">コメント</button></div>
+<div id="s59-0c35487c" class="blk" data-sec="59" data-label="節59・段落14"><span class="pno">14</span><h3>式で書けない分布を歩き回る</h3><button type="button" class="para-btn" aria-label="節59・段落14にコメント">コメント</button></div>
+<div id="s59-ead64a90" class="blk" data-sec="59" data-label="節59・段落15"><span class="pno">15</span><p>複雑なモデルでは事後分布を式で書けない。そこで、分布の濃い所には長く滞在し、薄い所にはたまにしか行かないような乱数の連鎖を作り、滞在の記録を標本とみなす。これがMCMCである。MH法は次の候補を出して、確率の比に応じて採択か棄却かを決める。ギブス法は、変数を1つずつ、残りを固定した条件付き分布から順に更新する。</p><button type="button" class="para-btn" aria-label="節59・段落15にコメント">コメント</button></div>
+<div id="s59-f82dc02c" class="blk" data-sec="59" data-label="節59・段落16"><span class="pno">16</span><p>連鎖は作ればよいわけではない。十分に長く歩いて落ち着いたか、別々の出発点から始めた複数の連鎖が同じ結論に集まるかを確認する。隣り合う記録は似ているので、独立な標本に換算すると何個分かを表す実効標本サイズも見る。</p><button type="button" class="para-btn" aria-label="節59・段落16にコメント">コメント</button></div>
+<div id="s59-3e26ae42" class="blk" data-sec="59" data-label="節59・段落17"><span class="pno">17</span><h3>組同士で情報を借り合う</h3><button type="button" class="para-btn" aria-label="節59・段落17にコメント">コメント</button></div>
+<div id="s59-3929d3f4" class="blk" data-sec="59" data-label="節59・段落18"><span class="pno">18</span><p>店舗ごとの申込率を推定するとき、客が5人しかいない店舗の割合は当てにならない。かといって全店舗を同じとみなすのも粗い。階層ベイズは、店舗ごとの率が全体の分布から来ると考え、データの少ない店舗は全体の平均へ引き寄せ、データの多い店舗は自分の実績をほぼそのまま使う。この引き寄せを縮小といい、組同士が情報を借り合う形になる。</p><button type="button" class="para-btn" aria-label="節59・段落18にコメント">コメント</button></div>
+<div id="s59-f191a11a" class="blk" data-sec="59" data-label="節59・段落19"><span class="pno">19</span><h3>何度も試して近似する</h3><button type="button" class="para-btn" aria-label="節59・段落19にコメント">コメント</button></div>
+<div id="s59-b246df66" class="blk" data-sec="59" data-label="節59・段落20"><span class="pno">20</span><p>計算機で試行を繰り返して答えを近似するとき、誤差は試行回数を <span class="math" data-tex="N">N</span> として <span class="math" data-tex="1/\sqrt{N}">1/\sqrt{N}</span> の速さでしか減らない。誤差を半分にするには回数が4倍要る。しかも回数を増やして減るのは計算上の誤差だけで、モデル自体が現実とずれている誤りは減らない。</p><button type="button" class="para-btn" aria-label="節59・段落20にコメント">コメント</button></div>
+<div id="s59-841b51c7" class="blk" data-sec="59" data-label="節59・段落21"><span class="pno">21</span><p>手元のデータしかないとき、その中から戻しながら引く復元抽出を繰り返して、推定値のばらつきを測るのがブートストラップである。1個ずつ除いて計算し直すのがジャックナイフだ。ただし時系列のように並びに意味があるデータや、学校の中の生徒のように組のあるデータでは、ばらばらに引き直すと構造が壊れるので、単純な復元抽出は使えない。</p><button type="button" class="para-btn" aria-label="節59・段落21にコメント">コメント</button></div>
+<div id="s59-f02fe56f" class="blk" data-sec="59" data-label="節59・段落22"><span class="pno">22</span><h3>候補を出して、くじで残す</h3><button type="button" class="para-btn" aria-label="節59・段落22にコメント">コメント</button></div>
+<div id="s59-25072b1c" class="blk" data-sec="59" data-label="節59・段落23"><span class="pno">23</span><p>採択・棄却法は、作りやすい分布から候補を出し、目標の分布の高さに応じた確率で残す方法です。山の高い場所の候補ほど残りやすく、残ったものだけ集めると目標の分布の標本になります。包む分布が目標を覆うことが条件です。</p><button type="button" class="para-btn" aria-label="節59・段落23にコメント">コメント</button></div>
+<div id="s59-05b64763" class="blk" data-sec="59" data-label="節59・段落24"><span class="pno">24</span><h3>偶然を何度も演じて数える</h3><button type="button" class="para-btn" aria-label="節59・段落24にコメント">コメント</button></div>
+<div id="s59-feb2a737" class="blk" data-sec="59" data-label="節59・段落25"><span class="pno">25</span><p>モンテカルロ法は、乱数で試行を繰り返し、割合や平均から答えを近似する方法です。正方形に点を1,000個打ち、内側の円に785個入れば、円周率の近似は <span class="math" data-tex="4 \times 785/1000=3.14">4 \times 785/1000=3.14</span> です。</p><button type="button" class="para-btn" aria-label="節59・段落25にコメント">コメント</button></div>
+<div id="s59-bc684753" class="blk" data-sec="59" data-label="節59・段落26"><span class="pno">26</span><h3>偶然らしく作る数</h3><button type="button" class="para-btn" aria-label="節59・段落26にコメント">コメント</button></div>
+<div id="s59-29cde26a" class="blk" data-sec="59" data-label="節59・段落27"><span class="pno">27</span><p>乱数は、予測できない偶然のように振る舞う数の並びです。計算機のものは決まった手順で作る疑似乱数で、出発点のシードを同じにすれば同じ並びを再現できます。だから試行のやり直しと検算ができます。</p><button type="button" class="para-btn" aria-label="節59・段落27にコメント">コメント</button></div>
+<div id="s59-c9f6e717" class="blk" data-sec="59" data-label="節59・段落28"><span class="pno">28</span><h3>事後の点推定、信用区間、共役の例</h3><button type="button" class="para-btn" aria-label="節59・段落28にコメント">コメント</button></div>
+<div id="s59-f6404cd5" class="blk" data-sec="59" data-label="節59・段落29"><span class="pno">29</span><p>事後分布を1つの数にまとめるとき、事後平均は平均、事後中央値は下から50%の値、最頻値（MAP）は山が一番高い値です。成功12人分、失敗8人分のベータ分布なら、事後平均は <span class="math" data-tex="12/20=0.6">12/20=0.6</span>、最頻値は <span class="math" data-tex="(12-1)/(20-2)=11/18\approx0.611">(12-1)/(20-2)=11/18\approx0.611</span> です。「見当」だけでは、どちらか決まりません。</p><button type="button" class="para-btn" aria-label="節59・段落29にコメント">コメント</button></div>
+<div id="s59-5aa59e12" class="blk" data-sec="59" data-label="節59・段落30"><span class="pno">30</span><p>95%信用区間の作り方にも種類があります。等裾信用区間は下に2.5%、上に2.5%を残します。HPD区間は、確率95%を含む区間の中で、分布の濃い所を集めて幅を小さくしたものです。山が1つで偏った分布では、両者はずれます。</p><button type="button" class="para-btn" aria-label="節59・段落30にコメント">コメント</button></div>
+<div id="s59-c1bc126c" class="blk" data-sec="59" data-label="節59・段落31"><span class="pno">31</span><p>共役の例を2つ押さえます。ポアソン分布の平均に、形 <span class="math" data-tex="\alpha">\alpha</span>、率 <span class="math" data-tex="\beta">\beta</span> のガンマ分布を事前分布として置き、<span class="math" data-tex="n">n</span> 個の合計が <span class="math" data-tex="S">S</span> なら、事後分布は形 <span class="math" data-tex="\alpha+S">\alpha+S</span>、率 <span class="math" data-tex="\beta+n">\beta+n</span> のガンマ分布です。正規分布の平均では、分散の逆数である精度が足されます。事前の精度とデータの精度を足し、平均は精度で重み付けします。</p><button type="button" class="para-btn" aria-label="節59・段落31にコメント">コメント</button></div>
+<div id="s59-3b05a638" class="blk" data-sec="59" data-label="節59・段落32"><span class="pno">32</span><p>二値の事後予測では、次の人が成功する確率は事後平均に等しくなります。上のベータ分布なら0.6です。<span class="math" data-tex="\theta">\theta</span> 自体の分散は約0.0114ですが、次の結果を成功1、失敗0とすれば、その分散は <span class="math" data-tex="0.6\times0.4=0.24">0.6\times0.4=0.24</span> です。比べる量を分けて書きます。</p><button type="button" class="para-btn" aria-label="節59・段落32にコメント">コメント</button></div>
+<div id="s59-407031a9" class="blk" data-sec="59" data-label="節59・段落33"><span class="pno">33</span><h3>MH法の採択確率と、計算の確認</h3><button type="button" class="para-btn" aria-label="節59・段落33にコメント">コメント</button></div>
+<div id="s59-28a417d0" class="blk" data-sec="59" data-label="節59・段落34"><span class="pno">34</span><p>MH法で、今の値を <span class="math" data-tex="x">x</span>、候補を <span class="math" data-tex="y">y</span>、目標の事後分布に比例する高さを <span class="math" data-tex="p">p</span>、候補の出し方を提案分布 <span class="math" data-tex="q">q</span> とします。候補を受け入れる採択確率は</p><button type="button" class="para-btn" aria-label="節59・段落34にコメント">コメント</button></div>
+<div id="s59-3a65cc77" class="blk" data-sec="59" data-label="節59・段落35"><span class="pno">35</span><div class="math display" data-tex="\min\left(1,\frac{p(y)q(x\mid y)}{p(x)q(y\mid x)}\right)" data-display="1">\min\left(1,\frac{p(y)q(x\mid y)}{p(x)q(y\mid x)}\right)</div><button type="button" class="para-btn" aria-label="節59・段落35にコメント">コメント</button></div>
+<div id="s59-1c640154" class="blk" data-sec="59" data-label="節59・段落36"><span class="pno">36</span><p>です。提案が左右対称なら <span class="math" data-tex="q">q</span> の比は1です。目標の高さの比が0.6なら、低い候補でも確率0.6で受け入れます。いつも高い方へだけ進むのではありません。</p><button type="button" class="para-btn" aria-label="節59・段落36にコメント">コメント</button></div>
+<div id="s59-ba3a1180" class="blk" data-sec="59" data-label="節59・段落37"><span class="pno">37</span><p>ギブス法は、残りを固定した条件つき分布から1つずつ更新します。複数の連鎖が同じ結論に集まったかを見る数の一つがR-hatで、1に近いほど連鎖同士の違いが小さいと読みます。実効標本サイズが小さいときは、記録の個数が多くても独立な情報は少ないという意味です。</p><button type="button" class="para-btn" aria-label="節59・段落37にコメント">コメント</button></div>
+<div id="s59-94b38f7b" class="blk" data-sec="59" data-label="節59・段落38"><span class="pno">38</span><p>ブートストラップの百分位区間では、復元抽出のたびに推定値を計算して並べます。1000個なら、下から2.5%と97.5%の位置の値を95%区間の端にします。ジャックナイフは1個ずつ除く決まった計算で、偏りや標準誤差の近似に使います。時系列や組のあるデータでは、どちらも構造に合わせた直し方が要ります。</p><button type="button" class="para-btn" aria-label="節59・段落38にコメント">コメント</button></div>
+<div id="s59-636b29ee" class="blk" data-sec="59" data-label="節59・段落39"><span class="pno">39</span><p>採択・棄却法では、作りやすい密度 <span class="math" data-tex="g">g</span> を定数 <span class="math" data-tex="M">M</span> 倍すると、目標の密度 <span class="math" data-tex="f">f</span> をどこでも覆うことが条件です。候補 <span class="math" data-tex="x">x</span> は確率 <span class="math" data-tex="f(x)/\{Mg(x)\}">f(x)/\{Mg(x)\}</span> で残します。包む分布が目標より低い場所があると、この方法にはなりません。</p><button type="button" class="para-btn" aria-label="節59・段落39にコメント">コメント</button></div>
+<div id="s59-26d3bb2d" class="blk" data-sec="59" data-label="節59・段落40"><span class="pno">40</span><p>正規分布の平均の共役も、精度の足し算で1回通します。事前分布が平均10、分散4（精度0.25）、観測の分散が9と分かっていて、9個の標本平均が13だとします。データの精度は <span class="math" data-tex="9/9=1">9/9=1</span> なので、事後の分散は <span class="math" data-tex="1/(0.25+1)=0.8">1/(0.25+1)=0.8</span>、事後の平均は精度で重み付けして <span class="math" data-tex="(0.25\times10+1\times13)/(0.25+1)=12.4">(0.25\times10+1\times13)/(0.25+1)=12.4</span> です。個数が増えるほどデータの精度が増え、事後は標本平均へ寄ります。MCMCやブートストラップの多数反復を手で完走するのではなく、共役の更新と、採択確率や区間の作り方の判断までを練習します。</p><button type="button" class="para-btn" aria-label="節59・段落40にコメント">コメント</button></div>
+<div id="s59-87dfbf84" class="blk" data-sec="59" data-label="節59・段落41"><span class="pno">41</span><h3>確認問題</h3><button type="button" class="para-btn" aria-label="節59・段落41にコメント">コメント</button></div>
+<div id="s59-8fdb0cbe" class="blk" data-sec="59" data-label="節59・段落42"><span class="pno">42</span><p><strong>問題</strong>　（1）申込率の事前の見当を「申し込む5人分、申し込まない5人分」とし、12人に案内して9人が申し込んだ。事後平均、最頻値（MAP）、次の1人が申し込む確率を求めよ。（2）MH法で、目標の高さの比 <span class="math" data-tex="p(y)/p(x)">p(y)/p(x)</span> が1.4、提案分布の比 <span class="math" data-tex="q(x\mid y)/q(y\mid x)">q(x\mid y)/q(y\mid x)</span> が0.5だった。採択確率を求めよ。</p><button type="button" class="para-btn" aria-label="節59・段落42にコメント">コメント</button></div>
+<div id="s59-65a39573" class="blk" data-sec="59" data-label="節59・段落43"><span class="pno">43</span><p><strong>答えと理由</strong>　（1）事後平均は約0.636、最頻値0.65、次の1人が申し込む確率は約0.636である。最初の一手は、事前の人数分に実績を足すことである。成功14人分、失敗8人分になるので、事後平均は <span class="math" data-tex="14/22\approx0.636">14/22\approx0.636</span>、最頻値は <span class="math" data-tex="(14-1)/(22-2)=13/20=0.65">(14-1)/(22-2)=13/20=0.65</span> である。二値の事後予測の成功確率は事後平均に等しい。（2）0.7である。<span class="math" data-tex="\min(1,1.4\times0.5)=0.7">\min(1,1.4\times0.5)=0.7</span> である。</p><button type="button" class="para-btn" aria-label="節59・段落43にコメント">コメント</button></div></details>
+</article>
+<p class="meta"><a href="../s58/">前の節</a>　<a href="../s60/">次の節</a></p>
+<p class="meta">このページはnote本文のレビュー用複製です。修正はnoteとこちらへ反映します。</p>
+</main>
+</div>
+<button id="selbtn" class="pill" type="button">この部分にコメント</button>
+<div id="ctx" role="menu"><button id="ctx-comment" type="button">この部分にコメント</button><button id="ctx-copy" type="button">コピー</button></div>
+<aside id="panel" aria-label="コメント"></aside>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+(function(){'use strict';
+var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSd_hIBHaibkUGzNusEB7nSvlL5KyfgrsCLbS2_IiiWcCk0J3Q/formResponse';
+var ENTRY={type:'entry.191184380',name:'entry.298176938',email:'entry.88747827',message:'entry.1265614861'};
+var doc=document.getElementById('doc'),selbtn=document.getElementById('selbtn'),ctx=document.getElementById('ctx'),panel=document.getElementById('panel');
+var current=null,openedAt=0;
+/* KaTeX: render lazily, keep original TeX in data-tex */
+function render(el){if(el.dataset.done||typeof katex==='undefined')return;el.dataset.done=1;
+try{katex.render(el.dataset.tex,el,{displayMode:!!el.dataset.display,throwOnError:false});}catch(e){}}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.math').forEach(render);io.unobserve(e.target);}});},{rootMargin:'600px'});
+doc.querySelectorAll('.blk').forEach(function(b){io.observe(b);});}
+else doc.querySelectorAll('.math').forEach(render);
+if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll('.math').forEach(render);}
+/* TOC highlight + mobile */
+var toc=document.getElementById('toc');
+document.getElementById('tocbtn').addEventListener('click',function(){toc.classList.toggle('open');});
+toc.addEventListener('click',function(e){if(e.target.tagName==='A')toc.classList.remove('open');});
+if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){toc.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-10% 0px -80% 0px'});
+doc.querySelectorAll('h2.blk').forEach(function(h){io2.observe(h);});}
+
+function blkOf(node){var el=node&&node.nodeType===1?node:node&&node.parentElement;return el?el.closest('.blk'):null;}
+function texOf(blk){return Array.prototype.map.call(blk.querySelectorAll('.math'),function(m){return m.dataset.tex;}).join(' / ');}
+function capture(){
+var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
+var text=s.toString().trim();if(!text)return null;
+var r=s.getRangeAt(0);if(!doc.contains(r.commonAncestorContainer))return null;
+var blk=blkOf(r.startContainer)||blkOf(r.commonAncestorContainer);if(!blk)return null;
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+var at=whole.indexOf(text.slice(0,40));
+return {id:blk.id,label:blk.dataset.label,quote:text.slice(0,600),
+context:at>=0?whole.slice(Math.max(0,at-80),at+text.length+80):whole.slice(0,400),
+tex:texOf(blk).slice(0,600),rect:r.getBoundingClientRect()};
+}
+function hideSel(){selbtn.style.display='none';}
+function showSel(){
+var c=capture();if(!c){hideSel();return;}current=c;
+selbtn.style.display='block';
+if(window.innerWidth<=820){ /* keep clear of the OS long-press menu */
+selbtn.style.left='50%';selbtn.style.transform='translateX(-50%)';selbtn.style.top='auto';selbtn.style.bottom='18px';
+}else{
+selbtn.style.transform='';selbtn.style.bottom='auto';
+selbtn.style.left=Math.min(Math.max(8,c.rect.left),window.innerWidth-190)+'px';
+selbtn.style.top=Math.max(56,c.rect.top-46)+'px';
+}
+}
+document.addEventListener('mouseup',function(e){if(e.button===0)setTimeout(showSel,10);});
+document.addEventListener('touchend',function(){setTimeout(showSel,250);});
+document.addEventListener('selectionchange',function(){var s=window.getSelection();if(!s||s.isCollapsed){hideSel();}});
+doc.addEventListener('contextmenu',function(e){
+var c=capture();if(!c)return; /* no selection: keep the browser menu */
+e.preventDefault();current=c;hideSel();
+ctx.style.display='block';
+ctx.style.left=Math.min(e.clientX,window.innerWidth-205)+'px';
+ctx.style.top=Math.min(e.clientY,window.innerHeight-110)+'px';
+});
+document.addEventListener('click',function(e){if(!ctx.contains(e.target))ctx.style.display='none';});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){ctx.style.display='none';panel.style.display='none';}});
+document.getElementById('ctx-copy').addEventListener('click',function(){
+if(current&&navigator.clipboard)navigator.clipboard.writeText(current.quote);ctx.style.display='none';});
+document.getElementById('ctx-comment').addEventListener('click',function(){ctx.style.display='none';openPanel(current);});
+selbtn.addEventListener('mousedown',function(e){e.preventDefault();});
+selbtn.addEventListener('click',function(){hideSel();openPanel(current);});
+doc.addEventListener('click',function(e){
+var b=e.target.closest('.para-btn');if(!b)return;var blk=b.closest('.blk');
+var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
+openPanel({id:blk.id,label:blk.dataset.label,quote:whole.slice(0,600),context:whole.slice(0,400),tex:texOf(blk).slice(0,600)});
+});
+function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function openPanel(c){
+if(!c)return;current=c;openedAt=Date.now();
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>この部分にコメント</h2>'
++'<div class="quote">'+esc(c.quote)+'</div><p class="where">'+esc(c.label)+' ・ '+esc(c.id)+'</p>'
++'<form id="cform"><label for="cbody">どこがどう間違っているか／正しいと思う内容（必須）</label>'
++'<textarea id="cbody" rows="6" required maxlength="3000"></textarea>'
++'<label for="cname">名前（任意）</label><input id="cname" type="text" autocomplete="off">'
++'<label for="cmail">返信先メール（任意）</label><input id="cmail" type="email" autocomplete="off">'
++'<div style="display:none" aria-hidden="true"><input id="chp" type="text" tabindex="-1" autocomplete="off"></div>'
++'<p id="cerr" style="color:#b00020"></p><button class="pill" id="csend" type="submit">送信する</button>'
++'<p class="where">指摘は公開されません。作者のフォームにだけ届きます。</p></form>';
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+document.getElementById('cbody').focus();
+document.getElementById('cform').addEventListener('submit',submitComment);
+}
+function submitComment(e){
+e.preventDefault();var c=current,body=document.getElementById('cbody').value.trim();
+var err=document.getElementById('cerr');
+if(!body){err.textContent='内容を入力してください。';return;}
+if(document.getElementById('chp').value||Date.now()-openedAt<1500){done(c,body);return;}
+var name=document.getElementById('cname').value.trim(),mail=document.getElementById('cmail').value.trim();
+var msg='\n場所: '+c.label+' ('+c.id+')\nURL: '+location.origin+location.pathname+'#'+c.id
++'\n\n選択部分:\n'+c.quote+'\n\n前後文脈:\n'+c.context+(c.tex?'\n\n段落内の数式(TeX):\n'+c.tex:'')+'\n\n指摘:\n'+body;
+var p=new URLSearchParams();
+p.append(ENTRY.type,'その他');p.append(ENTRY.name,name||'匿名（レビュー版）');
+p.append(ENTRY.email,mail||'anonymous@example.com');p.append(ENTRY.message,msg);
+p.append('fvv','1');p.append('pageHistory','0');p.append('fbzx','1390385662613740558');
+var btn=document.getElementById('csend');btn.disabled=true;btn.textContent='送信中…';
+fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
+.then(function(){done(c,body);})
+.catch(function(){btn.disabled=false;btn.textContent='送信する';err.textContent='送信できませんでした。時間をおいてもう一度お試しください。';});
+}
+function done(c,body){
+try{var k='jun1-my-comments',a=JSON.parse(localStorage.getItem(k)||'[]');
+a.unshift({id:c.id,label:c.label,quote:c.quote.slice(0,160),body:body,at:new Date().toISOString(),status:'送信済み・未解決'});
+localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>送信しました</h2><p>ありがとうございます。確認して、成立した指摘は本文を直します。</p><p class="where">'+esc(c.label)+'</p>';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+}
+document.getElementById('minebtn').addEventListener('click',function(){
+var a=[];try{a=JSON.parse(localStorage.getItem('jun1-my-comments')||'[]');}catch(e){}
+panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>自分のコメント</h2>'
++'<p class="where">この端末から送った分だけを表示します。他の人の指摘と解決状況は公開していません。</p>'
++(a.length?a.map(function(x){return '<div class="mine"><span class="st">'+esc(x.status)+'</span> <a href="#'+esc(x.id)+'">'+esc(x.label)+'</a><div class="quote">'+esc(x.quote)+'</div><p>'+esc(x.body)+'</p></div>';}).join(''):'<p>まだありません。</p>');
+panel.style.display='block';
+panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
+});
+})();
+</script>
+</body>
+</html>
