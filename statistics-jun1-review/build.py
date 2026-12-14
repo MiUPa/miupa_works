@@ -2,13 +2,13 @@
 """Build the inline-review page from the statistics jun1 note markdown.
 
 Paragraph anchors are content hashes (s<section>-<hash8>) so edits to other
-paragraphs do not break them. Comments go to the existing miupa.jp Google
-Form; name/email are optional in the UI (anonymous placeholders are sent
-when blank, because the form marks them required).
+paragraphs do not break them. template.html still contains the legacy form
+markup, so this script always runs shared-comments/transform_pages.py in
+Firebase mode after rendering; regeneration must not restore that old UI.
 Canonical points to the note article: this page is the review tool, not a
 second search target, so it is not added to sitemap.xml.
 """
-import hashlib, html, re, pathlib, json, shutil
+import hashlib, html, re, pathlib, json, shutil, subprocess, sys
 
 SRC = pathlib.Path.home() / "workspace/learning/statistics-jun1-private-note.md"
 OUT = pathlib.Path(__file__).parent / "index.html"
@@ -134,4 +134,6 @@ for n,t in toc:
      f"統計検定準1級 勉強用まとめ {n}/60",
      f'レビュー版 ・ 最終更新 {DATE} ・ <a href="../">目次</a> ・ 本文の正本は <a href="{NOTE}" target="_blank" rel="noopener">note</a>',
      NOTE, visual+"\n".join(pages[n])+"</details>", f'<p class="meta">{prev}{nxt}</p>', "../")
+subprocess.run([sys.executable, str(base/"shared-comments"/"transform_pages.py"),
+                "--dest", str(base), "--mode", "firebase", "--allow-in-place"], check=True)
 print(f"sections={len(toc)} paragraphs={npara}")

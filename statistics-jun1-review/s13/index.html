@@ -72,8 +72,9 @@ main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../shared-comments/comments.css">
 </head>
-<body>
+<body data-page-id="s13" data-section="13" data-comments-mode="firebase">
 <header class="top">
 <button id="tocbtn" class="ghost" type="button">目次</button>
 <a href="/">MiUPa</a><span>統計検定準1級 勉強用まとめ</span><span class="sp"></span>
@@ -84,7 +85,7 @@ main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
 <main>
 <h1>統計検定準1級 勉強用まとめ 13/60</h1>
 <p class="meta">レビュー版 ・ 最終更新 2026-12-14 ・ <a href="../">目次</a> ・ 本文の正本は <a href="https://note.com/miupa_/n/n4b4ed2fd7a69" target="_blank" rel="noopener">note</a></p>
-<div class="howto"><strong>間違いを見つけたら、その部分をドラッグで選択してください。</strong>「この部分にコメント」が出ます。右クリックからも選べます。スマホは長押しで選択すると下にボタンが出ます。アカウントも氏名もメールも不要です。指摘は公開されず、作者にだけ届きます。</div>
+<div class="howto"><strong>気になる部分を選択してください。</strong>選択範囲の上に出る「コメント」から、その場所に公開コメントを残せます。黄色い部分を押すとスレッドが開きます。図にもコメントできます。</div>
 <article id="doc">
 <div id="s13-fig" class="blk" data-sec="13" data-label="節13 図"><figure style="margin:0"><img src="../figs/s13.svg" alt="くじの棒と、つり合いの位置にある期待値0.7。" style="width:100%;height:auto"><figcaption>くじの棒と、つり合いの位置にある期待値0.7。</figcaption></figure><button type="button" class="para-btn">コメント</button></div><ul><li>期待値は値に確率の重みを付けた平均</li><li>繰り返すと平均はふつうこの数の近くへ落ち着く</li><li>作り替えた量も、同じ確率の重みを付ける</li><li>和が定まった数に近づく場合に期待値が定まる</li></ul><div class="math display" data-tex="E[X]=\sum_x x\,p(x),\quad E[g(X)]=\sum_x g(x)p(x)" data-display="1">E[X]=\sum_x x\,p(x),\quad E[g(X)]=\sum_x g(x)p(x)</div><p><strong>例</strong>　くじは0×0.5+1×0.3+2×0.2=0.7。E[X²]=1.1で0.49とは別物。</p><p><strong>落とし穴</strong>　E[X²]を期待値の二乗にしない。値の方を二乗してから重み付け。</p><p class="meta">用語: 期待値</p><details><summary><strong>詳しい説明と確認問題</strong>（文字版）</summary><h2 id="s13" class="blk" data-sec="13" data-label="節13 見出し">13 長い目で見た平均</h2>
 <div id="s13-4f5e7ee3" class="blk" data-sec="13" data-label="節13・段落1"><span class="pno">1</span><p>上のくじ10本の合計は7点だから、1本当たりは0.7点である。確率を使って書けば、0に0.5、1に0.3、2に0.2を掛けて足したものになる。値に確率の重みを付けたこの数を期待値といい、<span class="math" data-tex="E[X]">E[X]</span> または <span class="math" data-tex="E(X)">E(X)</span> と書く。期待値が定まる場合に同じ試行を何度も繰り返すと、平均はふつうこの数の近くへ落ち着く。</p><button type="button" class="para-btn" aria-label="節13・段落1にコメント">コメント</button></div>
@@ -102,127 +103,7 @@ main{padding:1.2rem 1rem 6rem}.blk{padding-left:1.7rem}.pno{width:1.3rem}
 <p class="meta">このページはnote本文のレビュー用複製です。修正はnoteとこちらへ反映します。</p>
 </main>
 </div>
-<button id="selbtn" class="pill" type="button">この部分にコメント</button>
-<div id="ctx" role="menu"><button id="ctx-comment" type="button">この部分にコメント</button><button id="ctx-copy" type="button">コピー</button></div>
-<aside id="panel" aria-label="コメント"></aside>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script>
-(function(){'use strict';
-var ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSd_hIBHaibkUGzNusEB7nSvlL5KyfgrsCLbS2_IiiWcCk0J3Q/formResponse';
-var ENTRY={type:'entry.191184380',name:'entry.298176938',email:'entry.88747827',message:'entry.1265614861'};
-var doc=document.getElementById('doc'),selbtn=document.getElementById('selbtn'),ctx=document.getElementById('ctx'),panel=document.getElementById('panel');
-var current=null,openedAt=0;
-/* KaTeX: render lazily, keep original TeX in data-tex */
-function render(el){if(el.dataset.done||typeof katex==='undefined')return;el.dataset.done=1;
-try{katex.render(el.dataset.tex,el,{displayMode:!!el.dataset.display,throwOnError:false});}catch(e){}}
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('.math').forEach(render);io.unobserve(e.target);}});},{rootMargin:'600px'});
-doc.querySelectorAll('.blk').forEach(function(b){io.observe(b);});}
-else doc.querySelectorAll('.math').forEach(render);
-if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t)t.querySelectorAll('.math').forEach(render);}
-/* TOC highlight + mobile */
-var toc=document.getElementById('toc');
-document.getElementById('tocbtn').addEventListener('click',function(){toc.classList.toggle('open');});
-toc.addEventListener('click',function(e){if(e.target.tagName==='A')toc.classList.remove('open');});
-if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){toc.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-10% 0px -80% 0px'});
-doc.querySelectorAll('h2.blk').forEach(function(h){io2.observe(h);});}
-
-function blkOf(node){var el=node&&node.nodeType===1?node:node&&node.parentElement;return el?el.closest('.blk'):null;}
-function texOf(blk){return Array.prototype.map.call(blk.querySelectorAll('.math'),function(m){return m.dataset.tex;}).join(' / ');}
-function capture(){
-var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
-var text=s.toString().trim();if(!text)return null;
-var r=s.getRangeAt(0);if(!doc.contains(r.commonAncestorContainer))return null;
-var blk=blkOf(r.startContainer)||blkOf(r.commonAncestorContainer);if(!blk)return null;
-var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
-var at=whole.indexOf(text.slice(0,40));
-return {id:blk.id,label:blk.dataset.label,quote:text.slice(0,600),
-context:at>=0?whole.slice(Math.max(0,at-80),at+text.length+80):whole.slice(0,400),
-tex:texOf(blk).slice(0,600),rect:r.getBoundingClientRect()};
-}
-function hideSel(){selbtn.style.display='none';}
-function showSel(){
-var c=capture();if(!c){hideSel();return;}current=c;
-selbtn.style.display='block';
-if(window.innerWidth<=820){ /* keep clear of the OS long-press menu */
-selbtn.style.left='50%';selbtn.style.transform='translateX(-50%)';selbtn.style.top='auto';selbtn.style.bottom='18px';
-}else{
-selbtn.style.transform='';selbtn.style.bottom='auto';
-selbtn.style.left=Math.min(Math.max(8,c.rect.left),window.innerWidth-190)+'px';
-selbtn.style.top=Math.max(56,c.rect.top-46)+'px';
-}
-}
-document.addEventListener('mouseup',function(e){if(e.button===0)setTimeout(showSel,10);});
-document.addEventListener('touchend',function(){setTimeout(showSel,250);});
-document.addEventListener('selectionchange',function(){var s=window.getSelection();if(!s||s.isCollapsed){hideSel();}});
-doc.addEventListener('contextmenu',function(e){
-var c=capture();if(!c)return; /* no selection: keep the browser menu */
-e.preventDefault();current=c;hideSel();
-ctx.style.display='block';
-ctx.style.left=Math.min(e.clientX,window.innerWidth-205)+'px';
-ctx.style.top=Math.min(e.clientY,window.innerHeight-110)+'px';
-});
-document.addEventListener('click',function(e){if(!ctx.contains(e.target))ctx.style.display='none';});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){ctx.style.display='none';panel.style.display='none';}});
-document.getElementById('ctx-copy').addEventListener('click',function(){
-if(current&&navigator.clipboard)navigator.clipboard.writeText(current.quote);ctx.style.display='none';});
-document.getElementById('ctx-comment').addEventListener('click',function(){ctx.style.display='none';openPanel(current);});
-selbtn.addEventListener('mousedown',function(e){e.preventDefault();});
-selbtn.addEventListener('click',function(){hideSel();openPanel(current);});
-doc.addEventListener('click',function(e){
-var b=e.target.closest('.para-btn');if(!b)return;var blk=b.closest('.blk');
-var whole=blk.innerText.replace(/コメント\s*$/,'').trim();
-openPanel({id:blk.id,label:blk.dataset.label,quote:whole.slice(0,600),context:whole.slice(0,400),tex:texOf(blk).slice(0,600)});
-});
-function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
-function openPanel(c){
-if(!c)return;current=c;openedAt=Date.now();
-panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>この部分にコメント</h2>'
-+'<div class="quote">'+esc(c.quote)+'</div><p class="where">'+esc(c.label)+' ・ '+esc(c.id)+'</p>'
-+'<form id="cform"><label for="cbody">どこがどう間違っているか／正しいと思う内容（必須）</label>'
-+'<textarea id="cbody" rows="6" required maxlength="3000"></textarea>'
-+'<label for="cname">名前（任意）</label><input id="cname" type="text" autocomplete="off">'
-+'<label for="cmail">返信先メール（任意）</label><input id="cmail" type="email" autocomplete="off">'
-+'<div style="display:none" aria-hidden="true"><input id="chp" type="text" tabindex="-1" autocomplete="off"></div>'
-+'<p id="cerr" style="color:#b00020"></p><button class="pill" id="csend" type="submit">送信する</button>'
-+'<p class="where">指摘は公開されません。作者のフォームにだけ届きます。</p></form>';
-panel.style.display='block';
-panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
-document.getElementById('cbody').focus();
-document.getElementById('cform').addEventListener('submit',submitComment);
-}
-function submitComment(e){
-e.preventDefault();var c=current,body=document.getElementById('cbody').value.trim();
-var err=document.getElementById('cerr');
-if(!body){err.textContent='内容を入力してください。';return;}
-if(document.getElementById('chp').value||Date.now()-openedAt<1500){done(c,body);return;}
-var name=document.getElementById('cname').value.trim(),mail=document.getElementById('cmail').value.trim();
-var msg='\n場所: '+c.label+' ('+c.id+')\nURL: '+location.origin+location.pathname+'#'+c.id
-+'\n\n選択部分:\n'+c.quote+'\n\n前後文脈:\n'+c.context+(c.tex?'\n\n段落内の数式(TeX):\n'+c.tex:'')+'\n\n指摘:\n'+body;
-var p=new URLSearchParams();
-p.append(ENTRY.type,'その他');p.append(ENTRY.name,name||'匿名（レビュー版）');
-p.append(ENTRY.email,mail||'anonymous@example.com');p.append(ENTRY.message,msg);
-p.append('fvv','1');p.append('pageHistory','0');p.append('fbzx','1390385662613740558');
-var btn=document.getElementById('csend');btn.disabled=true;btn.textContent='送信中…';
-fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()})
-.then(function(){done(c,body);})
-.catch(function(){btn.disabled=false;btn.textContent='送信する';err.textContent='送信できませんでした。時間をおいてもう一度お試しください。';});
-}
-function done(c,body){
-try{var k='jun1-my-comments',a=JSON.parse(localStorage.getItem(k)||'[]');
-a.unshift({id:c.id,label:c.label,quote:c.quote.slice(0,160),body:body,at:new Date().toISOString(),status:'送信済み・未解決'});
-localStorage.setItem(k,JSON.stringify(a.slice(0,100)));}catch(e){}
-panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>送信しました</h2><p>ありがとうございます。確認して、成立した指摘は本文を直します。</p><p class="where">'+esc(c.label)+'</p>';
-panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
-}
-document.getElementById('minebtn').addEventListener('click',function(){
-var a=[];try{a=JSON.parse(localStorage.getItem('jun1-my-comments')||'[]');}catch(e){}
-panel.innerHTML='<button class="x" type="button" aria-label="閉じる">×</button><h2>自分のコメント</h2>'
-+'<p class="where">この端末から送った分だけを表示します。他の人の指摘と解決状況は公開していません。</p>'
-+(a.length?a.map(function(x){return '<div class="mine"><span class="st">'+esc(x.status)+'</span> <a href="#'+esc(x.id)+'">'+esc(x.label)+'</a><div class="quote">'+esc(x.quote)+'</div><p>'+esc(x.body)+'</p></div>';}).join(''):'<p>まだありません。</p>');
-panel.style.display='block';
-panel.querySelector('.x').addEventListener('click',function(){panel.style.display='none';});
-});
-})();
-</script>
+<script type="module" src="../shared-comments/comments.js"></script>
 </body>
 </html>

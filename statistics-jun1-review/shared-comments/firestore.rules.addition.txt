@@ -1,0 +1,154 @@
+    // =====================================================================
+    // 統計検定準1級レビュー版: 共有コメント (jun1ReviewThreads / jun1ReviewComments)
+    //
+    // これは完全な firestore.rules ではない。既存ルールの
+    //   match /databases/{database}/documents {
+    // の「内側」、既存 Goulette 用 match の後、最後のデフォルト拒否の直前へ、
+    // このファイル全体をそのまま貼る追加差分である。既存部は置換・削除しないこと。
+    //
+    // 貼る前の確認:
+    //  1. rules_version = '2'; であること。
+    //     既存が '1' の場合は、再帰ワイルドカード {document=**} の意味が
+    //     バージョンで変わるため、既存ルール全体を確認せずに '2' へ変えないこと。
+    //  2. データベース変数名。既存が match /databases/{database}/documents
+    //     でない場合 (例: {db}) は、下の $(database) をすべてその名前
+    //     (例: $(db)) に置き換えること。出現箇所は jun1ThreadMatchesComment 内のみ。
+    //  3. 最後のデフォルト拒否 (allow read, write: if false 等) の直前に入れること。
+    //     *_dev の全開放はコレクション名で限定されている前提で、この2コレクションには
+    //     当たらない。もし緩いキャッチオールが当たる場合は、Firestore は当たった allow の
+    //     どれか1つが true なら許可するため、下の検証が無効になる。
+    //
+    // 前提・限界 (匿名公開のため意図的に受け入れているもの):
+    //  - 認証なし。形の正しい投稿は誰でも作成でき、誰でも解決/再オープンできる。
+    //  - ルールだけでは IP 単位のレート制限はできない (ルールから IP は見えない)。
+    //    クライアント側の honeypot / 最小入力時間 / クールダウンは補助にすぎず、
+    //    SDK や REST を直接叩けば迂回できる。App Check の導入を推奨するが、
+    //    それもレート制限そのものではない。
+    //  - list の limit 上限は1クエリの取得量を抑えるだけで、秘匿にはならない
+    //    (公開読み取りなので、ページングや get で全件取得は可能)。
+    //  - delete はクライアント不可。荒らしの削除は所有者が
+    //    Firebase コンソール / Admin SDK で行う (Admin はルールの対象外)。
+    // =====================================================================
+
+    function jun1IsString(value, minSize, maxSize) {
+      return value is string
+        && value.size() >= minSize
+        && value.size() <= maxSize;
+    }
+
+    function jun1IsIntInRange(value, minValue, maxValue) {
+      return value is int
+        && value >= minValue
+        && value <= maxValue;
+    }
+
+    // matches() は文字列全体への RE2 マッチ。index / s01..s09 / s10..s59 / s60 のみ。
+    function jun1IsPageId(value) {
+      return value is string
+        && value.matches('index|s(0[1-9]|[1-5][0-9]|60)');
+    }
+
+    // 必須フィールドの欠落と余分なフィールドの両方を禁止する。
+    function jun1HasExactlyKeys(data, fields) {
+      return data.keys().hasAll(fields)
+        && data.keys().hasOnly(fields);
+    }
+
+    function jun1ValidThreadCreate(data) {
+      return jun1HasExactlyKeys(data, [
+          'schemaVersion', 'pageId', 'section', 'blockId', 'endBlockId',
+          'targetType', 'label', 'quote', 'prefix', 'suffix',
+          'startOffset', 'endOffset', 'tex', 'status',
+          'createdAt', 'updatedAt', 'resolvedAt'
+        ])
+        && data.schemaVersion is int
+        && data.schemaVersion == 1
+        && jun1IsPageId(data.pageId)
+        && jun1IsIntInRange(data.section, 0, 60)
+        && jun1IsString(data.blockId, 1, 80)
+        && jun1IsString(data.endBlockId, 1, 80)
+        && data.targetType is string
+        && data.targetType in ['text', 'figure', 'block']
+        && jun1IsString(data.label, 1, 80)
+        && jun1IsString(data.quote, 1, 600)
+        && jun1IsString(data.prefix, 0, 120)
+        && jun1IsString(data.suffix, 0, 120)
+        && jun1IsIntInRange(data.startOffset, -1, 30000)
+        && jun1IsIntInRange(data.endOffset, -1, 30000)
+        && jun1IsString(data.tex, 0, 600)
+        && data.status is string
+        && data.status == 'open'
+        && data.createdAt is timestamp
+        && data.createdAt == request.time
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time
+        && data.resolvedAt == null;
+    }
+
+    function jun1ValidCommentCreate(data) {
+      return jun1HasExactlyKeys(data, [
+          'schemaVersion', 'pageId', 'threadId', 'body',
+          'authorName', 'createdAt'
+        ])
+        && data.schemaVersion is int
+        && data.schemaVersion == 1
+        && jun1IsPageId(data.pageId)
+        && jun1IsString(data.threadId, 1, 128)
+        && jun1IsString(data.body, 1, 2000)
+        && jun1IsString(data.authorName, 1, 40)
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    // existsAfter()/getAfter() は「この書き込みが成功した後の状態」を見る。
+    // そのため、スレッドと最初のコメントを同一 writeBatch で作る場合も、
+    // 既存スレッドへの返信を単独 create する場合も、同じ条件で通る。
+    // 対象スレッドが無ければ existsAfter() が false になり明示的に拒否される。
+    function jun1ThreadMatchesComment(data) {
+      return existsAfter(/databases/$(database)/documents/jun1ReviewThreads/$(data.threadId))
+        && getAfter(/databases/$(database)/documents/jun1ReviewThreads/$(data.threadId)).data.pageId == data.pageId;
+    }
+
+    match /jun1ReviewThreads/{jun1ThreadId} {
+      // 匿名公開読み取り。get と list を分け、list には limit を必須にする。
+      // 公式の形 (request.query.limit <= N) は、limit なしのクエリも拒否する。
+      // UI の where(pageId == ...) + limit(500) はこのまま通る。
+      // ここに resource.data の条件を足さないこと: ルールはフィルタではなく、
+      // クエリが返し得る全ドキュメントについて証明できない条件は
+      // 正しいクエリまで拒否し得る。
+      allow get: if true;
+      allow list: if request.query.limit <= 500;
+
+      // ドキュメントIDの上限は、コメント側 threadId (1..128) と揃える。
+      allow create: if jun1ThreadId.size() >= 1
+        && jun1ThreadId.size() <= 128
+        && jun1ValidThreadCreate(request.resource.data);
+
+      // 変更できるのは status / updatedAt / resolvedAt のみ。
+      // UI は解決・再オープンのどちらでも3フィールドを送ること
+      // (updatedAt と、解決時の resolvedAt は serverTimestamp())。
+      allow update: if request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'updatedAt', 'resolvedAt'])
+        && request.resource.data.updatedAt is timestamp
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.status == 'resolved'
+            && request.resource.data.resolvedAt is timestamp
+            && request.resource.data.resolvedAt == request.time)
+          || (request.resource.data.status == 'open'
+            && request.resource.data.resolvedAt == null)
+        );
+
+      allow delete: if false;
+    }
+
+    match /jun1ReviewComments/{jun1CommentId} {
+      // UI の where(pageId == ...) + limit(1000) はこのまま通る。
+      allow get: if true;
+      allow list: if request.query.limit <= 1000;
+
+      allow create: if jun1ValidCommentCreate(request.resource.data)
+        && jun1ThreadMatchesComment(request.resource.data);
+
+      allow update, delete: if false;
+    }
