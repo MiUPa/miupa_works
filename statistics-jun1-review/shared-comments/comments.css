@@ -31,6 +31,10 @@ body.shared-comments main h1{font-size:1.8rem;letter-spacing:0}
 body.shared-comments .howto{background:transparent;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:4px;padding:10px 14px;color:var(--muted)}
 body.shared-comments .blk{padding:2px 6px;margin-left:-6px;margin-right:-6px;border-radius:4px}
 body.shared-comments .blk:hover{background:#f7f9fb}
+/* .blk padding would otherwise erase list indentation and clip markers at the left edge.
+   Section titles already include the number, so the ol markers stay hidden. */
+body.shared-comments article ol.section-list{list-style:none;margin:.6rem 0;padding:2px 0}
+body.shared-comments article ul.blk{margin-left:0;padding-left:1.6rem}
 body.shared-comments .pno{display:none}
 body.shared-comments .para-btn{right:-4px;top:2px;z-index:4;border-radius:5px;padding:2px 7px;background:#fff;box-shadow:0 1px 5px rgba(27,30,35,.12)}
 body.shared-comments .blk:hover .para-btn,body.shared-comments .para-btn:focus{opacity:1}

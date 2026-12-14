@@ -109,7 +109,8 @@ for f in VD.glob("sections-*.json"):
     for x in json.loads(f.read_text()): VIS[x["n"]]=x
 (base/"figs").mkdir(exist_ok=True)
 for f in (VD/"figs").glob("*.svg"): shutil.copy(f, base/"figs"/f.name)
-listing = '<h2>全60節</h2><ol>' + "".join(f'<li><a href="s{n:02d}/">{html.escape(t)}</a></li>' for n,t in toc) + '</ol>'
+# Section titles already carry their number, so .section-list hides the ol markers.
+listing = '<h2>全60節</h2><ol class="section-list">' + "".join(f'<li><a href="s{n:02d}/">{html.escape(t)}</a></li>' for n,t in toc) + '</ol>'
 render(base/"index.html", "統計検定準1級 私の勉強用まとめ｜行ごとに指摘できるレビュー版｜MiUPa",
  "統計検定準1級 私の勉強用まとめ（全60節・確認問題60問）",
  f'レビュー版 ・ 最終更新 {DATE} ・ 段落 {npara}件 ・ 本文の正本は <a href="{NOTE}" target="_blank" rel="noopener">note</a>',
@@ -130,7 +131,7 @@ for n,t in toc:
       f'<p><strong>落とし穴</strong>　{html.escape(v["pitfall"])}</p>'
       f'<p class="meta">用語: {terms}</p>'
       f'<details><summary><strong>詳しい説明と確認問題</strong>（文字版）</summary>')
-    render(base/f"s{n:02d}"/"index.html", f"統計検定準1級 勉強用まとめ {n}/60｜{t}｜レビュー版",
+    render(base/f"s{n:02d}"/"index.html", f"統計検定準1級 勉強用まとめ｜{t}｜レビュー版",
      f"統計検定準1級 勉強用まとめ {n}/60",
      f'レビュー版 ・ 最終更新 {DATE} ・ <a href="../">目次</a> ・ 本文の正本は <a href="{NOTE}" target="_blank" rel="noopener">note</a>',
      NOTE, visual+"\n".join(pages[n])+"</details>", f'<p class="meta">{prev}{nxt}</p>', "../")
