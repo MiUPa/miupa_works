@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>handwriter｜Geminiに手書き入力できるChrome拡張機能</title>
-<meta name="description" content="Google Geminiのチャットに手書きキャンバスを追加する無料のChrome拡張機能。数式・漢字・図表・スケッチを手で書いて、ワンクリックで画像として挿入できます。マウス・タッチ・ペンタブレット対応、データ収集なし。">
+<meta name="description" content="Google Geminiのチャットに手書きキャンバスを追加する無料のChrome拡張機能。数式・漢字・図表・スケッチを手で書いて、ワンクリックで画像として挿入できます。マウス・タッチ・ペンタブレット対応。描いた内容は端末の外に出ません（匿名の利用統計のみ収集）。">
 <meta name="keywords" content="handwriter,handwriting for Gemini,handwriting canvas,Gemini,手書き入力,手書きキャンバス,Chrome拡張機能">
 <meta name="author" content="MiUPa">
 <meta name="robots" content="index,follow">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://miupa.jp/handwriter/">
 <meta property="og:title" content="handwriter｜Geminiに手書き入力できるChrome拡張機能">
-<meta property="og:description" content="数式・漢字・図表など、タイピングでは伝えにくい内容を、そのまま手で書いてGeminiに送れるChrome拡張機能。無料・データ収集なし。">
+<meta property="og:description" content="数式・漢字・図表など、タイピングでは伝えにくい内容を、そのまま手で書いてGeminiに送れるChrome拡張機能。無料。描いた内容は端末の外に出ません（匿名の利用統計のみ収集）。">
 <meta property="og:image" content="https://miupa.jp/assets/images/handwriter.png">
 <meta property="og:site_name" content="MiUPa Portfolio">
 <meta property="og:locale" content="ja_JP">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://miupa.jp/handwriter/">
 <meta name="twitter:title" content="handwriter｜Geminiに手書き入力できるChrome拡張機能">
-<meta name="twitter:description" content="数式・漢字・図表など、タイピングでは伝えにくい内容を、そのまま手で書いてGeminiに送れるChrome拡張機能。無料・データ収集なし。">
+<meta name="twitter:description" content="数式・漢字・図表など、タイピングでは伝えにくい内容を、そのまま手で書いてGeminiに送れるChrome拡張機能。無料。描いた内容は端末の外に出ません（匿名の利用統計のみ収集）。">
 <meta name="twitter:image" content="https://miupa.jp/assets/images/handwriter.png">
 <meta name="twitter:creator" content="@MiUPa">
 
@@ -56,7 +56,7 @@
 {
 "@type": "Question",
 "name": "書いた内容はどこかに送信されますか？",
-"acceptedAnswer": { "@type": "Answer", "text": "いいえ。データの収集や追跡は一切行っておらず、手書きの処理はすべてお使いのブラウザの中で完結します。書いた内容は、あなたが送信ボタンを押したときに画像としてGeminiのチャットに挿入されるだけです。" }
+"acceptedAnswer": { "@type": "Answer", "text": "手書きの処理はすべてブラウザ内で完結し、書いた内容が端末の外に出ることはありません。なお改善のため、パネルを開いた回数などの匿名の利用統計を Google Analytics で収集します。統計に描いた画像やテキストは含まれません。" }
 },
 {
 "@type": "Question",
@@ -271,7 +271,7 @@ footer a { color: var(--muted); }
 <p class="hero-eyebrow">Chrome Extension — handwriter</p>
 <h1>Geminiに、手書きで伝える。</h1>
 <p class="hero-lead">handwriter は、Google Gemini のチャットに手書きキャンバスを追加する Chrome 拡張機能です。数式・漢字・図表など、タイピングでは伝えにくい内容を、そのまま手で書いてワンクリックで画像として挿入できます。マウス・タッチ・ペンタブレット対応。無料で使えます。</p>
-<p class="hero-lead-en" lang="en">Handwriting for Gemini — draw equations, kanji, diagrams and quick sketches on a handwriting canvas and insert them into your Gemini chat in one click. No data collection; everything runs locally in your browser.</p>
+<p class="hero-lead-en" lang="en">Handwriting for Gemini — draw equations, kanji, diagrams and quick sketches on a handwriting canvas and insert them into your Gemini chat in one click. Your drawings never leave your device; everything runs locally in your browser. Anonymous usage statistics (panel opens, image insertions) are collected via Google Analytics to improve the extension.</p>
 <p class="hero-actions">
 <a href="https://chromewebstore.google.com/detail/handwriter/aimhikagpgeaomhmgdjnbcjakjadmgbn" class="button cta-store" data-store-link="handwriter" target="_blank" rel="noopener noreferrer">Chromeに追加（Chrome Web Store）</a>
 <a href="#howto" class="button button-ghost">使い方を見る</a>
@@ -381,7 +381,7 @@ footer a { color: var(--muted); }
 <h2>よくある質問</h2>
 <div class="faq-layout">
 <div class="faq-side reveal">
-<p>データの扱いについて：handwriter はデータの収集や追跡を一切行っていません。手書きの処理はすべてお使いのブラウザの中で完結します。</p>
+<p>データの扱いについて：描いた内容が端末の外に出ることはありません。手書きキャンバスと画像挿入はすべてブラウザ内で処理されます。改善のため、パネルを開いた回数や画像を挿入した回数などの匿名の利用統計を Google Analytics で収集します。統計には描いた画像・チャット内容・テキスト・個人を特定できる情報は一切含まれません。</p>
 <img src="assets/shot-privacy.webp" alt="数式 E = mc² を手書きしている画面と、プライバシーについての説明" loading="lazy" width="1280" height="800">
 </div>
 <div class="faq-list">
@@ -395,7 +395,7 @@ footer a { color: var(--muted); }
 </div>
 <div class="faq-item reveal">
 <h3>書いた内容はどこかに送信されますか？</h3>
-<p>いいえ。データの収集や追跡は一切行っておらず、手書きの処理はすべてお使いのブラウザの中で完結します。書いた内容は、あなたが送信ボタンを押したときに画像として Gemini のチャットに挿入されるだけです。</p>
+<p>手書きの処理はすべてブラウザ内で完結し、書いた内容が端末の外に出ることはありません。なお改善のため、パネルを開いた回数などの匿名の利用統計を Google Analytics で収集します。統計に描いた画像やテキストは含まれません。</p>
 </div>
 <div class="faq-item reveal">
 <h3>どんな内容を書くのに向いていますか？</h3>
