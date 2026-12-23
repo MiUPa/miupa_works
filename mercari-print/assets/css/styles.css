@@ -1,0 +1,522 @@
+/* miupa.jp デザイン仕様（DESIGN.md）に準拠したテーマ */
+/* 2026-12-23 サブドメインから miupa.jp/mercari-print/ へ移行時に現行パレット（濃紺＋スチールブルー）へ統一、見出しはゴシック */
+/* ※印刷専用スタイルは一切変更していません（下部ブロック） */
+:root {
+    color-scheme: light only;
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-2: #EEF1F4;
+    --text: #1B1E23;
+    --muted: #5F6871;
+    --accent: #2563A8;
+    --accent-strong: #0F3562;
+    --accent-soft: #E4ECF4;
+    --on-accent: #FFFFFF;
+    --border: #D9DEE4;
+    --white: #ffffff;
+    --black: #000000;
+    --success-green: #4caf50;
+    --shadow: 0 2px 14px rgba(27, 30, 35, 0.07);
+    --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* 基本スタイル */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--sans);
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.75;
+}
+
+/* ヘッダースタイル */
+header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 30px 0;
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* コンテナ */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* セクションの出現フェード（opacity のみ。位置移動・スタッガードは使わない） */
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.instructions,
+.sender-form,
+.input-section,
+.data-preview {
+    animation: fade-in 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instructions,
+    .sender-form,
+    .input-section,
+    .data-preview {
+        animation: none;
+    }
+}
+
+/* 使い方セクション */
+.instructions {
+    background: var(--surface);
+    color: var(--text);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.instructions h2 {
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.instructions ol {
+    padding-left: 20px;
+}
+
+.instructions li {
+    margin-bottom: 10px;
+    line-height: 1.7;
+}
+
+/* 送り主情報フォーム */
+.sender-form {
+    background: var(--surface);
+    color: var(--text);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.sender-form h2 {
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.csv-upload {
+    background: var(--surface-2);
+    border: 2px dashed var(--accent);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.csv-upload:hover {
+    background: rgba(37, 99, 168, 0.08);
+    border-color: var(--accent-strong);
+}
+
+.csv-upload p {
+    margin: 0;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.download-link {
+    color: var(--accent-strong);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    transition: background 0.3s ease, color 0.3s ease;
+    display: inline-block;
+}
+
+.download-link:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 168, 0.15);
+}
+
+/* ファイル入力とボタンセクション */
+.input-section {
+    text-align: center;
+    margin: 30px 0;
+    padding: 30px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.input-section input[type="file"] {
+    background: var(--surface);
+    color: var(--text);
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.input-section input[type="file"]:hover {
+    border-color: var(--accent);
+}
+
+/* メインボタン */
+.button {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+    min-width: 160px;
+}
+
+.button:hover {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    box-shadow: 0 4px 12px rgba(37, 99, 168, 0.3);
+}
+
+/* データプレビューテーブル */
+.data-preview {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+}
+
+.data-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(27, 30, 35, 0.05);
+}
+
+.data-preview th {
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 15px 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-preview td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.data-preview tr:hover {
+    background: var(--surface-2);
+}
+
+.data-preview tr:last-child td {
+    border-bottom: none;
+}
+
+.order-checkbox {
+    cursor: pointer;
+    transform: scale(1.2);
+    accent-color: var(--accent);
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .sender-form,
+    .instructions,
+    .data-preview,
+    .input-section {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .csv-upload p {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-section input[type="file"] {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 100%;
+    }
+
+    .button {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* 印刷専用スタイル - 変更なし */
+.envelope-preview {
+    display: none;
+}
+
+#printArea {
+    display: none;
+    position: relative;
+}
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        visibility: hidden;
+        background: var(--white) !important;
+    }
+    
+    .container {
+        visibility: hidden;
+    }
+    
+    #printArea {
+        display: block;
+        visibility: visible;
+        position: absolute;
+        top: 0;
+        left: 0;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .envelope-preview {
+        display: block;
+        visibility: visible;
+        position: relative;
+        width: 120mm;
+        height: 235mm;
+        padding: 0;
+        margin: 0mm 0 0 0mm;
+        box-sizing: border-box;
+        background-color: white;
+        break-after: page;
+        break-inside: avoid;
+        page-break-before: avoid;
+    }
+
+    .address-section {
+        position: relative;
+        width: 120mm;
+        height: 235mm;
+        break-inside: avoid;
+    }
+
+    #recipientPostal {
+        font-size: 16pt;
+        margin-bottom: 5mm;
+        color: var(--black);
+    }
+
+    #recipientAddress {
+        font-size: 14pt;
+        line-height: 1.8;
+        margin-bottom: 5mm;
+        color: var(--black);
+    }
+
+    #recipientName {
+        font-size: 24pt;
+        margin-top: 30mm;
+        text-align: center;
+        color: var(--black);
+    }
+
+    .recipient-address {
+        position: absolute;
+        top: 70mm;
+        left: 15mm;
+        width: 90mm;
+        break-inside: avoid;
+    }
+
+    .sender-address {
+        position: absolute;
+        bottom: 20mm;
+        left: 15mm;
+        width: 90mm;
+        line-height: 0.3;
+        break-inside: avoid;
+    }
+
+    #senderOrganization {
+        font-size: 16pt;
+        margin-bottom: 1mm;
+        color: var(--black);
+    }
+
+    #senderName {
+        font-size: 10pt;
+        margin-bottom: 0;
+        color: var(--black);
+    }
+
+    #senderPostal {
+        font-size: 10pt;
+        margin-top: 2mm;
+        padding-top: 2mm;
+        border-top: 1px solid var(--black);
+        margin-bottom: 0;
+        color: var(--black);
+    }
+
+    #senderAddress {
+        font-size: 10pt;
+        margin-bottom: 0;
+        color: var(--black);
+    }
+
+    #senderWebsite {
+        font-size: 10pt;
+        margin-bottom: 0;
+        color: var(--black);
+    }
+
+    .input-section, 
+    .data-preview,
+    header h1,
+    .instructions,
+    .sender-form {
+        display: none;
+    }
+}
+
+/* フッタースタイル */
+footer {
+    margin-top: 40px;
+    padding: 30px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+}
+
+footer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--accent-strong);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.legal-links {
+    margin-top: 15px;
+}
+
+.legal-links a {
+    margin: 0 15px;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.legal-links a:hover {
+    opacity: 1;
+}
