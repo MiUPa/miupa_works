@@ -85,7 +85,7 @@ gtag('config', 'G-3Q0TK9GK8H');
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F3562'/%3E%3Ctext x='32' y='44' font-family='sans-serif' font-size='34' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 
 <style>
-/* LP専用テーマ: Anthropic風の温かいライトテーマ（ダークモードでも暗転しない） */
+/* LP専用テーマ: miupa.jp 統一ライトテーマ（DESIGN.md、ダークモードでも暗転しない） */
 :root {
     color-scheme: light only;
     --bg: #FFFFFF;
@@ -100,7 +100,7 @@ gtag('config', 'G-3Q0TK9GK8H');
     --shadow: 0 10px 30px rgba(27, 30, 35, 0.08);
     --radius: 16px;
     --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-    --font-display: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    --font-display: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -118,7 +118,7 @@ a { color: var(--accent); }
 
 .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(250, 249, 245, 0.92);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
 }
@@ -165,10 +165,8 @@ a { color: var(--accent); }
     display: flex; align-items: center; gap: 0.45rem;
     padding: 0.65rem 1rem; background: var(--surface-muted); border-bottom: 1px solid var(--border);
 }
-.browser-bar .dot { width: 11px; height: 11px; border-radius: 50%; background: #C9D1D9; }
-.browser-bar .dot:first-child { background: var(--accent); }
 .browser-bar .url {
-    margin-left: 0.7rem; flex: 1; font-size: 0.8rem; color: var(--muted);
+    flex: 1; font-size: 0.8rem; color: var(--muted);
     background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.9rem;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -229,9 +227,9 @@ footer a { color: var(--muted); }
     .hero { padding: 3rem 0 2.4rem; }
 }
 
-/* ===== 動き（第8弾と同仕様）: スクロール連動の出現＋さりげない演出 ===== */
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.9, 0.3, 1); transition-delay: var(--reveal-delay, 0s); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* ===== 動き: スクロール連動の出現（opacity のみ。第25弾で slide-up とスタッガードを廃止） ===== */
+.reveal { opacity: 0; transition: opacity 0.4s ease; }
+.reveal.is-in { opacity: 1; }
 .browser-frame, .feature-media.plain img, .faq-side img { transition: transform 0.35s ease, box-shadow 0.35s ease; }
 .browser-frame:hover, .feature-media.plain img:hover, .faq-side img:hover { box-shadow: 0 20px 44px rgba(27, 30, 35, 0.13); }
 .step { transition: border-color 0.6s ease, box-shadow 0.6s ease; }
@@ -239,7 +237,7 @@ footer a { color: var(--muted); }
 .step.is-lit .step-num { background: var(--accent); color: var(--on-accent); transition: background 0.5s ease, color 0.5s ease; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal { opacity: 1; transition: none; }
     .browser-frame, .feature-media.plain img, .faq-side img, .step { transition: none; }
 }
 .related-tools { padding: 2.5rem 0 .5rem; }
@@ -279,7 +277,7 @@ footer a { color: var(--muted); }
 <p class="hero-note">無料 ・ アカウント登録不要 ・ Chrome Web Store で公開中</p>
 <div class="hero-shot reveal">
 <div class="browser-frame">
-<div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">gemini.google.com</span></div>
+<div class="browser-bar"><span class="url">gemini.google.com</span></div>
 <img src="assets/shot-math.webp" alt="Geminiの画面でhandwriterの手書きキャンバスを開き、数式 Y = X² を手書きしているところ" width="1280" height="800">
 </div>
 <p class="shot-caption">実際の画面：Gemini のチャットに手書きキャンバスが開き、数式をそのまま手で書けます</p>
@@ -301,7 +299,7 @@ footer a { color: var(--muted); }
 </div>
 <div class="feature-media">
 <div class="browser-frame">
-<div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">gemini.google.com</span></div>
+<div class="browser-bar"><span class="url">gemini.google.com</span></div>
 <img src="assets/shot-sketch.webp" alt="手書きキャンバスに図形とフローチャートを描いているところ" loading="lazy" width="1280" height="800">
 </div>
 </div>
@@ -314,7 +312,7 @@ footer a { color: var(--muted); }
 </div>
 <div class="feature-media">
 <div class="browser-frame">
-<div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">gemini.google.com</span></div>
+<div class="browser-bar"><span class="url">gemini.google.com</span></div>
 <img src="assets/shot-kanji.webp" alt="手書きキャンバスに漢字の「日本」と書いているところ" loading="lazy" width="1280" height="800">
 </div>
 </div>
@@ -327,7 +325,7 @@ footer a { color: var(--muted); }
 </div>
 <div class="feature-media">
 <div class="browser-frame">
-<div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">gemini.google.com</span></div>
+<div class="browser-bar"><span class="url">gemini.google.com</span></div>
 <img src="assets/shot-answer.webp" alt="二次方程式の手書きの回答がGeminiのチャットに画像として挿入されているところ" loading="lazy" width="1280" height="800">
 </div>
 </div>
@@ -453,14 +451,6 @@ footer a { color: var(--muted); }
     if (reduceMotion || !('IntersectionObserver' in window)) {
         revealEls.forEach(function (el) { el.classList.add('is-in'); });
     } else {
-        var staggerParents = document.querySelectorAll('.feature-list, .steps, .faq-list');
-        staggerParents.forEach(function (parent) {
-            Array.prototype.forEach.call(parent.children, function (child, i) {
-                if (child.classList.contains('reveal')) {
-                    child.style.setProperty('--reveal-delay', (i * 0.12) + 's');
-                }
-            });
-        });
         var revealObserver = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {

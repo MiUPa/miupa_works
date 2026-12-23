@@ -130,7 +130,7 @@ a { color: var(--accent-strong); }
 .button:hover { color: #FFFFFF; }
 .button-ghost { color: var(--accent-strong); }
 .button-ghost:hover { color: var(--accent-strong); }
-.site-header { background: rgba(250, 249, 245, 0.9); }
+.site-header { background: rgba(255, 255, 255, 0.9); }
 section { padding: 4.25rem 0; }
 .hero { border-bottom: none; padding: 4.5rem 0 3.5rem; }
 h1, h2 { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; font-weight: 600; letter-spacing: 0.01em; }
@@ -139,9 +139,8 @@ h1, h2 { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothi
 @media (min-width: 920px) { .hero-grid { grid-template-columns: 1fr 1.15fr; gap: 3.5rem; } }
 .hero-note { color: var(--muted); font-size: 0.92rem; margin-top: 1rem; }
 .browser-frame { background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 18px 44px rgba(27, 30, 35, 0.12); overflow: hidden; }
-.browser-bar { display: flex; gap: 0.45rem; padding: 0.7rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
-.browser-bar span { width: 11px; height: 11px; border-radius: 50%; background: #C9D1D9; display: block; }
-.browser-bar span:first-child { background: var(--accent); }
+.browser-bar { display: flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.browser-bar .url { font-size: 0.8rem; color: var(--muted); background: #FFFFFF; border: 1px solid var(--border); border-radius: 999px; padding: 0.15rem 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .browser-frame img { display: block; width: 100%; height: auto; }
 .shot-caption { color: var(--muted); font-size: 0.88rem; margin-top: 0.8rem; text-align: center; }
 .feature-grid { display: grid; gap: 1.5rem; margin-top: 2.25rem; }
@@ -173,9 +172,9 @@ h1, h2 { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothi
 footer { background: transparent; }
 
 /* ===== 第8弾：動きの追加（transform / opacity 中心の軽い演出） ===== */
-/* スクロールでふわりと現れる */
-.anim .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,.61,.36,1); transition-delay: var(--d, 0s); }
-.anim .reveal.in { opacity: 1; transform: translateY(0); }
+/* スクロールで現れる（opacity のみ。第25弾で slide-up とスタッガードを廃止） */
+.anim .reveal { opacity: 0; transition: opacity .4s ease; }
+.anim .reveal.in { opacity: 1; }
 /* カードのホバーで浮き上がる */
 .feature-card, .step-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
 .feature-card:hover, .step-card:hover { box-shadow: 0 16px 32px rgba(27,30,35,.13); border-color: #B9C6D2; }
@@ -191,13 +190,13 @@ footer { background: transparent; }
 .hero-visual { position: relative; }
 .demo-overlay { position: absolute; right: 8px; bottom: 56px; width: min(236px, 60%); display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; pointer-events: none; z-index: 3; }
 .demo-tag { align-self: flex-start; background: rgba(27,30,35,.78); color: #FFFFFF; font-size: .68rem; line-height: 1.5; padding: .15rem .6rem; border-radius: 999px; letter-spacing: .04em; }
-.demo-badge { display: inline-flex; align-items: baseline; gap: .45rem; background: var(--accent); color: #FFFFFF; border-radius: 999px; padding: .45rem .95rem; box-shadow: 0 10px 24px rgba(37,99,168,.45); opacity: 0; transform: scale(.55); transition: opacity .3s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.demo-badge { display: inline-flex; align-items: baseline; gap: .45rem; background: var(--accent); color: #FFFFFF; border-radius: 999px; padding: .45rem .95rem; box-shadow: 0 10px 24px rgba(37,99,168,.45); opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .45s ease; }
 .demo-badge .demo-badge-label { font-size: .72rem; font-weight: 600; letter-spacing: .06em; }
 .demo-badge .demo-badge-num { font-size: 1.05rem; font-weight: 700; }
 .demo-card { width: 100%; display: flex; align-items: center; gap: .6rem; background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 24px rgba(27,30,35,.13); padding: .5rem .65rem; opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.22,.61,.36,1); }
 .demo-card.on, .demo-badge.on { opacity: 1; }
 .demo-card.on { transform: translateY(0); }
-.demo-badge.on { transform: scale(1); }
+.demo-badge.on { transform: translateY(0); }
 .demo-thumb { flex: none; width: 38px; height: 38px; border-radius: 8px; }
 .demo-thumb.t1 { background: #C7D5E2; }
 .demo-thumb.t2 { background: #C2D4BA; }
@@ -209,7 +208,7 @@ footer { background: transparent; }
 @media (max-width: 560px) { .demo-overlay { bottom: 60px; right: 4px; } .demo-badge .demo-badge-num { font-size: .95rem; } }
 /* モーションを抑える設定ではすべて静止・表示 */
 @media (prefers-reduced-motion: reduce) {
-    .anim .reveal { opacity: 1; transform: none; transition: none; }
+    .anim .reveal { opacity: 1; transition: none; }
     .button, .feature-card, .step-card { transition: none; }
     .demo-card, .demo-badge { transition: none; }
 }
@@ -266,7 +265,7 @@ window.addEventListener('load', function () {
 </div>
 <div class="hero-visual reveal">
 <figure class="browser-frame">
-<div class="browser-bar"><span></span><span></span><span></span></div>
+<div class="browser-bar"><span class="url">amazon.co.jp</span></div>
 <img src="assets/shot-book.webp" alt="実際の動作画面。Amazonの本の商品ページに、メルカリの中古候補と価格差（322円安い、など）が表示されている" width="1280" height="800">
 </figure>
 <div class="demo-overlay" aria-hidden="true">
@@ -435,15 +434,8 @@ window.addEventListener('load', function () {
     window.__lpMotion = true;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* スクロールでふわりと現れる（親ごとにスタッガード遅延を付ける） */
+    /* スクロールで現れる（opacity のみ） */
     var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    var counts = new Map();
-    reveals.forEach(function (el) {
-        var p = el.parentElement;
-        var i = counts.get(p) || 0;
-        counts.set(p, i + 1);
-        el.style.setProperty('--d', Math.min(i * 0.08, 0.4).toFixed(2) + 's');
-    });
     if (reduce || !('IntersectionObserver' in window)) {
         reveals.forEach(function (el) { el.classList.add('in'); });
     } else {
@@ -455,26 +447,22 @@ window.addEventListener('load', function () {
         reveals.forEach(function (el) { io.observe(el); });
     }
 
-    /* 使い方ステップを順に点灯させる */
-    var stepsBox = document.querySelector('.steps');
+    /* 使い方ステップは、順に画面に入ったものから一度だけ点灯させる（自動巡回はしない） */
     var steps = Array.prototype.slice.call(document.querySelectorAll('.step-card'));
-    if (stepsBox && steps.length && !reduce && 'IntersectionObserver' in window) {
-        var idx = -1, timer = null;
-        var tick = function () {
-            idx = (idx + 1) % steps.length;
-            steps.forEach(function (s, i) { s.classList.toggle('lit', i === idx); });
-        };
+    if (steps.length && !reduce && 'IntersectionObserver' in window) {
+        var litCount = 0;
         var sio = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
-                if (e.isIntersecting) {
-                    if (!timer) { tick(); timer = setInterval(tick, 1400); }
-                } else if (timer) { clearInterval(timer); timer = null; }
+                if (!e.isIntersecting) return;
+                var idx = steps.indexOf(e.target);
+                if (idx === litCount) {
+                    e.target.classList.add('lit');
+                    litCount++;
+                    sio.unobserve(e.target);
+                }
             });
-        }, { threshold: 0.25 });
-        sio.observe(stepsBox);
-        document.addEventListener('visibilitychange', function () {
-            if (document.hidden && timer) { clearInterval(timer); timer = null; }
-        });
+        }, { threshold: 0.45 });
+        steps.forEach(function (s) { sio.observe(s); });
     }
 
     /* ヒーロー：候補カード→価格差バッジ（カウントアップ）のループ演出 */
