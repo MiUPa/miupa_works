@@ -108,6 +108,7 @@
         .placeholder { text-align: center; color: var(--muted); padding: 3.2em 1em; }
         .placeholder svg { display: block; margin: 0 auto 1em; }
         #result .stats { margin: .2em 0 .6em; }
+        #result .result-credit { margin: 0 0 .5em; }
         #result .bin-tabs { margin: .6em 0 .4em; }
         .balance { margin: .8em 0 .2em; }
         .balance .bal-title { font-weight: bold; color: var(--navy-strong); margin: 0 0 .35em; }
@@ -729,6 +730,7 @@ var html = '<div class="stats">' +
 '<span class="stat">総重量 <strong>' + fmt(res.totalWeight) + '</strong> kg</span>' +
 '<span class="stat">個数 <strong>' + placedItems + '</strong> / ' + totalItems + '</span>' +
 '</div>';
+html += '<p class="note result-credit">トラック積載シミュレーション miupa.jp/truck-loading</p>';
 html += '<p class="note" id="bin-info"></p>';
 html += '<div class="balance" id="bin-balance"></div>';
 res.bins.forEach(function (b, i) {
