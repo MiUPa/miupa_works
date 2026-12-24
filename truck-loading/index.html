@@ -31,7 +31,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web Browser",
       "description": "トラック・パレット・コンテナへの荷物の積載を計算し、積載率・必要台数・3D配置と、台ごとの左右の重量バランス（偏り率）、重心・安定性を表示する無料ツール。処理はブラウザ内で完結し、入力データは外部送信されない。",
-      "featureList": "積載率・必要台数の計算, 3D配置表示, 底面の支えチェック（8割ルール）, 左右の重量バランス（偏り率）チェック, 重心・安定性（h/L）判定, Excel貼り付け取り込み, 配置一覧の印刷",
+      "featureList": "積載率・必要台数の計算, 3D配置表示, 底面の支えチェック（8割ルール）, 左右の重量バランス（偏り率）チェック, 重心・安定性（h/L）判定, コンテナの扉開口の通過チェック, 積み方候補の切り替え表示, Excel貼り付け取り込み, 配置一覧の印刷",
       "url": "https://miupa.jp/truck-loading/",
       "author": { "@type": "Person", "name": "MiUPa", "url": "https://miupa.jp/" },
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" }
@@ -318,12 +318,18 @@
     <h3>荷崩れしにくさの判定（支え・重心・安定性）</h3>
     <p>配置は、寸法が収まるだけでは採用しません。箱を床以外の場所に置くときは、底面の8割以上が床か下の箱の天面に載っていて、四隅も支えられている置き方だけを採用します。下に支えが足りない置き方は計算から外れるため、容積の割り算や、支えを考えない計算より積める数が少なくなることがあります。</p>
     <p>台ごとに重心も計算し、結果に表示します。重心の高さ h と、重心から荷台の端までの最短距離 L の比（h/L）で倒れやすさを判定します。全日本トラック協会の考え方では、h が L の2倍を超える荷物は不安定とされるため、このツールでは h/L が2を超えた台に警告を出します。左右バランス（偏り率）と合わせて確認してください。</p>
-    <p>積み方は1通りだけを計算するのではありません。荷物を並べる順番や置き方を変えた複数の案を計算し、積めた個数が多い順、積載率が高い順、安定している順、重心が低い順で一番よい案を表示します。</p>
+    <p>積み方は1通りだけを計算するのではありません。荷物を並べる順番や置き方を変えた複数の案を計算し、積めた個数が多い順、積載率が高い順、安定している順、重心が低い順で一番よい案を表示します。個数が最良の案とほぼ同じ案が他にもある場合は、結果の上に「低く積む」「重心が低く安定」の候補タブが出て、積み方を切り替えて比べられます。</p>
+    <h3>同じ荷物を大量に積むときの計算（段の並び）</h3>
+    <p>同じ寸法の荷物だけを積む場合は、1段分の床の並び方を別に探索します。縦向きと横向きのブロックを組み合わせる並べ方に加え、ブロック同士が噛み合う並べ方（ギロチン分割では出てこない配置）も部分領域の厳密探索で探します。さらに、段ごとに荷物の向きを変える積み方（下の段は平置き、上の段は横向きなど）も候補に入れ、段と段の間で支えの条件を満たす積み方だけを採用します。</p>
+    <h3>コンテナの扉開口チェック</h3>
+    <p>コンテナのプリセット（20ft／40ft）では、荷物1個が扉の開口（幅2,340mm × 高さ2,292mm）を通るかどうかも計算に入れます。どの向きにしても扉を通らない荷物は積載から外し、「扉の開口を通らない」と表示します。天地にチェックを入れた荷物は、倒して通すことができないものとして、高さを固定して判定します。寸法を直接入力したカスタム計算では、扉の寸法が分からないため、このチェックは行いません。</p>
     <details>
     <summary><strong>計算と表示について（詳しく）</strong></summary>
     <ul>
         <li>荷物は回転（6通り、天地指定時は高さ固定で2通り）を考慮して、空間に収まるよう自動で配置を計算します。並べる順番や置き方を変えた複数の案を計算し、積めた個数・積載率・安定性・重心の低さの順で一番よい案を採用します（ヒューリスティクスによるシミュレーションであり、最適配置の保証はしません）。</li>
         <li>床以外の場所への配置は、底面の8割以上が下の荷物や床に載り、四隅も支えられている場合だけ採用します。上積み不可の荷物の上には、他の荷物を載せません。</li>
+        <li>コンテナのプリセットでは、荷物1個が扉開口（幅2,340mm × 高さ2,292mm）を通るかも判定し、通らない荷物は「積めなかった荷物」に理由つきで表示します。積み上がった状態での扉の通過は判定しません。</li>
+        <li>同じ寸法の荷物だけの場合は、1段分の床の並び方を専用に探索し、段ごとに向きを変える積み方も候補に入れます。探索はステップ数で打ち切るため、条件によっては最適な並びに届かないことがあります。</li>
         <li>1台（1空間）に収まらない場合は、必要台数を表示し、台ごとに配置を分けて表示します。</li>
         <li>最大積載量を設定した場合、台ごとの総重量が上限を超えないよう台を分けます。1個の重量だけで上限を超える荷物は「積めなかった荷物」に表示します。</li>
         <li>左右バランスは、荷物の幅方向の位置から、空間の中心線をはさんで重量を按分した目安です。中心線をまたぐ荷物は左右の重なり幅の割合で重量を分け、偏り率（左右の差÷総重量×100）が10%を超えると警告します。左右は荷台を後方（積み込み口側）から前方を見たときの向きです。重心の高さと安定性の目安（h/L）は台ごとに表示しますが、荷物の固定方法など現場の判断は行いません。</li>
@@ -348,7 +354,7 @@
     <p>入力例として、1,820 × 910mmの合板を高さ600mmの束にし、「天地」にチェックを入れて20ftコンテナ（5,898 × 2,352 × 2,393mm）で計算すると、床に奥行3束 × 幅2束の6束、高さ3段で18束まで1本に収まり、積載率は54%（体積比53.9%）です。余りは奥行438mm・幅532mm・高さ593mmで、同じ束はもう入らないため、20束では2本目に2束が回ります。体積だけなら空きがあっても、束の寸法が合わなければ積めないことが、この計算で分かります。</p>
     <p>この例は重量を未入力にした寸法だけの計算です。実際にはパレットや梱包材の寸法、束ごとの重量、コンテナの最大積載量、荷役に必要な隙間を入れてください。合板の実寸や束の高さが違えば結果も変わるので、上の入力欄に実測値を入れて計算し直すのが確実です。<a href="https://miupa.jp/truck-loading/?ex=gohan-20ft#s=eyJ2IjoxLCJwIjoiYzIwIiwiYyI6WzU4OTgsMjM1MiwyMzkzXSwibSI6MjgwMDAsImkiOltbIuWQiOadv-OBruadnyIsMTgyMCw5MTAsNjAwLDAsMjAsMSwxXV19">この計算例をツールで開く</a>と、同じ入力が復元されて計算結果を確認できます。</p>
     <h3>コンテナ計算で落ちやすい点：扉開口と最大積載量</h3>
-    <p>扉の開口は内寸より小さく、高さは内高より約100mm低くなります（上の表のとおり、開口高さ2,292mmに対して内高は2,393〜2,395mm）。内寸では収まる計算でも、積み上がった荷物が扉を通らないことがあります。パレットに載せた荷物は、パレットと荷物を合わせた高さで扉開口と比べてください。最大積載量も見落としやすく、40ftは20ftより容積は約2倍ですが、最大積載量は同程度か下回るシリーズもあります。重い荷物では、容積より先に重量が上限になる前提で計算してください。</p>
+    <p>扉の開口は内寸より小さく、高さは内高より約100mm低くなります（上の表のとおり、開口高さ2,292mmに対して内高は2,393〜2,395mm）。内寸では収まる計算でも、荷物そのものが扉を通らないことがあります。このツールのコンテナプリセットでは、荷物1個が扉開口を通るかを計算に入れ、通らない荷物は積載から外して表示します。ただし、積み上がった状態で扉を通す場面（パレットに載せた荷物をそのまま出し入れする場合など）は計算の対象外です。パレットに載せた荷物は、パレットと荷物を合わせた高さで扉開口と比べてください。最大積載量も見落としやすく、40ftは20ftより容積は約2倍ですが、最大積載量は同程度か下回るシリーズもあります。重い荷物では、容積より先に重量が上限になる前提で計算してください。</p>
 
     <h2>よくある質問</h2>
     <p><strong>Q. 無料で使えますか。会員登録は必要ですか。</strong><br>無料で、登録も不要です。ブラウザで開いてすぐ使えます。</p>
@@ -437,7 +443,11 @@
 // - 空き空間は2方式（従来の3分割／maximal free space）を併用する。
 // - 並び順とスコアを変えた複数の積み方を計算し、積めた個数 → 積載率 →
 //   安定性（重心高さ h ÷ 端までの距離 L の最大値）→ 重心の低さ の順で最良の案を採用する。
-// - 全アイテムが同一寸法のときは、床面パターンを再帰探索する専用方式も候補に入れる。
+// - 全アイテムが同一寸法のときは、床面パターンを専用方式で探索する候補も入れる。
+//   床面はギロチン分割の完全DPで最適化し、部分領域は厳密探索で詰め直す（非ギロチン配置対策）。
+//   段ごとに荷物の向きを変える積み重ね（支え条件を満たすものだけ）も候補に入れる。
+// - コンテナの扉開口（doorW/doorH）が与えられた場合、通らない荷物は積載から外す。
+// - 結果には評価軸の違う候補（個数が多い／低く積む／重心が低く安定）を alternatives として付ける。
 // - 探索はステップ数で打ち切る（時間では打ち切らない）。同じ入力には同じ結果を返す。
 var SUPPORT_MIN = 0.8;   // 底面の支え率の下限
 var STABLE_HL_MAX = 2;   // 全ト協の目安: h/L がこれ以下なら安定側
@@ -673,10 +683,13 @@ return { bins: bins, unplaced: unplaced,
 totalWeight: bins.reduce(function (s, b) { return s + b.weight;}, 0)};
 }
 
-// ---- 同一寸法専用: 床面パターンの再帰探索 ----
-// 床（L×W）に fa×fb と fb×fa の2向きの矩形を、ギロチン分割の範囲で最も多く並べる。
-// 戻り値: 1段分の配置 [{x,y,dx,dy}]（最大個数のもの）
-function patternLayer(L, W, fa, fb) {
+// ---- 同一寸法専用: 床面パターンの探索 ----
+// 床（L×W）に fa×fb と fb×fa の2向きの矩形を並べる。
+// まずギロチン分割の完全DP（深さ制限なし）で、ギロチン配置の最適解を求める。
+// 次に「面積上限まで余裕のある部分領域」を厳密探索（角点配置の深さ優先探索）で
+// 詰め直し、非ギロチン配置で個数が増える場合は置き換える（風車型などの噛み合い配置が対象）。
+// 座標集合が大きすぎる場合は、旧来の深さ制限つき探索（patternLayerLegacy）にフォールバックする。
+function patternLayerLegacy(L, W, fa, fb) {
 var memo = {}, nodes = 0, NODE_LIMIT = 90000;
 function grid(w, d, a, b) { return Math.floor(w / a) * Math.floor(d / b);}
 function fitsAny(w, d) { return (w >= fa && d >= fb) || (w >= fb && d >= fa);}
@@ -689,8 +702,6 @@ var cb = grid(w, d, fb, fa);
 if (cb > best.count) best = { count: cb, type: 'B'};
 if (depth > 0 && nodes < NODE_LIMIT) {
 var cuts = [], seenC = {}, k, pos;
-// 切り位置 pos と w-pos は左右を入れ替えた同じ分割になるため、片方だけを数える。
-// 片側に何も入らない切りは数えない。
 function addCut(dir, at, whole, dd) {
 var key = dir + Math.min(at, whole - at);
 if (seenC[key]) return;
@@ -736,6 +747,174 @@ build(L, W, 5, 0, 0, out);
 return out;
 }
 
+// 角点配置の深さ優先探索で、W×D の矩形に fa×fb / fb×fa を target 個並べる配置を探す。
+// 左下詰め配置は「既に置いた箱の辺が作る角点への配置」の列として表せるため、
+// 角点への配置だけを分岐すれば十分に探索できる。
+// budget: {nodes, cap} 探索ノード数の共有予算（呼び出し側全体で上限を管理する）。
+// 見つかれば配置配列、見つからなければ null（予算切れの場合も null）。
+function exactLayerFind(W, D, fa, fb, target, budget) {
+var placed = [], found = null;
+var area = fa * fb;
+var orients = fa === fb? [[fa, fb]]: [[fa, fb], [fb, fa]];
+function overlaps(x, y, w, h) {
+for (var i = 0; i < placed.length; i++) {
+var p = placed[i];
+if (x < p.x + p.dx && p.x < x + w && y < p.y + p.dy && p.y < y + h) return true;
+}
+return false;
+}
+function dfs() {
+if (found || budget.nodes > budget.cap) return;
+budget.nodes++;
+if (placed.length >= target) { found = placed.slice(); return;}
+if (placed.length + Math.floor((W * D - placed.length * area) / area) < target) return;
+var xs = { 0: 1}, ys = { 0: 1}, i, j;
+for (i = 0; i < placed.length; i++) { xs[placed[i].x + placed[i].dx] = 1; ys[placed[i].y + placed[i].dy] = 1;}
+var pts = [];
+for (var x in xs) for (var y in ys) pts.push([+x, +y]);
+pts.sort(function (a, b) { return a[1] - b[1] || a[0] - b[0];});
+for (i = 0; i < pts.length; i++) {
+for (j = 0; j < orients.length; j++) {
+var w = orients[j][0], h = orients[j][1];
+if (pts[i][0] + w > W || pts[i][1] + h > D || overlaps(pts[i][0], pts[i][1], w, h)) continue;
+placed.push({ x: pts[i][0], y: pts[i][1], dx: w, dy: h});
+dfs(); placed.pop();
+if (found || budget.nodes > budget.cap) return;
+}
+}
+}
+dfs();
+return found;
+}
+
+// DP配置の部分領域を厳密探索で詰め直す。treeRegions は DP の分割ツリー由来の領域。
+function improveLayer(L, W, fa, fb, layout, treeRegions) {
+var area = fa * fb, cur = layout;
+var budget = { nodes: 0, cap: 10000};
+function cellsIn(rx, ry, rw, rh) {
+return cur.filter(function (p) {
+return p.x >= rx - EPS && p.y >= ry - EPS && p.x + p.dx <= rx + rw + EPS && p.y + p.dy <= ry + rh + EPS;
+});
+}
+for (var pass = 0; pass < 2; pass++) {
+var cands = [], seenR = {};
+function addCand(x, y, w, h) {
+if (w < Math.min(fa, fb) || h < Math.min(fa, fb)) return;
+var bound = Math.floor(w * h / area);
+if (bound < 2 || bound > 26) return;
+var inside = cellsIn(x, y, w, h);
+if (inside.length >= bound || inside.length < 1) return;
+var key = x + ',' + y + ',' + w + ',' + h;
+if (seenR[key]) return;
+seenR[key] = 1;
+cands.push({ x: x, y: y, w: w, h: h, bound: bound, cnt: inside.length, cells: inside});
+}
+treeRegions.forEach(function (r) { addCand(r.x, r.y, r.w, r.h);});
+addCand(0, 0, L, W);
+var xsSet = {}, ysSet = {};
+cur.forEach(function (p) { xsSet[p.x] = 1; xsSet[p.x + p.dx] = 1; ysSet[p.y] = 1; ysSet[p.y + p.dy] = 1;});
+var cleanX = [0], cleanY = [0];
+Object.keys(xsSet).map(Number).sort(function (a, b) { return a - b;}).forEach(function (x) {
+if (x > 0 && x < L && !cur.some(function (p) { return p.x < x - EPS && x < p.x + p.dx - EPS;})) cleanX.push(x);
+});
+cleanX.push(L);
+Object.keys(ysSet).map(Number).sort(function (a, b) { return a - b;}).forEach(function (y) {
+if (y > 0 && y < W && !cur.some(function (p) { return p.y < y - EPS && y < p.y + p.dy - EPS;})) cleanY.push(y);
+});
+cleanY.push(W);
+for (var i = 0; i < cleanX.length; i++) for (var j = i + 1; j < cleanX.length; j++)
+for (var k = 0; k < cleanY.length; k++) for (var l = k + 1; l < cleanY.length; l++)
+addCand(cleanX[i], cleanY[k], cleanX[j] - cleanX[i], cleanY[l] - cleanY[k]);
+cands.sort(function (a, b) { return (a.bound - a.cnt) - (b.bound - b.cnt) || b.cnt - a.cnt;});
+var improved = false, tries = 0;
+for (var ci = 0; ci < cands.length && tries < 3; ci++) {
+var c = cands[ci];
+tries++;
+var found = exactLayerFind(c.w, c.h, fa, fb, c.cnt + 1, budget);
+if (found) {
+var rest = cur.filter(function (p) { return c.cells.indexOf(p) < 0;});
+cur = rest.concat(found.map(function (p) { return { x: p.x + c.x, y: p.y + c.y, dx: p.dx, dy: p.dy};}));
+improved = true;
+break;
+}
+}
+if (!improved) break;
+}
+return cur;
+}
+
+function patternLayer(L, W, fa, fb) {
+function coordCount(len) {
+var s = {}, n = 0;
+for (var a = 0; a * fa <= len; a++) {
+for (var b = 0; a * fa + b * fb <= len; b++) {
+var v = a * fa + b * fb;
+if (!s[v]) { s[v] = 1; n++;}
+if (!s[len - v]) { s[len - v] = 1; n++;}
+}
+}
+return n;
+}
+if (coordCount(L) * coordCount(W) > 120000) return patternLayerLegacy(L, W, fa, fb);
+var memo = {};
+function grid(w, d, a, b) { return Math.floor(w / a) * Math.floor(d / b);}
+var cutMemo = {};
+function cutSet(len, whole) {
+if (cutMemo[whole]) return cutMemo[whole];
+var seen = {}, k, pos;
+for (k = 1; (pos = k * fa) < whole; k++) { seen[pos] = 1; seen[whole - pos] = 1;}
+for (k = 1; (pos = k * fb) < whole; k++) { seen[pos] = 1; seen[whole - pos] = 1;}
+var out = Object.keys(seen).map(Number).filter(function (p) { return p * 2 <= whole;})
+.sort(function (a, b) { return a - b;});
+cutMemo[whole] = out;
+return out;
+}
+function f(w, d) {
+if (w <= 0 || d <= 0) return 0;
+var key = w + 'x' + d;
+var m = memo[key];
+if (m !== undefined) return m;
+var best = Math.max(grid(w, d, fa, fb), grid(w, d, fb, fa));
+var vs = cutSet(0, w), i, v;
+for (i = 0; i < vs.length; i++) { v = f(vs[i], d) + f(w - vs[i], d); if (v > best) best = v;}
+var hs = cutSet(0, d);
+for (i = 0; i < hs.length; i++) { v = f(w, hs[i]) + f(w, d - hs[i]); if (v > best) best = v;}
+memo[key] = best;
+return best;
+}
+var regions = [];
+function fillGrid(ox, oy, w, d, a, b, out) {
+var nx = Math.floor(w / a), ny = Math.floor(d / b);
+for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++) {
+out.push({ x: ox + i * a, y: oy + j * b, dx: a, dy: b});
+}
+}
+function build(x, y, w, d, out) {
+var total = f(w, d);
+var bound = Math.floor(w * d / (fa * fb));
+if (total < bound && bound <= 26 && total >= 1) regions.push({ x: x, y: y, w: w, h: d});
+var gA = grid(w, d, fa, fb), gB = grid(w, d, fb, fa);
+if (total === gA && gA >= gB) { fillGrid(x, y, w, d, fa, fb, out); return;}
+if (total === gB) { fillGrid(x, y, w, d, fb, fa, out); return;}
+var vs = cutSet(0, w), i;
+for (i = 0; i < vs.length; i++) {
+if (f(vs[i], d) + f(w - vs[i], d) === total) {
+build(x, y, vs[i], d, out); build(x + vs[i], y, w - vs[i], d, out); return;
+}
+}
+var hs = cutSet(0, d);
+for (i = 0; i < hs.length; i++) {
+if (f(w, hs[i]) + f(w, d - hs[i]) === total) {
+build(x, y, w, hs[i], out); build(x, y + hs[i], w, d - hs[i], out); return;
+}
+}
+fillGrid(x, y, w, d, fa, fb, out);
+}
+var out = [];
+build(0, 0, L, W, out);
+return improveLayer(L, W, fa, fb, out, regions);
+}
+
 // 全行が同一（品名・寸法・重量・上積み・天地）なら patternPack の対象
 function isUniformItems(items) {
 if (!items.length) return false;
@@ -753,8 +932,7 @@ var totalQty = 0;
 items.forEach(function (it) { totalQty += Math.max(0, Math.floor(it.qty) || 0);});
 if (totalQty <= 0) return null;
 var rots = rotationsFor(row);
-// 高さ（dz）ごとに候補を作り、面積からの上限が大きい順に評価する。
-// 上限が現在の最良以下になった候補は、数えても勝てないため探索しない。
+// 高さ（dz）ごとに床面パターンを作る。
 var groups = [], dzSeen = {};
 rots.forEach(function (r) {
 if (dzSeen[r.dz]) return;
@@ -762,35 +940,56 @@ dzSeen[r.dz] = true;
 var layers = Math.floor(container.H / r.dz);
 if (row.stackable === false) layers = Math.min(layers, 1);
 if (layers <= 0) return;
-var bound = Math.floor(container.L * container.W / (r.dx * r.dy)) * layers;
-if (maxPayload > 0 && row.weight > 0) bound = Math.min(bound, Math.floor(maxPayload / row.weight));
-if (bound > 0) groups.push({ dz: r.dz, dx: r.dx, dy: r.dy, layers: layers, bound: bound});
+groups.push({ dz: r.dz, dx: r.dx, dy: r.dy, layers: layers,
+layer: patternLayer(container.L, container.W, r.dx, r.dy)});
 });
-groups.sort(function (a, b) { return b.bound - a.bound;});
-var best = null;
+groups = groups.filter(function (g) { return g.layer.length > 0;});
+if (!groups.length) return null;
+function weightCap(n) {
+if (maxPayload > 0 && row.weight > 0) return Math.min(n, Math.floor(maxPayload / row.weight));
+return n;
+}
+// プラン: 単一パターンの積み重ね + 下段と上段で向き（dz）を変える2種積み重ね。
+// 2種積み重ねは、段ごとに支え（8割＋四隅）を確認しながら置き、支えの付かない箱はその台では置かない。
+var plans = [];
 groups.forEach(function (g) {
-if (best && g.bound <= best.cap) return;
-var layer = patternLayer(container.L, container.W, g.dx, g.dy);
-if (!layer.length) return;
-var cap = layer.length * g.layers;
-if (maxPayload > 0 && row.weight > 0) cap = Math.min(cap, Math.floor(maxPayload / row.weight));
-if (cap <= 0) return;
-if (!best || cap > best.cap) best = { cap: cap, layer: layer, dz: g.dz};
+var cap = weightCap(g.layer.length * g.layers);
+if (cap > 0) plans.push({ segs: [{ layer: g.layer, dz: g.dz, layers: g.layers}], cap: cap, stack: false});
 });
-if (!best) return null;
-var bins = [], remaining = totalQty;
+if (row.stackable !== false && groups.length > 1) {
+for (var ai = 0; ai < groups.length; ai++) for (var bi = 0; bi < groups.length; bi++) {
+if (ai === bi) continue;
+var A = groups[ai], B = groups[bi];
+for (var i = 1; i <= A.layers; i++) for (var j = 1; j <= B.layers; j++) {
+if (i * A.dz + j * B.dz > container.H) continue;
+var est = weightCap(i * A.layer.length + j * B.layer.length);
+if (est > 0) plans.push({ segs: [{ layer: A.layer, dz: A.dz, layers: i},
+{ layer: B.layer, dz: B.dz, layers: j}], cap: est, stack: true});
+}
+}
+}
+if (!plans.length) return null;
+plans.sort(function (a, b) { return b.cap - a.cap;});
 var itemLike = { name: row.name, weight: row.weight || 0, stackable: row.stackable};
+function placePlan(plan) {
+var bins = [], remaining = totalQty;
 while (remaining > 0) {
 var bin = newBin(container);
-var n = Math.min(best.cap, remaining), placedHere = 0;
-for (var li = 0; li * best.dz < container.H && placedHere < n; li++) {
-for (var pi = 0; pi < best.layer.length && placedHere < n; pi++) {
-var cell = best.layer[pi];
-var z = li * best.dz;
+var n = Math.min(plan.cap, remaining), placedHere = 0, z = 0, stalled = false;
+for (var s = 0; s < plan.segs.length && placedHere < n && !stalled; s++) {
+var seg = plan.segs[s];
+for (var li = 0; li < seg.layers && placedHere < n; li++) {
+var placedLayer = 0;
+for (var pi = 0; pi < seg.layer.length && placedHere < n; pi++) {
+var cell = seg.layer[pi];
 var si = supportInfo(bin, cell.x, cell.y, z, cell.dx, cell.dy, null);
+if (z > 0 && (si.ratio + 1e-9 < SUPPORT_MIN || !si.corners || si.onNonStackable)) continue;
 applyPlacement(bin, itemLike, { x: cell.x, y: cell.y, z: z,
-r: { dx: cell.dx, dy: cell.dy, dz: best.dz}, fi: -1, support: si.ratio}, 'maximal');
-placedHere++;
+r: { dx: cell.dx, dy: cell.dy, dz: seg.dz}, fi: -1, support: si.ratio}, 'maximal');
+placedHere++; placedLayer++;
+}
+if (z > 0 && placedLayer === 0) { stalled = true; break;}
+z += seg.dz;
 }
 }
 if (!bin.placements.length) return null;
@@ -799,7 +998,23 @@ bins.push(bin);
 remaining -= placedHere;
 }
 return { bins: bins, unplaced: [],
-totalWeight: bins.reduce(function (s, b) { return s + b.weight;}, 0)};
+totalWeight: bins.reduce(function (s2, b) { return s2 + b.weight;}, 0)};
+}
+function placedTotal(res) {
+return res.bins.reduce(function (s2, b) { return s2 + b.placements.length;}, 0);
+}
+var bestRes = placePlan(plans[0]);
+if (!bestRes) return null;
+// 最良推定が2種積み重ねだった場合は、単一パターンの最良も実際に置いて比べ、多い方を返す。
+if (plans[0].stack) {
+for (var qi = 0; qi < plans.length; qi++) {
+if (plans[qi].stack) continue;
+var sr = placePlan(plans[qi]);
+if (sr && placedTotal(sr) > placedTotal(bestRes)) bestRes = sr;
+break;
+}
+}
+return bestRes;
 }
 
 // 台ごとの重心と安定性。
@@ -843,10 +1058,85 @@ rate: res.bins.length? used / (res.bins.length * cVol): 0,
 maxHL: maxHL, maxCogZ: maxCogZ};
 }
 
-// container: {L, W, H} / items: [{name,l,w,h,weight,qty,stackable,tenchi}] / maxPayload: kg（0=制限なし）
-// 戻り値: { bins: [{placements, weight, usedVolume, loadRate, free}], unplaced: [{name, reason}], totalWeight }
-// reason: 'size' 空間より大きい / 'weight' 1個の重量が最大積載量を超過 / 'support' 支えが足りず置けない
+// 荷物1個が扉開口（doorW×doorH）を通るか。
+// 天地指定の荷物は高さが固定されるため、高さが扉高さに収まり、
+// 水平2辺のうち小さい方が扉幅に収まれば通る。
+// 天地なしでは、3辺のうち1辺を高さ方向に立て、残りのうち小さい方を扉幅に合わせれば通る。
+function doorPasses(item, container) {
+if (!container || !(container.doorW > 0) || !(container.doorH > 0)) return true;
+var dw = container.doorW, dh = container.doorH;
+if (item.tenchi) {
+return item.h <= dh + EPS && Math.min(item.l, item.w) <= dw + EPS;
+}
+var dims = [item.l, item.w, item.h];
+for (var v = 0; v < 3; v++) {
+if (dims[v] > dh + EPS) continue;
+var rest = [];
+for (var i = 0; i < 3; i++) if (i!== v) rest.push(dims[i]);
+if (Math.min(rest[0], rest[1]) <= dw + EPS) return true;
+}
+return false;
+}
+
+function candidateMetrics(res, container) {
+var placed = 0, maxTop = 0;
+res.bins.forEach(function (b) {
+placed += b.placements.length;
+b.placements.forEach(function (p) { if (p.z + p.dz > maxTop) maxTop = p.z + p.dz;});
+});
+var k = resultKey(res, container);
+return { placed: placed, maxTop: maxTop, maxHL: k.maxHL,
+sig: placed + '|' + res.bins.length + '|' + maxTop + '|' + k.maxHL.toFixed(4) + '|' + k.maxCogZ.toFixed(1)};
+}
+
+// 候補の提示: 最良案に加え、個数が最良の95%以上ある候補の中から
+// 「低く積む」（積み上がり高さが最小）と「重心が低く安定」（h/L の最大値が最小）を選ぶ。
+function buildAlternatives(results, best, container) {
+var bm = candidateMetrics(best, container);
+var alts = [{ key: 'best', label: '個数が多い', result: best,
+placed: bm.placed, maxTop: bm.maxTop, maxHL: bm.maxHL}];
+var seen = {};
+seen[bm.sig] = 1;
+var floor = Math.floor(bm.placed * 0.95);
+var cands = [];
+results.forEach(function (r) {
+if (r === best) return;
+var m = candidateMetrics(r, container);
+if (m.placed < floor || m.placed <= 0 || seen[m.sig]) return;
+seen[m.sig] = 1;
+cands.push({ result: r, placed: m.placed, maxTop: m.maxTop, maxHL: m.maxHL});
+});
+var low = null, stable = null;
+cands.forEach(function (c) {
+if (!low || c.maxTop < low.maxTop || (c.maxTop === low.maxTop && c.placed > low.placed)) low = c;
+if (!stable || c.maxHL < stable.maxHL - 1e-9 ||
+(Math.abs(c.maxHL - stable.maxHL) <= 1e-9 && c.placed > stable.placed)) stable = c;
+});
+if (low) alts.push({ key: 'low', label: '低く積む', result: low.result,
+placed: low.placed, maxTop: low.maxTop, maxHL: low.maxHL});
+if (stable && stable !== low) alts.push({ key: 'stable', label: '重心が低く安定', result: stable.result,
+placed: stable.placed, maxTop: stable.maxTop, maxHL: stable.maxHL});
+return alts;
+}
+
+// container: {L, W, H, doorW?, doorH?} / items: [{name,l,w,h,weight,qty,stackable,tenchi}] / maxPayload: kg（0=制限なし）
+// doorW/doorH がある場合、扉開口を通らない荷物は積載から外す（reason: 'door'）。
+// 戻り値: { bins: [{placements, weight, usedVolume, loadRate, free}], unplaced: [{name, reason}], totalWeight, alternatives }
+// reason: 'size' 空間より大きい / 'weight' 1個の重量が最大積載量を超過 / 'support' 支えが足りず置けない / 'door' 扉の開口を通らない
+// alternatives: [{key, label, result, placed, maxTop, maxHL}] 評価軸の違う候補（result は同じ形の結果オブジェクト）
 function packLoad(container, items, maxPayload) {
+var doorUnplaced = [], packItems = items;
+if (container && container.doorW > 0 && container.doorH > 0) {
+packItems = [];
+items.forEach(function (it) {
+if (doorPasses(it, container)) { packItems.push(it); return;}
+var n = Math.max(0, Math.floor(it.qty) || 0);
+for (var i = 0; i < n; i++) doorUnplaced.push({ name: it.name, reason: 'door'});
+});
+}
+if (!packItems.length) {
+return { bins: [], unplaced: doorUnplaced, totalWeight: 0, alternatives: []};
+}
 var budget = { steps: 0, limit: 12000000};
 var strategies = [
 { sort: 'vol', score: 'waste', space: 'split'},
@@ -859,32 +1149,51 @@ var strategies = [
 { sort: 'weight', score: 'lowtop', space: 'maximal'}
 ];
 var totalQty = 0;
-items.forEach(function (it) { totalQty += Math.max(0, Math.floor(it.qty) || 0);});
+packItems.forEach(function (it) { totalQty += Math.max(0, Math.floor(it.qty) || 0);});
 var maxStrat = totalQty > 600? 3: (totalQty > 300? 5: strategies.length);
 var results = [];
-if (isUniformItems(items)) {
-var pr = patternPack(container, items, maxPayload);
+if (isUniformItems(packItems)) {
+var pr = patternPack(container, packItems, maxPayload);
 if (pr) results.push(pr);
 }
 for (var si = 0; si < maxStrat; si++) {
-var r = packOnce(container, items, maxPayload, strategies[si], budget);
+var r = packOnce(container, packItems, maxPayload, strategies[si], budget);
 if (!r) break; // 予算切れ: 以後の候補は回さない
 results.push(r);
 }
 if (!results.length) { // 予算切れ等で候補が無い場合は従来方式を単独で回す
-results.push(packOnce(container, items, maxPayload, strategies[0], { steps: 0, limit: Infinity}));
+results.push(packOnce(container, packItems, maxPayload, strategies[0], { steps: 0, limit: Infinity}));
 }
-var best = results[0], bestKey = resultKey(best, container);
+if (doorUnplaced.length) {
+results.forEach(function (r) { r.unplaced = doorUnplaced.concat(r.unplaced);});
+}
+function keyWithPerBin(res, container) {
+var k = resultKey(res, container);
+k.perBin = res.bins.map(function (b) { return b.placements.length;});
+return k;
+}
+function perBinCompare(a, b) {
+var n = Math.max(a.length, b.length);
+for (var i = 0; i < n; i++) {
+var d = (a[i] || 0) - (b[i] || 0);
+if (d!== 0) return d;
+}
+return 0;
+}
+var best = results[0], bestKey = keyWithPerBin(best, container);
 for (var i = 1; i < results.length; i++) {
-var k = resultKey(results[i], container);
+var k = keyWithPerBin(results[i], container);
+var pb = perBinCompare(k.perBin, bestKey.perBin);
 if (k.placed > bestKey.placed ||
 (k.placed === bestKey.placed && k.rate > bestKey.rate + 1e-12) ||
-(k.placed === bestKey.placed && Math.abs(k.rate - bestKey.rate) <= 1e-12 && k.maxHL < bestKey.maxHL - 1e-9) ||
-(k.placed === bestKey.placed && Math.abs(k.rate - bestKey.rate) <= 1e-12 &&
+(k.placed === bestKey.placed && Math.abs(k.rate - bestKey.rate) <= 1e-12 && pb > 0) ||
+(k.placed === bestKey.placed && Math.abs(k.rate - bestKey.rate) <= 1e-12 && pb === 0 && k.maxHL < bestKey.maxHL - 1e-9) ||
+(k.placed === bestKey.placed && Math.abs(k.rate - bestKey.rate) <= 1e-12 && pb === 0 &&
 Math.abs(k.maxHL - bestKey.maxHL) <= 1e-9 && k.maxCogZ < bestKey.maxCogZ - 1e-9)) {
 best = results[i]; bestKey = k;
 }
 }
+best.alternatives = buildAlternatives(results, best, container);
 return best;
 }
 
@@ -924,8 +1233,8 @@ t2: { label: '2tトラック（ロング・ワイド）', L: 4350, W: 2080, H: 2
 t4: { label: '4tトラック（ワイド）', L: 6200, W: 2340, H: 2350, payload: 4000, note: '平ボディ ワイドの目安（約6,200×2,340mm）。高さはウイング内高の目安です。'},
 t10: { label: '10tトラック', L: 9600, W: 2390, H: 2400, payload: 10000, note: '大型 平ボディの目安（長さ 約9,500〜10,000mm、幅 約2,340〜2,390mm）。'},
 pallet: { label: 'パレット（JIS T11 1,100×1,100）', L: 1100, W: 1100, H: 1500, payload: 1000, note: 'T11型パレット1枚分。高さ1,500mm・積載1,000kgは積み付けの目安です。'},
-c20: { label: 'コンテナ 20ft', L: 5898, W: 2352, H: 2393, payload: 28000, note: '20ftドライコンテナの内寸目安（5,898×2,352×2,393mm）。最大積載量は目安です。'},
-c40: { label: 'コンテナ 40ft', L: 12032, W: 2352, H: 2393, payload: 26000, note: '40ftドライコンテナの内寸目安（12,032×2,352×2,393mm）。最大積載量は目安です。'},
+c20: { label: 'コンテナ 20ft', L: 5898, W: 2352, H: 2393, payload: 28000, doorW: 2340, doorH: 2292, note: '20ftドライコンテナの内寸目安（5,898×2,352×2,393mm）。最大積載量は目安です。扉開口（2,340×2,292mm）を通らない荷物は積載から外します。'},
+c40: { label: 'コンテナ 40ft', L: 12032, W: 2352, H: 2393, payload: 26000, doorW: 2340, doorH: 2292, note: '40ftドライコンテナの内寸目安（12,032×2,352×2,393mm）。最大積載量は目安です。扉開口（2,340×2,292mm）を通らない荷物は積載から外します。'},
 custom: { label: 'カスタム（寸法を直接入力）', L: 4350, W: 2080, H: 2100, payload: 0, note: '寸法と最大積載量を直接入力してください。'}
 };
 var PALETTE = ['#2563A8','#F26B1D','#4C8C4A','#D9A404','#3E7CB1','#7A8B3D','#8C5A2B','#5B7C99','#2E7D74','#8797A8'];
@@ -1010,11 +1319,16 @@ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]
 function fmt(n) { return Math.round(n).toLocaleString('ja-JP');}
 
 var lastResult = null, lastContainer = null, lastPayload = 0, colorMap = {}, currentBin = 0;
-var lastInput = null, showFree = true;
+var lastInput = null, showFree = true, lastAlternatives = null, currentAlt = 0;
 
 function readInputs() {
 var container = { L: parseFloat(cL.value), W: parseFloat(cW.value), H: parseFloat(cH.value)};
 if (!(container.L > 0 && container.W > 0 && container.H > 0)) return { error: '空間の寸法（奥行・幅・高さ）を正しく入力してください。'};
+// コンテナのプリセットが選ばれ、寸法がプリセットのままなら扉開口のチェックを有効にする。
+var preset = PRESETS[presetSel.value];
+if (preset && preset.doorW && container.L === preset.L && container.W === preset.W && container.H === preset.H) {
+container.doorW = preset.doorW; container.doorH = preset.doorH;
+}
 var payload = parseFloat(payloadEl.value) || 0;
 var items = [], totalQty = 0;
 var rows = cargoBody.querySelectorAll('tr');
@@ -1044,6 +1358,7 @@ st.textContent = '計算中…';
 setTimeout(function () {
 lastInput = input;
 lastResult = packLoad(input.container, input.items, input.payload);
+lastAlternatives = lastResult.alternatives || null; currentAlt = 0;
 lastContainer = input.container; lastPayload = input.payload; currentBin = 0;
 colorMap = {};
 var ci = 0;
@@ -1124,6 +1439,13 @@ var html = '<div class="stats">' +
 '<span class="stat">個数 <strong>' + placedItems + '</strong> / ' + totalItems + '</span>' +
 '</div>';
 html += '<p class="note result-credit">トラック積載シミュレーション miupa.jp/truck-loading</p>';
+if (lastAlternatives && lastAlternatives.length > 1) {
+html += '<div class="bin-tabs no-print" role="tablist" aria-label="積み方の候補">' + lastAlternatives.map(function (a, i) {
+var sub = a.key === 'low'? '・高さ ' + fmt(a.maxTop) + 'mm': a.key === 'stable'? '・h/L 最大 ' + a.maxHL.toFixed(2): '';
+return '<button type="button" data-alt="' + i + '"' + (i === currentAlt? ' class="active"': '') + '>' +
+'候補' + (i + 1) + '：' + esc(a.label) + '（' + fmt(a.placed) + '個' + sub + '）</button>';
+}).join('') + '</div>';
+}
 html += '<p class="note" id="bin-info"></p>';
 html += '<div class="balance" id="bin-balance"></div>';
 res.bins.forEach(function (b, i) {
@@ -1136,7 +1458,7 @@ var byReason = {};
 res.unplaced.forEach(function (u) { byReason[u.name + '|' + u.reason] = (byReason[u.name + '|' + u.reason] || 0) + 1;});
 html += '<p class="err">積めなかった荷物：' + Object.keys(byReason).map(function (k) {
 var parts = k.split('|');
-return esc(parts[0]) + ' ×' + byReason[k] + (parts[1] === 'weight'? '（1個の重量が最大積載量を超過）': parts[1] === 'support'? '（下に支える荷物が足りない）': '（空間より大きい）');
+return esc(parts[0]) + ' ×' + byReason[k] + (parts[1] === 'weight'? '（1個の重量が最大積載量を超過）': parts[1] === 'support'? '（下に支える荷物が足りない）': parts[1] === 'door'? '（扉の開口を通らない）': '（空間より大きい）');
 }).join('、') + '</p>';
 }
 if (res.bins.length) {
@@ -1174,7 +1496,17 @@ html += '</div>';
 }
 result.innerHTML = html;
 
-var tabs = result.querySelectorAll('.bin-tabs button');
+result.querySelectorAll('[data-alt]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var i = parseInt(btn.getAttribute('data-alt'), 10);
+if (!lastAlternatives || !lastAlternatives[i]) return;
+currentAlt = i;
+lastResult = lastAlternatives[i].result;
+currentBin = 0;
+renderResult();
+});
+});
+var tabs = result.querySelectorAll('.bin-tabs button:not([data-alt])');
 tabs.forEach(function (btn) {
 btn.addEventListener('click', function () {
 currentBin = parseInt(btn.getAttribute('data-bin'), 10);
