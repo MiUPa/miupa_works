@@ -109,6 +109,11 @@
         .placeholder svg { display: block; margin: 0 auto 1em; }
         #result .stats { margin: .2em 0 .6em; }
         #result .result-credit { margin: 0 0 .5em; }
+        #result .result-feedback { margin: 1em 0 .2em; }
+        #result .rf-q { font-weight: bold; color: var(--navy-strong); margin: 0 0 .4em; }
+        #result .rf-votes { margin: 0 0 .6em; }
+        #result .rf-free { margin: 0; display: flex; gap: .5em; align-items: center; }
+        #result .rf-free input { flex: 1; min-width: 0; }
         #result .bin-tabs { margin: .6em 0 .4em; }
         .balance { margin: .8em 0 .2em; }
         .balance .bal-title { font-weight: bold; color: var(--navy-strong); margin: 0 0 .35em; }
@@ -1320,6 +1325,7 @@ function fmt(n) { return Math.round(n).toLocaleString('ja-JP');}
 
 var lastResult = null, lastContainer = null, lastPayload = 0, colorMap = {}, currentBin = 0;
 var lastInput = null, showFree = true, lastAlternatives = null, currentAlt = 0;
+var rfVoted = false, rfSent = false;
 
 function readInputs() {
 var container = { L: parseFloat(cL.value), W: parseFloat(cW.value), H: parseFloat(cH.value)};
@@ -1481,6 +1487,19 @@ html += '<div id="viewer-wrap"><div id="viewer"></div>' +
 return '<span><span class="sw" style="background:' + colorMap[n] + '"></span>' + esc(n) + '</span>';
 }).join('') + '<span><span class="sw free-sw"></span>空きスペース</span></div></div>';
 html += '<p><button type="button" class="ghost" id="share-btn">結果リンクをコピー</button> <button type="button" class="ghost" id="print-btn">印刷する</button><span class="share-status" id="share-status"></span></p>';
+html += '<div class="result-feedback no-print">' +
+'<p class="rf-q">この結果、現場で使えますか？</p>' +
+(rfVoted? '<p class="rf-votes"><span class="note">ありがとうございました。</span></p>':
+'<p class="rf-votes">' +
+'<button type="button" class="ghost small" data-vote="usable">使える</button> ' +
+'<button type="button" class="ghost small" data-vote="support">支えが心配</button> ' +
+'<button type="button" class="ghost small" data-vote="cog">重心が心配</button> ' +
+'<button type="button" class="ghost small" data-vote="door">扉を通るか分からない</button>' +
+'</p>') +
+(rfSent? '<p class="rf-free"><span class="note">ありがとうございました。</span></p>':
+'<p class="rf-free"><input type="text" id="rf-input" placeholder="困っていること、足りない機能など" autocomplete="off"> ' +
+'<button type="button" class="ghost small" id="rf-send">送る</button></p>') +
+'</div>';
 html += '<div class="tables-wrap"><h3 class="tables-title">配置一覧（台ごと）</h3>';
 res.bins.forEach(function (b, i) {
 html += '<div class="bin-table" data-table="' + i + '"' + (i === currentBin? '': ' style="display:none"') + '>' +
@@ -1530,6 +1549,39 @@ var sb = $('share-btn');
 if (sb) sb.addEventListener('click', copyShareLink);
 var pb = $('print-btn');
 if (pb) pb.addEventListener('click', function () { window.print();});
+result.querySelectorAll('[data-vote]').forEach(function (btn) {
+btn.addEventListener('click', function () {
+var key = btn.getAttribute('data-vote');
+if (typeof gtag === 'function') {
+gtag('event', 'feedback_vote', { choice: key, tool: 'truck-loading'});
+gtag('event', 'feedback_vote_' + key, { tool: 'truck-loading'});
+}
+rfVoted = true;
+var votes = result.querySelector('.rf-votes');
+if (votes) votes.innerHTML = '<span class="note">ありがとうございました。</span>';
+});
+});
+var rfSend = $('rf-send');
+if (rfSend) rfSend.addEventListener('click', function () {
+var input = $('rf-input');
+var text = input? input.value.trim(): '';
+if (!text) { if (input) input.focus(); return;}
+var params = new URLSearchParams();
+params.append('entry.80560705', text);
+params.append('fvv', '1'); params.append('pageHistory', '0');
+fetch('https://docs.google.com/forms/d/e/1FAIpQLSeEkkChXgoar_mioQ37N4hypf8i3O8yMJAaAfQnlE5orm5wdA/formResponse', {
+method: 'POST', mode: 'no-cors',
+headers: { 'Content-Type': 'application/x-www-form-urlencoded'}, body: params.toString()
+}).then(function () {
+rfSent = true;
+var free = result.querySelector('.rf-free');
+if (free) free.innerHTML = '<span class="note">ありがとうございました。</span>';
+}).catch(function () {
+var st = document.createElement('span');
+st.className = 'err'; st.textContent = ' 送信できませんでした。';
+rfSend.parentNode.appendChild(st);
+});
+});
 var bi0 = $('bin-info');
 if (bi0) bi0.textContent = binInfoText(currentBin);
 var bb0 = $('bin-balance');
